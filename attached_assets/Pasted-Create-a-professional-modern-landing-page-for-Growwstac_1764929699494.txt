@@ -1,0 +1,361 @@
+Create a professional, modern landing page for Growwstacks - a Business Process Automation company.
+
+## DESIGN REQUIREMENTS:
+
+### Color Scheme (MUST USE):
+Primary Brand Color: #00C853 (Vibrant Green - for CTAs, accents, highlights)
+Secondary Color: #E8F5E9 (Pale Mint Green - for backgrounds, sections)
+Dark Text: #2D3748 (Charcoal - for headings)
+Body Text: #4A5568 (Gray - for paragraphs)
+White: #FFFFFF (backgrounds)
+Light Gray: #F7FAFC (alternate section backgrounds)
+
+### Typography:
+- Headings: 'Inter', 'Poppins', or 'Manrope' (bold, modern)
+- Body: 'Inter' or 'Open Sans' (readable)
+
+### Layout Style:
+- Clean, modern, spacious design like greylabs.ai
+- Smooth scroll animations (fade-in, slide-up on scroll)
+- Responsive (mobile-first approach)
+- Hero section with gradient background
+- Alternating section backgrounds (white/light-gray)
+
+---
+
+## PAGE STRUCTURE:
+
+### 1. NAVIGATION BAR (Fixed/Sticky)
+- Logo: "Growwstacks" text with >> green arrows
+- Menu Items: Home | Services | Industries | Tools | Why Us | AI Store | Contact
+- CTA Button: "Book Consultation" (green background, white text)
+- Mobile: Hamburger menu
+
+### 2. HERO SECTION
+- Headline: "Transform Your Business with Intelligent Automation"
+- Subheadline: "We've automated 2000+ businesses. You're next."
+- Description: "Platinum Partners with Make.com, Zapier Certified Experts & AI-First Development"
+- Two CTAs: 
+  * Primary: "Get Started" (green button)
+  * Secondary: "Watch Demo" (outline button)
+- Stats Bar Below:
+  * 2000+ Clients Served
+  * 6 Years Experience  
+  * 50 Expert Developers
+  * $500K-$2.5M Avg ROI
+- Hero Image/Animation: Network diagram of connected app logos (abstract illustration)
+
+### 3. PARTNER BADGES SECTION
+- Title: "Certified Partners & Experts"
+- Display logos in a row:
+  * Make.com Platinum Partner badge
+  * Monday.com Master badge
+  * Zapier Certified Expert badge
+  * n8n logo
+- Light gray background
+
+### 4. AI-FIRST DELIVERY SECTION
+- Title: "AI-First Delivery" with green accent underline
+- Subtitle: "Our Competitive Advantage"
+- Two columns layout:
+
+LEFT COLUMN - AI Solutions We Build (Green theme):
+✓ Agentic AI Systems - Autonomous agents that execute complex multi-step workflows
+✓ Voice AI Integration - Conversational AI (Vapi, Bland AI, ElevenLabs)
+✓ Custom LLM Applications - OpenAI, Anthropic Claude, Google Gemini
+✓ Intelligent Automation - AI-powered decision-making
+✓ RAG & Knowledge Systems - Vector databases and semantic search
+
+RIGHT COLUMN - AI-Powered Delivery (Brown/Gold theme):
+✓ AI-Assisted Development - Automated code generation, testing
+✓ Intelligent Documentation - AI creates user stories, specs
+✓ Smart Code Review - Real-time suggestions, optimization
+✓ Automated Testing - AI reduces manual testing by 60%
+✓ Continuous Learning - AI improves with every project
+
+Bottom banner:
+- Left: "Result: Enterprise-grade AI solutions delivered in weeks, not months"
+- Right: "Result: 40-50% faster implementation with 30% higher accuracy"
+
+### 5. SERVICES SECTION
+- Title: "Department-Focused Solutions"
+- 6 cards in grid (2x3):
+
+Each card has icon, title, and bullet points:
+
+1. Sales & Marketing (Red border)
+   - Lead-to-Opportunity Funnel
+   - Customer Journey Mapping
+   - Personalized Campaign Delivery
+   - Content Performance Tracking
+
+2. Customer Support (Blue border)
+   - Ticket Routing & Prioritization
+   - Knowledge Base Deployment
+   - Automated First Response
+   - Feedback Collection & Analysis
+
+3. HR (Human Resources) (Orange border)
+   - New Hire Onboarding
+   - Recruitment Workflow Management
+   - Payroll & Benefits Processing
+   - Employee Performance Reviews
+
+4. Financial Management (Green border)
+   - Invoice Processing & Matching
+   - Expense Report Approval
+   - Automated Budget Tracking
+   - Financial Compliance Reporting
+
+5. Operations Management (Purple border)
+   - Supply Chain Optimization
+   - Inventory Level Monitoring
+   - SOP Enforcement
+   - Resource Allocation Planning
+
+6. Security & Risk Management (Gray border)
+   - Access Provisioning & Revocation
+   - Threat Detection & Alerting
+   - Compliance Audit Preparation
+   - Vulnerability Scan Scheduling
+
+### 6. INDUSTRIES SECTION
+- Title: "Industry-Focused Solutions"
+- 6 cards in grid (2x3):
+
+1. Insurance
+   - Policy Issuance Automation
+   - Claims Processing Triage
+   - Regulatory Compliance Tracking
+   - Agent Productivity Workflows
+
+2. eCommerce
+   - Order Fulfillment Coordination
+   - Inventory Stock Synchronization
+   - Personalized Offer Generation
+   - Customer Review Management
+
+3. Healthcare
+   - Patient Intake Scheduling
+   - Medical Records Processing
+   - Insurance Pre-Authorization
+   - Billing & Coding Accuracy
+
+4. Real Estate
+   - Property Listing Syndication
+   - Lead-to-Showing Scheduling
+   - Lease Agreement Generation
+   - Maintenance Request Triage
+
+5. Supply Chain & Logistics
+   - Shipping Documentation
+   - Freight Capacity Matching
+   - Warehouse Robotics Integration
+   - Delivery Status Updates
+
+6. Fintech & Banking
+   - Loan Origination Workflow
+   - Fraud Detection Triggers
+   - KYC and AML Compliance
+   - Transaction Reconciliation
+
+### 7. TOOLS & PLATFORMS SECTION
+- Title: "Tools & Platforms We Work With"
+- Subtitle: "Almost any tool which has APIs available"
+- Category pills at top:
+  * Agentic AI | Voice AI | CRM | Payment Gateways | eCommerce | Project Management | Marketing | Ops Management
+
+- Logo grid (display 30+ logos in organized grid):
+  Row 1: Salesforce, HighLevel, Pipedrive, Keap, Zoho
+  Row 2: Google Ads, Facebook, LinkedIn Ads, Apollo.io, Clay
+  Row 3: Hunter, Airtable, Monday.com, Notion, Asana
+  Row 4: Trello, ClickUp, Slack, Google Workspace, Microsoft Teams
+  Row 5: Gmail, Stripe, PayPal, WordPress, Power BI
+  Row 6: Twilio, Apify, Typeform, Telegram, ChatGPT
+  Row 7: Claude, Vapi, Bolt, Lovable, Supabase
+
+- Light mint background
+
+### 8. WHY CHOOSE US SECTION
+- Title: "Why Businesses Love to Work with Us"
+- 5 horizontal cards with icons:
+
+1. 🎯 Comprehensive Technical Expertise with Industry Insight
+2. 💰 Customer-centric solutions guaranteed to generate value and ROI
+3. ⚡ Consistent Quality & Process Discipline
+4. 🤝 Partnership approach based on collaboration
+5. 💡 Innovation-centered solutioning
+
+### 9. DELIVERY EXCELLENCE SECTION
+- Title: "Growwstacks Delivery Excellence"
+- 6 expandable/accordion items:
+
+1. AI-Accelerated Development
+   - AI-powered code generation reduces development time by 40-50%
+   - Automated testing and quality assurance
+   - Result: Faster delivery, fewer errors, consistent quality
+
+2. Robust Security Measures
+   - Data access policies
+   - Role-based access controls
+   - API management
+   - CI/CD pipelines
+
+3. Architectural Best Practices
+   - Architecture guidelines
+   - Design meets standards
+   - Best practices enforced
+
+4. Deliver Value, Not Just Story Points
+   - Think like product engineers
+   - Deliver functionality and user value
+
+5. Code Quality
+   - Enterprise tools
+   - Two reviews required
+   - Coding standards followed
+
+6. Delivery Excellence Framework
+   - Reusable assets and accelerators
+   - 15-20% efficiency improvement
+
+### 10. CLIENT TESTIMONIALS SECTION
+- Title: "Here Are Some Client Reviews"
+- 3 video testimonial cards in a row:
+
+Card 1:
+- Video thumbnail with play button
+- Name: Ankit
+- Company: CEO, HALL TECHNOLOGIES, AUSTRALIA
+- Quote: "They consistently met deadlines, communicated effectively, and delivered a high-quality automation solution."
+- 5 stars
+
+Card 2:
+- Video thumbnail
+- Name: Andrey Avetov
+- Company: FOUNDER, HALL TECHNOLOGIES, UK
+- Quote: "Highly recommend these guys. Extremely professional. Were able to quickly help us with a complicated workflow that several others had failed at."
+- 5 stars
+
+Card 3:
+- Video thumbnail
+- Name: Noor Webbed
+- Company: CMO, LOUIS FLOW, ISRAEL
+- Quote: "Very knowledgeable around database automation using Make and GPT api integration. Works quickly and with integrity, good availability and decent communication."
+- 5 stars
+
+### 11. AI STORE CTA SECTION
+- Title: "Need Some Inspiration?"
+- Subtitle: "Checkout our AI Store"
+- Features:
+  * 50+ Pre-built AI Solutions
+  * Ready to deploy or customize for your business
+  * Powered by OpenAI, Anthropic, and custom AI models
+- Screenshot of AI store interface
+- Large CTA: "Visit AI Store" (green button with arrow)
+- Background: Light mint green
+
+### 12. WHY US SECTION (Alternative presentation)
+- Title: "Why Us?"
+- Visual: Large Make.com + Zapier logos with diamond and circle shapes
+- 5 key points with icons:
+
+1. 🔗 Direct connectivity with our Core Team - Perks of having a small team
+2. ⚡ Fastest Development in the Industry - Small Teams work faster
+3. 🤖 Leveraging latest AI technologies to deliver solutions 40% faster
+4. 🌍 Experience in building 2000+ custom automations for clients from USA, UK, Canada, Ukraine, Spain, etc
+5. 🏆 Community Leaders at Make.com and Zapier
+
+### 13. FINAL CTA SECTION
+- Title: "Tell Us What You Want to Automate"
+- Subtitle: "Connect with us to make your business run smoother!"
+- Contact Information:
+  * Website: www.growwstacks.com
+  * Email: admin@growwstacks.com
+  * Phone: +91-971 333 9155
+  * Social: YouTube, LinkedIn icons
+- Large CTA Button: "Book a Consultation Call" (green, prominent)
+- Background: White with subtle geometric patterns
+
+### 14. FOOTER
+- Logo + tagline: "Automating Success, One Business at a Time"
+- 4 columns:
+
+Column 1 - Company:
+- About Us
+- Our Team
+- Careers
+- Partners Program
+
+Column 2 - Services:
+- Make.com Automation
+- n8n Workflows
+- Zapier Integration
+- Custom Solutions
+- AI Solutions
+
+Column 3 - Resources:
+- Case Studies
+- Blog
+- AI Store
+- Documentation
+
+Column 4 - Contact:
+- Email
+- Phone
+- Social media icons
+
+Bottom bar:
+- © 2025 Growwstacks. All rights reserved.
+- Privacy Policy | Terms of Service
+- Made with ❤️ in Bhopal, India
+
+---
+
+## TECHNICAL REQUIREMENTS:
+
+1. **Framework**: Use React or plain HTML/CSS/JS
+2. **Animations**: 
+   - Smooth scroll
+   - Fade-in on scroll (AOS library or Intersection Observer)
+   - Hover effects on cards
+   - Button hover animations
+3. **Responsive**: Mobile-first, breakpoints at 768px, 1024px, 1440px
+4. **Performance**: 
+   - Lazy load images
+   - Optimize for fast loading
+5. **Interactions**:
+   - Sticky navigation
+   - Smooth anchor links
+   - Mobile hamburger menu
+   - Accordion sections where appropriate
+6. **Icons**: Use Lucide React or Font Awesome
+7. **Forms**: Contact form with validation
+
+## STYLE GUIDELINES:
+
+- Button style: Rounded (8px border-radius), bold text, padding 12px 32px
+- Card style: White background, subtle shadow, 12px border-radius, hover lift effect
+- Section padding: 80px vertical, 20px horizontal (mobile: 60px vertical)
+- Max width: 1400px centered
+- Font sizes: 
+  * H1: 3rem (mobile: 2rem)
+  * H2: 2.5rem (mobile: 1.75rem)
+  * H3: 1.5rem
+  * Body: 1rem
+- Line height: 1.6 for body text
+
+## MUST INCLUDE:
+
+✓ All sections mentioned above
+✓ Green (#00C853) as primary action color
+✓ Smooth animations
+✓ Mobile responsive
+✓ Working navigation
+✓ Contact form
+✓ All statistics and numbers from the deck
+✓ All partner badges
+✓ All tool logos mentioned
+✓ Clean, modern design similar to greylabs.ai
+
+Create a complete, production-ready landing page with all these elements.
