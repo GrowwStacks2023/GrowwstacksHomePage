@@ -1,19 +1,19 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
-import { Link, useLocation } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Menu, X, ChevronRight } from 'lucide-react';
 
 const navItems = [
-  { label: 'Home', href: '/' },
-  { label: 'Solutions', href: '/solutions' },
-  { label: 'Frameworks', href: '/frameworks' },
-  { label: 'Proof', href: '/proof' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Home', href: '#home' },
+  { label: 'AI Solutions', href: '#ai-solutions' },
+  { label: 'Frameworks', href: '#frameworks' },
+  { label: 'Case Studies', href: '#case-studies' },
+  { label: 'Services', href: '#services' },
+  { label: 'Tools', href: '#tools' },
+  { label: 'Contact', href: '#contact' },
 ];
 
 export function Navigation() {
-  const [location] = useLocation();
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const mobileMenuRef = useRef<HTMLDivElement>(null);
@@ -30,14 +30,17 @@ export function Navigation() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
+  // Focus management when menu opens
   useEffect(() => {
     if (isMobileMenuOpen && firstMenuItemRef.current) {
+      // Small delay to ensure DOM is ready
       requestAnimationFrame(() => {
         firstMenuItemRef.current?.focus();
       });
     }
   }, [isMobileMenuOpen]);
 
+  // Keyboard handling for focus trap and escape
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (!isMobileMenuOpen) return;
@@ -49,6 +52,7 @@ export function Navigation() {
         return;
       }
 
+      // Focus trap logic
       if (e.key === 'Tab') {
         const firstFocusable = firstMenuItemRef.current;
         const lastFocusable = lastFocusableRef.current;
@@ -56,11 +60,13 @@ export function Navigation() {
         if (!firstFocusable || !lastFocusable) return;
 
         if (e.shiftKey) {
+          // Shift+Tab: if on first element, move to last
           if (document.activeElement === firstFocusable) {
             e.preventDefault();
             lastFocusable.focus();
           }
         } else {
+          // Tab: if on last element, move to first
           if (document.activeElement === lastFocusable) {
             e.preventDefault();
             firstFocusable.focus();
@@ -73,6 +79,7 @@ export function Navigation() {
     return () => document.removeEventListener('keydown', handleKeyDown);
   }, [isMobileMenuOpen]);
 
+  // Prevent body scroll when mobile menu is open
   useEffect(() => {
     if (isMobileMenuOpen) {
       document.body.style.overflow = 'hidden';
@@ -84,9 +91,22 @@ export function Navigation() {
     };
   }, [isMobileMenuOpen]);
 
-  useEffect(() => {
+  const closeMenuAndScroll = useCallback((href: string) => {
     setIsMobileMenuOpen(false);
-  }, [location]);
+    menuButtonRef.current?.focus();
+    
+    const element = document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
+
+  const scrollToSection = useCallback((href: string) => {
+    const element = document.querySelector(href);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' });
+    }
+  }, []);
 
   const handleMenuToggle = () => {
     if (isMobileMenuOpen) {
@@ -97,15 +117,9 @@ export function Navigation() {
     }
   };
 
-  const isActive = (href: string) => {
-    if (href === '/') {
-      return location === '/';
-    }
-    return location.startsWith(href);
-  };
-
   return (
     <>
+      {/* Skip to main content link for accessibility */}
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:absolute focus:top-4 focus:left-4 focus:z-[100] focus:px-4 focus:py-2 focus:bg-primary focus:text-primary-foreground focus:rounded-md"
@@ -123,8 +137,13 @@ export function Navigation() {
       >
         <nav className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
           <div className="flex items-center justify-between h-16 lg:h-20">
-            <Link
-              href="/"
+            {/* Logo */}
+            <a
+              href="#home"
+              onClick={(e) => {
+                e.preventDefault();
+                scrollToSection('#home');
+              }}
               className="flex items-center gap-1 group"
               data-testid="link-logo"
               aria-label="Growwstacks - Go to homepage"
@@ -136,37 +155,39 @@ export function Navigation() {
                 <ChevronRight className="h-5 w-5 -mr-2" />
                 <ChevronRight className="h-5 w-5" />
               </span>
-            </Link>
+            </a>
 
+            {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1">
               {navItems.map((item) => (
-                <Link
+                <a
                   key={item.label}
                   href={item.href}
-                  className={`px-4 py-2 text-sm font-medium transition-colors rounded-md hover-elevate ${
-                    isActive(item.href)
-                      ? 'text-primary'
-                      : 'text-muted-foreground hover:text-foreground'
-                  }`}
-                  data-testid={`link-nav-${item.label.toLowerCase()}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    scrollToSection(item.href);
+                  }}
+                  className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover-elevate"
+                  data-testid={`link-nav-${item.label.toLowerCase().replace(' ', '-')}`}
                 >
                   {item.label}
-                </Link>
+                </a>
               ))}
             </div>
 
+            {/* Right Side Actions */}
             <div className="flex items-center gap-2">
               <ThemeToggle />
               
-              <Link href="/contact">
-                <Button
-                  className="hidden sm:flex"
-                  data-testid="button-book-consultation"
-                >
-                  Book Consultation
-                </Button>
-              </Link>
+              <Button
+                onClick={() => scrollToSection('#contact')}
+                className="hidden sm:flex"
+                data-testid="button-book-consultation"
+              >
+                Book Consultation
+              </Button>
 
+              {/* Mobile Menu Toggle */}
               <Button
                 ref={menuButtonRef}
                 variant="ghost"
@@ -188,6 +209,7 @@ export function Navigation() {
           </div>
         </nav>
 
+        {/* Mobile Menu Overlay */}
         {isMobileMenuOpen && (
           <div
             className="lg:hidden fixed inset-0 top-16 bg-black/50 z-40"
@@ -199,6 +221,7 @@ export function Navigation() {
           />
         )}
 
+        {/* Mobile Menu - Only render when open for proper accessibility */}
         {isMobileMenuOpen && (
           <div
             ref={mobileMenuRef}
@@ -210,36 +233,36 @@ export function Navigation() {
           >
             <div className="px-4 py-6 space-y-2 max-h-[calc(100vh-4rem)] overflow-y-auto">
               {navItems.map((item, index) => (
-                <Link
+                <a
                   key={item.label}
                   ref={index === 0 ? firstMenuItemRef : undefined}
                   href={item.href}
-                  className={`block px-4 py-3 text-base font-medium rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
-                    isActive(item.href)
-                      ? 'text-primary bg-primary/10'
-                      : 'text-muted-foreground hover:text-foreground hover:bg-accent'
-                  }`}
-                  data-testid={`link-mobile-nav-${item.label.toLowerCase()}`}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    closeMenuAndScroll(item.href);
+                  }}
+                  className="block px-4 py-3 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                  data-testid={`link-mobile-nav-${item.label.toLowerCase().replace(' ', '-')}`}
                 >
                   {item.label}
-                </Link>
+                </a>
               ))}
               <div className="pt-4">
-                <Link href="/contact">
-                  <Button
-                    ref={lastFocusableRef}
-                    className="w-full"
-                    data-testid="button-mobile-book-consultation"
-                  >
-                    Book Consultation
-                  </Button>
-                </Link>
+                <Button
+                  ref={lastFocusableRef}
+                  onClick={() => closeMenuAndScroll('#contact')}
+                  className="w-full"
+                  data-testid="button-mobile-book-consultation"
+                >
+                  Book Consultation
+                </Button>
               </div>
             </div>
           </div>
         )}
       </header>
 
+      {/* Hidden anchor for skip link */}
       <div id="main-content" className="sr-only" tabIndex={-1}>Main content starts here</div>
     </>
   );
