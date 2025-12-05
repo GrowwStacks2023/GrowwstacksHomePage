@@ -1,0 +1,158 @@
+import { useScrollAnimation } from '@/hooks/use-scroll-animation';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { 
+  Shield, 
+  ShoppingCart, 
+  Heart, 
+  Home, 
+  Truck, 
+  Landmark,
+  Check
+} from 'lucide-react';
+
+const industries = [
+  {
+    title: 'Insurance',
+    icon: Shield,
+    iconBg: 'bg-blue-500/10',
+    iconColor: 'text-blue-500',
+    accentColor: 'bg-blue-500',
+    features: [
+      'Policy Issuance Automation',
+      'Claims Processing Triage',
+      'Regulatory Compliance Tracking',
+      'Agent Productivity Workflows',
+    ],
+  },
+  {
+    title: 'eCommerce',
+    icon: ShoppingCart,
+    iconBg: 'bg-orange-500/10',
+    iconColor: 'text-orange-500',
+    accentColor: 'bg-orange-500',
+    features: [
+      'Order Fulfillment Coordination',
+      'Inventory Stock Synchronization',
+      'Personalized Offer Generation',
+      'Customer Review Management',
+    ],
+  },
+  {
+    title: 'Healthcare',
+    icon: Heart,
+    iconBg: 'bg-red-500/10',
+    iconColor: 'text-red-500',
+    accentColor: 'bg-red-500',
+    features: [
+      'Patient Intake Scheduling',
+      'Medical Records Processing',
+      'Insurance Pre-Authorization',
+      'Billing & Coding Accuracy',
+    ],
+  },
+  {
+    title: 'Real Estate',
+    icon: Home,
+    iconBg: 'bg-green-500/10',
+    iconColor: 'text-green-500',
+    accentColor: 'bg-green-500',
+    features: [
+      'Property Listing Syndication',
+      'Lead-to-Showing Scheduling',
+      'Lease Agreement Generation',
+      'Maintenance Request Triage',
+    ],
+  },
+  {
+    title: 'Supply Chain & Logistics',
+    icon: Truck,
+    iconBg: 'bg-purple-500/10',
+    iconColor: 'text-purple-500',
+    accentColor: 'bg-purple-500',
+    features: [
+      'Shipping Documentation',
+      'Freight Capacity Matching',
+      'Warehouse Robotics Integration',
+      'Delivery Status Updates',
+    ],
+  },
+  {
+    title: 'Fintech & Banking',
+    icon: Landmark,
+    iconBg: 'bg-emerald-500/10',
+    iconColor: 'text-emerald-500',
+    accentColor: 'bg-emerald-500',
+    features: [
+      'Loan Origination Workflow',
+      'Fraud Detection Triggers',
+      'KYC and AML Compliance',
+      'Transaction Reconciliation',
+    ],
+  },
+];
+
+export function IndustriesSection() {
+  const { ref, isVisible } = useScrollAnimation();
+
+  return (
+    <section
+      id="industries"
+      className="py-20 lg:py-28 bg-background"
+      data-testid="section-industries"
+    >
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div
+          ref={ref}
+          className={`text-center mb-16 transition-all duration-700 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}
+        >
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
+            Industry-Focused Solutions
+          </h2>
+          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
+            Specialized automation workflows designed for your industry's unique needs
+          </p>
+        </div>
+
+        {/* Industries Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+          {industries.map((industry, index) => (
+            <Card
+              key={industry.title}
+              className={`relative overflow-hidden card-hover-lift transition-all duration-500 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+              style={{ transitionDelay: `${index * 100}ms` }}
+              data-testid={`card-industry-${industry.title.toLowerCase().replace(/[&\s]+/g, '-')}`}
+            >
+              {/* Top accent bar instead of left border */}
+              <div className={`absolute top-0 left-0 right-0 h-1 ${industry.accentColor}`} />
+              
+              <CardHeader className="flex flex-row items-center gap-4 pb-4 pt-6">
+                <div className={`p-3 rounded-xl ${industry.iconBg}`}>
+                  <industry.icon className={`h-6 w-6 ${industry.iconColor}`} />
+                </div>
+                <CardTitle className="text-xl">{industry.title}</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <ul className="space-y-3">
+                  {industry.features.map((feature, featureIndex) => (
+                    <li
+                      key={featureIndex}
+                      className="flex items-start gap-3 text-muted-foreground"
+                    >
+                      <Check className={`h-4 w-4 mt-0.5 flex-shrink-0 ${industry.iconColor}`} />
+                      <span>{feature}</span>
+                    </li>
+                  ))}
+                </ul>
+              </CardContent>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
