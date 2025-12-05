@@ -1,174 +1,171 @@
-import { useState } from 'react';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
-
-const categories = [
-  { id: 'all', label: 'All' },
-  { id: 'agentic-ai', label: 'Agentic AI' },
-  { id: 'voice-ai', label: 'Voice AI' },
-  { id: 'crm', label: 'CRM' },
-  { id: 'payment', label: 'Payment Gateways' },
-  { id: 'ecommerce', label: 'eCommerce' },
-  { id: 'project', label: 'Project Management' },
-  { id: 'marketing', label: 'Marketing' },
-  { id: 'ops', label: 'Ops Management' },
-];
+import { 
+  SiSlack, 
+  SiHubspot, 
+  SiSalesforce, 
+  SiAirtable, 
+  SiNotion,
+  SiZapier,
+  SiShopify,
+  SiStripe,
+  SiTwilio,
+  SiMailchimp,
+  SiAsana,
+  SiTrello,
+  SiOpenai,
+  SiGooglecloud,
+  SiFigma,
+  SiZendesk,
+  SiIntercom,
+  SiMongodb,
+  SiPostgresql,
+  SiGithub
+} from 'react-icons/si';
 
 const tools = [
-  // CRM (6)
-  { name: 'Salesforce', category: 'crm', color: 'bg-sky-500' },
-  { name: 'HighLevel', category: 'crm', color: 'bg-emerald-500' },
-  { name: 'Pipedrive', category: 'crm', color: 'bg-green-600' },
-  { name: 'Keap', category: 'crm', color: 'bg-blue-600' },
-  { name: 'Zoho CRM', category: 'crm', color: 'bg-red-500' },
-  { name: 'HubSpot', category: 'crm', color: 'bg-orange-500' },
-  // Marketing (7)
-  { name: 'Google Ads', category: 'marketing', color: 'bg-blue-500' },
-  { name: 'Facebook Ads', category: 'marketing', color: 'bg-blue-600' },
-  { name: 'LinkedIn Ads', category: 'marketing', color: 'bg-blue-700' },
-  { name: 'Apollo.io', category: 'marketing', color: 'bg-purple-500' },
-  { name: 'Clay', category: 'marketing', color: 'bg-orange-500' },
-  { name: 'Hunter.io', category: 'marketing', color: 'bg-orange-600' },
-  { name: 'Typeform', category: 'marketing', color: 'bg-neutral-700' },
-  { name: 'Mailchimp', category: 'marketing', color: 'bg-amber-400' },
-  // Project Management (6)
-  { name: 'Airtable', category: 'project', color: 'bg-teal-500' },
-  { name: 'Monday.com', category: 'project', color: 'bg-pink-500' },
-  { name: 'Notion', category: 'project', color: 'bg-neutral-700' },
-  { name: 'Asana', category: 'project', color: 'bg-rose-500' },
-  { name: 'Trello', category: 'project', color: 'bg-sky-500' },
-  { name: 'ClickUp', category: 'project', color: 'bg-violet-600' },
-  // Ops Management (8)
-  { name: 'Slack', category: 'ops', color: 'bg-purple-700' },
-  { name: 'Google Workspace', category: 'ops', color: 'bg-blue-500' },
-  { name: 'Microsoft Teams', category: 'ops', color: 'bg-indigo-600' },
-  { name: 'Gmail', category: 'ops', color: 'bg-red-500' },
-  { name: 'Power BI', category: 'ops', color: 'bg-amber-500' },
-  { name: 'Apify', category: 'ops', color: 'bg-teal-600' },
-  { name: 'Telegram', category: 'ops', color: 'bg-sky-400' },
-  { name: 'Supabase', category: 'ops', color: 'bg-emerald-500' },
-  // Payment Gateways (4)
-  { name: 'Stripe', category: 'payment', color: 'bg-indigo-500' },
-  { name: 'PayPal', category: 'payment', color: 'bg-blue-600' },
-  { name: 'Square', category: 'payment', color: 'bg-neutral-800' },
-  { name: 'Razorpay', category: 'payment', color: 'bg-blue-500' },
-  // eCommerce (5)
-  { name: 'WordPress', category: 'ecommerce', color: 'bg-blue-800' },
-  { name: 'Shopify', category: 'ecommerce', color: 'bg-green-600' },
-  { name: 'WooCommerce', category: 'ecommerce', color: 'bg-purple-600' },
-  { name: 'Magento', category: 'ecommerce', color: 'bg-orange-600' },
-  { name: 'BigCommerce', category: 'ecommerce', color: 'bg-neutral-700' },
-  // Agentic AI (6)
-  { name: 'ChatGPT', category: 'agentic-ai', color: 'bg-emerald-600' },
-  { name: 'Claude', category: 'agentic-ai', color: 'bg-orange-600' },
-  { name: 'Bolt', category: 'agentic-ai', color: 'bg-amber-500' },
-  { name: 'Lovable', category: 'agentic-ai', color: 'bg-pink-500' },
-  { name: 'Gemini', category: 'agentic-ai', color: 'bg-blue-500' },
-  { name: 'Perplexity', category: 'agentic-ai', color: 'bg-teal-500' },
-  // Voice AI (5)
-  { name: 'Vapi', category: 'voice-ai', color: 'bg-violet-500' },
-  { name: 'Twilio', category: 'voice-ai', color: 'bg-red-600' },
-  { name: 'ElevenLabs', category: 'voice-ai', color: 'bg-neutral-800' },
-  { name: 'Bland AI', category: 'voice-ai', color: 'bg-indigo-500' },
-  { name: 'Deepgram', category: 'voice-ai', color: 'bg-green-600' },
+  { name: 'Make', icon: null, color: '#6C63FF', textColor: 'text-white' },
+  { name: 'Zapier', icon: SiZapier, color: '#FF4F00' },
+  { name: 'Slack', icon: SiSlack, color: '#4A154B' },
+  { name: 'HubSpot', icon: SiHubspot, color: '#FF7A59' },
+  { name: 'Salesforce', icon: SiSalesforce, color: '#00A1E0' },
+  { name: 'Airtable', icon: SiAirtable, color: '#18BFFF' },
+  { name: 'n8n', icon: null, color: '#EA4B71', textColor: 'text-white' },
+  { name: 'Monday', icon: null, color: '#FF3D57', textColor: 'text-white' },
+  { name: 'Notion', icon: SiNotion, color: '#000000' },
+  { name: 'Shopify', icon: SiShopify, color: '#96BF48' },
+  { name: 'Stripe', icon: SiStripe, color: '#635BFF' },
+  { name: 'Twilio', icon: SiTwilio, color: '#F22F46' },
+  { name: 'OpenAI', icon: SiOpenai, color: '#412991' },
+  { name: 'Google', icon: SiGooglecloud, color: '#4285F4' },
+  { name: 'GitHub', icon: SiGithub, color: '#181717' },
+  { name: 'Mailchimp', icon: SiMailchimp, color: '#FFE01B' },
+  { name: 'Asana', icon: SiAsana, color: '#F06A6A' },
+  { name: 'Trello', icon: SiTrello, color: '#0052CC' },
+  { name: 'MongoDB', icon: SiMongodb, color: '#47A248' },
+  { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
+  { name: 'Figma', icon: SiFigma, color: '#F24E1E' },
+  { name: 'Zendesk', icon: SiZendesk, color: '#03363D' },
+  { name: 'Intercom', icon: SiIntercom, color: '#1F8DED' },
 ];
+
+function LogoItem({ tool }: { tool: typeof tools[0] }) {
+  const IconComponent = tool.icon;
+  
+  return (
+    <div 
+      className="flex items-center justify-center mx-8 md:mx-12 flex-shrink-0"
+      data-testid={`logo-${tool.name.toLowerCase()}`}
+    >
+      {IconComponent ? (
+        <div className="flex items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+          <IconComponent 
+            className="h-8 w-8 md:h-10 md:w-10" 
+            style={{ color: tool.color }}
+            aria-hidden="true"
+          />
+          <span className="text-lg md:text-xl font-semibold text-foreground hidden sm:block">
+            {tool.name}
+          </span>
+        </div>
+      ) : (
+        <div 
+          className="flex items-center gap-2 px-4 py-2 rounded-lg opacity-60 hover:opacity-100 transition-opacity duration-300"
+          style={{ backgroundColor: tool.color }}
+        >
+          <span className={`text-lg md:text-xl font-bold ${tool.textColor || 'text-foreground'}`}>
+            {tool.name}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function MarqueeTrack({ direction = 'left' }: { direction?: 'left' | 'right' }) {
+  const animationClass = direction === 'left' ? 'animate-marquee-left' : 'animate-marquee-right';
+  
+  return (
+    <div 
+      className={`flex ${animationClass}`}
+      aria-hidden="true"
+    >
+      {tools.map((tool, index) => (
+        <LogoItem key={`${tool.name}-${index}`} tool={tool} />
+      ))}
+    </div>
+  );
+}
 
 export function ToolsSection() {
   const { ref, isVisible } = useScrollAnimation();
-  const [activeCategory, setActiveCategory] = useState('all');
-
-  const filteredTools = activeCategory === 'all'
-    ? tools
-    : tools.filter((tool) => tool.category === activeCategory);
 
   return (
     <section
       id="tools"
-      className="py-20 lg:py-28 section-mint"
+      className="py-16 lg:py-20 bg-background overflow-hidden"
       data-testid="section-tools"
     >
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Header */}
-        <div
-          ref={ref}
-          className={`text-center mb-12 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
+      {/* Header */}
+      <div
+        ref={ref}
+        className={`text-center mb-12 px-4 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+      >
+        <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-foreground mb-3">
+          Trusted by Industry Leaders
+        </h2>
+        <p className="text-muted-foreground max-w-2xl mx-auto">
+          We integrate with 100+ tools and platforms to automate your workflows
+        </p>
+      </div>
+
+      {/* Marquee Container */}
+      <div 
+        className={`relative transition-all duration-700 ${
+          isVisible ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{ transitionDelay: '200ms' }}
+      >
+        {/* Gradient Masks */}
+        <div className="absolute left-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-r from-background to-transparent z-10 pointer-events-none" />
+        <div className="absolute right-0 top-0 bottom-0 w-20 md:w-40 bg-gradient-to-l from-background to-transparent z-10 pointer-events-none" />
+
+        {/* First Row - scrolling left */}
+        <div 
+          className="flex overflow-hidden py-4 group"
+          role="marquee"
+          aria-label="Integration partners scrolling left"
         >
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-foreground mb-4">
-            Tools & Platforms We Work With
-          </h2>
-          <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Almost any tool which has APIs available
-          </p>
+          <div className="flex motion-reduce:animate-none motion-reduce:justify-center">
+            <MarqueeTrack direction="left" />
+            <MarqueeTrack direction="left" />
+          </div>
         </div>
 
-        {/* Category Filter Buttons */}
-        <div
-          className={`flex flex-wrap justify-center gap-2 mb-12 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
-          style={{ transitionDelay: '200ms' }}
-          role="group"
-          aria-label="Filter tools by category"
+        {/* Second Row - scrolling right (reversed tools) */}
+        <div 
+          className="flex overflow-hidden py-4 group"
+          role="marquee"
+          aria-label="Integration partners scrolling right"
         >
-          {categories.map((category) => (
-            <button
-              key={category.id}
-              aria-pressed={activeCategory === category.id}
-              onClick={() => setActiveCategory(category.id)}
-              className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 ${
-                activeCategory === category.id
-                  ? 'bg-primary text-primary-foreground shadow-md'
-                  : 'bg-card text-muted-foreground hover:bg-card/80 border border-card-border'
-              }`}
-              data-testid={`button-category-${category.id}`}
-            >
-              {category.label}
-            </button>
-          ))}
+          <div className="flex motion-reduce:animate-none motion-reduce:justify-center">
+            <MarqueeTrack direction="right" />
+            <MarqueeTrack direction="right" />
+          </div>
         </div>
+      </div>
 
-        {/* Tools Grid */}
-        <div
-          aria-live="polite"
-          aria-atomic="false"
-          className={`grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-7 gap-4 lg:gap-6 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
-          style={{ transitionDelay: '300ms' }}
-        >
-          {filteredTools.map((tool) => (
-            <div
-              key={`${tool.name}-${tool.category}`}
-              className="group flex flex-col items-center p-4 rounded-xl bg-card border border-card-border shadow-sm card-hover-lift transition-all duration-300"
-              data-testid={`tool-${tool.name.toLowerCase().replace(/[\s.]+/g, '-')}`}
-            >
-              <div
-                className={`w-12 h-12 rounded-xl ${tool.color} flex items-center justify-center text-white font-bold text-lg mb-3 group-hover:scale-110 transition-transform shadow-sm`}
-              >
-                {tool.name.charAt(0)}
-              </div>
-              <span className="text-xs sm:text-sm font-medium text-foreground text-center leading-tight">
-                {tool.name}
-              </span>
-            </div>
-          ))}
-        </div>
-
-        {/* Tool Count */}
-        <div
-          className={`text-center mt-8 transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
-          style={{ transitionDelay: '400ms' }}
-        >
-          <p className="text-muted-foreground">
-            Showing <span className="font-bold text-primary">{filteredTools.length}</span> tools
-            {activeCategory === 'all' && (
-              <> and <span className="font-bold text-primary">100+</span> more integrations available</>
-            )}
-          </p>
-        </div>
+      {/* Bottom text */}
+      <div
+        className={`text-center mt-8 px-4 transition-all duration-700 ${
+          isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+        }`}
+        style={{ transitionDelay: '300ms' }}
+      >
+        <p className="text-sm text-muted-foreground">
+          And <span className="font-semibold text-primary">100+ more</span> integrations available
+        </p>
       </div>
     </section>
   );
