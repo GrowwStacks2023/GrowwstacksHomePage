@@ -5,11 +5,11 @@ import { Menu, X, ChevronRight } from 'lucide-react';
 
 const navItems = [
   { label: 'Home', href: '#home' },
+  { label: 'AI Solutions', href: '#ai-solutions' },
+  { label: 'Frameworks', href: '#frameworks' },
+  { label: 'Case Studies', href: '#case-studies' },
   { label: 'Services', href: '#services' },
-  { label: 'Industries', href: '#industries' },
   { label: 'Tools', href: '#tools' },
-  { label: 'Why Us', href: '#why-us' },
-  { label: 'AI Store', href: '#ai-store' },
   { label: 'Contact', href: '#contact' },
 ];
 
