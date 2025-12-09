@@ -3,14 +3,12 @@ import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 import { ArrowRight, CheckCircle, Users, Zap } from 'lucide-react';
-import heroImage1 from '@assets/stock_images/professional_busines_a5f38627.jpg';
-import heroImage2 from '@assets/stock_images/professional_busines_8c098ec7.jpg';
-import heroImage3 from '@assets/stock_images/professional_busines_00943900.jpg';
+import goldPartnerImage from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg';
+import teamImage from '@assets/stock_images/diverse_business_tea_8ee92351.jpg';
 
 const heroImages = [
-  { src: heroImage1, alt: 'Business team collaborating on automation strategy' },
-  { src: heroImage2, alt: 'Professionals discussing AI solutions' },
-  { src: heroImage3, alt: 'Team meeting for business process optimization' },
+  { src: goldPartnerImage, alt: 'Growwstacks team celebrating Make.com Platinum Partner certification' },
+  { src: teamImage, alt: 'Growwstacks team collaborating on automation solutions' },
 ];
 
 const trustBadges = [
@@ -25,7 +23,7 @@ export function HeroSection() {
   useEffect(() => {
     const interval = setInterval(() => {
       setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
-    }, 4000);
+    }, 2000);
     return () => clearInterval(interval);
   }, []);
 
