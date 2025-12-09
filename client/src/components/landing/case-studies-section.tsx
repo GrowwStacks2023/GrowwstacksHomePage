@@ -1,3 +1,4 @@
+import { Link } from 'wouter';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -73,13 +74,6 @@ const caseStudies = [
 
 export function CaseStudiesSection() {
   const { ref, isVisible } = useScrollAnimation();
-
-  const scrollToContact = () => {
-    const element = document.querySelector('#contact');
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-    }
-  };
 
   return (
     <section
@@ -192,15 +186,23 @@ export function CaseStudiesSection() {
 
         {/* CTA */}
         <div
-          className={`text-center mt-12 transition-all duration-700 ${
+          className={`text-center mt-12 flex flex-col sm:flex-row items-center justify-center gap-4 transition-all duration-700 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
           style={{ transitionDelay: '600ms' }}
         >
-          <Button size="lg" onClick={scrollToContact} data-testid="button-case-studies-cta">
-            Get Similar Results
-            <ArrowRight className="ml-2 h-4 w-4" />
-          </Button>
+          <Link href="/case-studies">
+            <Button variant="outline" size="lg" data-testid="button-view-all-case-studies">
+              View All Case Studies
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
+          <Link href="/contact">
+            <Button size="lg" data-testid="button-case-studies-cta">
+              Get Similar Results
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>

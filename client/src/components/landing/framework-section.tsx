@@ -1,6 +1,8 @@
+import { Link } from 'wouter';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
+import { Button } from '@/components/ui/button';
 import { 
   Users, 
   Share2, 
@@ -175,6 +177,21 @@ export function FrameworkSection() {
               </Card>
             </div>
           ))}
+        </div>
+
+        {/* View All CTA */}
+        <div
+          className={`text-center mt-12 transition-all duration-700 ${
+            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+          }`}
+          style={{ transitionDelay: '500ms' }}
+        >
+          <Link href="/frameworks">
+            <Button variant="outline" size="lg" data-testid="button-view-all-frameworks">
+              View All Frameworks
+              <ArrowRight className="ml-2 h-4 w-4" />
+            </Button>
+          </Link>
         </div>
       </div>
     </section>
