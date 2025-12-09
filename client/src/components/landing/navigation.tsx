@@ -5,14 +5,13 @@ import { ThemeToggle } from '@/components/theme-toggle';
 import { Menu, X, ChevronRight } from 'lucide-react';
 
 const navItems = [
-  { label: 'Home', href: '#home', isPage: false },
-  { label: 'AI Solutions', href: '#ai-solutions', isPage: false },
-  { label: 'Frameworks', href: '#frameworks', isPage: false },
-  { label: 'Case Studies', href: '#case-studies', isPage: false },
-  { label: 'Services', href: '#services', isPage: false },
-  { label: 'Tools', href: '#tools', isPage: false },
+  { label: 'Home', href: '/', isPage: true },
+  { label: 'Services', href: '/services', isPage: true },
+  { label: 'Frameworks', href: '/frameworks', isPage: true },
+  { label: 'Case Studies', href: '/case-studies', isPage: true },
+  { label: 'About', href: '/about', isPage: true },
   { label: 'Careers', href: '/careers', isPage: true },
-  { label: 'Contact', href: '#contact', isPage: false },
+  { label: 'Contact', href: '/contact', isPage: true },
 ];
 
 export function Navigation() {
@@ -140,12 +139,8 @@ export function Navigation() {
         <nav className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8" aria-label="Main navigation">
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
-            <a
-              href="#home"
-              onClick={(e) => {
-                e.preventDefault();
-                scrollToSection('#home');
-              }}
+            <Link
+              href="/"
               className="flex items-center gap-1 group"
               data-testid="link-logo"
               aria-label="Growwstacks - Go to homepage"
@@ -157,7 +152,7 @@ export function Navigation() {
                 <ChevronRight className="h-5 w-5 -mr-2" />
                 <ChevronRight className="h-5 w-5" />
               </span>
-            </a>
+            </Link>
 
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1">
@@ -192,13 +187,11 @@ export function Navigation() {
             <div className="flex items-center gap-2">
               <ThemeToggle />
               
-              <Button
-                onClick={() => scrollToSection('#contact')}
-                className="hidden sm:flex"
-                data-testid="button-book-consultation"
-              >
-                Book Consultation
-              </Button>
+              <Link href="/contact" className="hidden sm:flex">
+                <Button data-testid="button-book-consultation">
+                  Book Consultation
+                </Button>
+              </Link>
 
               {/* Mobile Menu Toggle */}
               <Button
@@ -273,14 +266,15 @@ export function Navigation() {
                 )
               ))}
               <div className="pt-4">
-                <Button
-                  ref={lastFocusableRef}
-                  onClick={() => closeMenuAndScroll('#contact')}
-                  className="w-full"
-                  data-testid="button-mobile-book-consultation"
-                >
-                  Book Consultation
-                </Button>
+                <Link href="/contact" onClick={() => setIsMobileMenuOpen(false)}>
+                  <Button
+                    ref={lastFocusableRef}
+                    className="w-full"
+                    data-testid="button-mobile-book-consultation"
+                  >
+                    Book Consultation
+                  </Button>
+                </Link>
               </div>
             </div>
           </div>

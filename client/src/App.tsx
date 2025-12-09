@@ -5,6 +5,11 @@ import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { ThemeProvider } from "@/components/theme-provider";
 import LandingPage from "@/pages/landing";
+import ServicesPage from "@/pages/services";
+import FrameworksPage from "@/pages/frameworks";
+import CaseStudiesPage from "@/pages/case-studies";
+import AboutPage from "@/pages/about";
+import ContactPage from "@/pages/contact";
 import CareersPage from "@/pages/careers";
 import NotFound from "@/pages/not-found";
 
@@ -12,6 +17,11 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={LandingPage} />
+      <Route path="/services" component={ServicesPage} />
+      <Route path="/frameworks" component={FrameworksPage} />
+      <Route path="/case-studies" component={CaseStudiesPage} />
+      <Route path="/about" component={AboutPage} />
+      <Route path="/contact" component={ContactPage} />
       <Route path="/careers" component={CareersPage} />
       <Route component={NotFound} />
     </Switch>
