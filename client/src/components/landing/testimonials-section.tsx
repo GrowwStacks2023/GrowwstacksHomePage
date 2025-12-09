@@ -1,6 +1,9 @@
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 import { Card, CardContent } from '@/components/ui/card';
 import { Play, Star, Quote } from 'lucide-react';
+import testimonialPhoto1 from '@assets/stock_images/professional_busines_374f427f.jpg';
+import testimonialPhoto2 from '@assets/stock_images/professional_busines_e3c7df65.jpg';
+import testimonialPhoto3 from '@assets/stock_images/professional_busines_cdbc2302.jpg';
 
 const testimonials = [
   {
@@ -9,7 +12,8 @@ const testimonials = [
     quote:
       'They consistently met deadlines, communicated effectively, and delivered a high-quality automation solution.',
     rating: 5,
-    image: 'A',
+    image: testimonialPhoto1,
+    initials: 'A',
   },
   {
     name: 'Andrey Avetov',
@@ -17,7 +21,8 @@ const testimonials = [
     quote:
       'Highly recommend these guys. Extremely professional. Were able to quickly help us with a complicated workflow that several others had failed at.',
     rating: 5,
-    image: 'AA',
+    image: testimonialPhoto2,
+    initials: 'AA',
   },
   {
     name: 'Noor Webbed',
@@ -25,7 +30,8 @@ const testimonials = [
     quote:
       'Very knowledgeable around database automation using Make and GPT api integration. Works quickly and with integrity, good availability and decent communication.',
     rating: 5,
-    image: 'NW',
+    image: testimonialPhoto3,
+    initials: 'NW',
   },
 ];
 
@@ -66,21 +72,22 @@ export function TestimonialsSection() {
               data-testid={`card-testimonial-${index}`}
             >
               <CardContent className="p-6 lg:p-8">
-                {/* Video Thumbnail Placeholder */}
-                <div className="relative aspect-video rounded-xl bg-gradient-to-br from-primary/20 to-primary/5 mb-6 flex items-center justify-center group cursor-pointer overflow-hidden">
-                  <div className="absolute inset-0 bg-gradient-to-br from-primary/30 to-primary/10 group-hover:opacity-80 transition-opacity" />
-                  <div className="relative z-10 flex flex-col items-center">
-                    <div className="p-4 rounded-full bg-primary/90 text-primary-foreground group-hover:scale-110 transition-transform">
+                {/* Photo with Video Play Button */}
+                <div className="relative aspect-video rounded-xl overflow-hidden mb-6 group cursor-pointer">
+                  <img 
+                    src={testimonial.image} 
+                    alt={`${testimonial.name} - Client testimonial`}
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-black/20 to-transparent group-hover:from-black/70 transition-colors" />
+                  <div className="absolute inset-0 flex items-center justify-center">
+                    <div className="p-4 rounded-full bg-primary/90 text-primary-foreground group-hover:scale-110 transition-transform shadow-lg">
                       <Play className="h-8 w-8" fill="currentColor" />
                     </div>
-                    <span className="mt-2 text-sm font-medium text-foreground/80">
-                      Watch Testimonial
-                    </span>
                   </div>
-                  {/* Profile Initial */}
-                  <div className="absolute top-4 left-4 w-12 h-12 rounded-full bg-primary flex items-center justify-center text-primary-foreground font-bold text-lg">
-                    {testimonial.image}
-                  </div>
+                  <span className="absolute bottom-3 left-0 right-0 text-center text-sm font-medium text-white/90">
+                    Watch Testimonial
+                  </span>
                 </div>
 
                 {/* Quote */}

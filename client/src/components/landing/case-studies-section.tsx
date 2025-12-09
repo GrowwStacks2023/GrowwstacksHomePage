@@ -10,6 +10,9 @@ import {
   ArrowRight,
   Quote
 } from 'lucide-react';
+import caseStudyPhoto1 from '@assets/stock_images/professional_busines_d8e26518.jpg';
+import caseStudyPhoto2 from '@assets/stock_images/professional_busines_6f7acab8.jpg';
+import caseStudyPhoto3 from '@assets/stock_images/professional_busines_d0c76156.jpg';
 
 const caseStudies = [
   {
@@ -28,6 +31,7 @@ const caseStudies = [
     testimonial: 'Growwstacks transformed our sales pipeline. The AI agents qualify leads 24/7 and our team focuses only on closing deals.',
     author: 'Sarah Chen',
     role: 'VP of Sales',
+    photo: caseStudyPhoto1,
   },
   {
     id: 2,
@@ -45,6 +49,7 @@ const caseStudies = [
     testimonial: 'Our patients love the instant scheduling. No more hold times, no more missed appointments.',
     author: 'Dr. Michael Roberts',
     role: 'Practice Director',
+    photo: caseStudyPhoto2,
   },
   {
     id: 3,
@@ -62,6 +67,7 @@ const caseStudies = [
     testimonial: 'The chatbot handles 80% of inquiries autonomously. Our agents now focus on high-value client relationships.',
     author: 'James Morrison',
     role: 'Operations Head',
+    photo: caseStudyPhoto3,
   },
 ];
 
@@ -167,9 +173,11 @@ export function CaseStudiesSection() {
                       </p>
                     </div>
                     <div className="flex items-center gap-3">
-                      <div className="w-10 h-10 rounded-full bg-muted flex items-center justify-center text-sm font-medium text-foreground">
-                        {study.author.split(' ').map(n => n[0]).join('')}
-                      </div>
+                      <img 
+                        src={study.photo} 
+                        alt={study.author}
+                        className="w-10 h-10 rounded-full object-cover"
+                      />
                       <div>
                         <p className="font-semibold text-foreground text-sm">{study.author}</p>
                         <p className="text-xs text-muted-foreground">{study.role}</p>

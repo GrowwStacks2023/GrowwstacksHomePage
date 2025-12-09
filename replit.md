@@ -7,11 +7,15 @@ This is a modern, responsive landing page for Growwstacks - a Business Process A
 The landing page features 18+ distinct sections including hero, partner badges, AI-first delivery, **AI Solutions** (Agentic AI, Voice Agents, Chatbots), **RAG/MCP Capabilities**, **Growwstacks Frameworks** (Lead Gen, Social Media), **Case Studies**, services, industries, tools integration, testimonials, and contact form. It emphasizes Growwstacks' expertise as Make.com Platinum Partners, Zapier Certified Experts, and AI-first development capabilities.
 
 ## Recent Changes (December 2025)
+- **Humanized website with real photos** throughout - hero section team photo, testimonials with professional headshots, case studies with client photos
+- **Created Careers page** (/careers) with job listings, company culture, benefits, and values sections
+- Added "Careers" link to main navigation (desktop and mobile)
 - Added AI Solutions section showcasing Agentic AI, Voice AI Agents, and AI Chatbots with stats, features, and use cases
 - Added RAG/MCP section explaining Retrieval-Augmented Generation and Model Context Protocol capabilities
 - Added Growwstacks Frameworks section with Lead Generation and Social Media automation playbooks
 - Added Case Studies section with 3 client success stories (TechScale, MediCare Plus, PropTech Global)
 - Updated navigation to highlight AI-focused sections
+- **Tools section redesigned** as horizontal scrolling logo carousel with 23 major platform logos (Make, Zapier, n8n, HubSpot, Salesforce, Slack, etc.) with CSS-only marquee animation
 
 ## User Preferences
 

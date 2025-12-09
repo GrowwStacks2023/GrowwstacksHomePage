@@ -1,16 +1,18 @@
 import { useState, useEffect, useCallback, useRef } from 'react';
+import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { Menu, X, ChevronRight } from 'lucide-react';
 
 const navItems = [
-  { label: 'Home', href: '#home' },
-  { label: 'AI Solutions', href: '#ai-solutions' },
-  { label: 'Frameworks', href: '#frameworks' },
-  { label: 'Case Studies', href: '#case-studies' },
-  { label: 'Services', href: '#services' },
-  { label: 'Tools', href: '#tools' },
-  { label: 'Contact', href: '#contact' },
+  { label: 'Home', href: '#home', isPage: false },
+  { label: 'AI Solutions', href: '#ai-solutions', isPage: false },
+  { label: 'Frameworks', href: '#frameworks', isPage: false },
+  { label: 'Case Studies', href: '#case-studies', isPage: false },
+  { label: 'Services', href: '#services', isPage: false },
+  { label: 'Tools', href: '#tools', isPage: false },
+  { label: 'Careers', href: '/careers', isPage: true },
+  { label: 'Contact', href: '#contact', isPage: false },
 ];
 
 export function Navigation() {
@@ -160,18 +162,29 @@ export function Navigation() {
             {/* Desktop Navigation */}
             <div className="hidden lg:flex items-center gap-1">
               {navItems.map((item) => (
-                <a
-                  key={item.label}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    scrollToSection(item.href);
-                  }}
-                  className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover-elevate"
-                  data-testid={`link-nav-${item.label.toLowerCase().replace(' ', '-')}`}
-                >
-                  {item.label}
-                </a>
+                item.isPage ? (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover-elevate"
+                    data-testid={`link-nav-${item.label.toLowerCase().replace(' ', '-')}`}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.label}
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      scrollToSection(item.href);
+                    }}
+                    className="px-4 py-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors rounded-md hover-elevate"
+                    data-testid={`link-nav-${item.label.toLowerCase().replace(' ', '-')}`}
+                  >
+                    {item.label}
+                  </a>
+                )
               ))}
             </div>
 
@@ -233,19 +246,31 @@ export function Navigation() {
           >
             <div className="px-4 py-6 space-y-2 max-h-[calc(100vh-4rem)] overflow-y-auto">
               {navItems.map((item, index) => (
-                <a
-                  key={item.label}
-                  ref={index === 0 ? firstMenuItemRef : undefined}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    closeMenuAndScroll(item.href);
-                  }}
-                  className="block px-4 py-3 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
-                  data-testid={`link-mobile-nav-${item.label.toLowerCase().replace(' ', '-')}`}
-                >
-                  {item.label}
-                </a>
+                item.isPage ? (
+                  <Link
+                    key={item.label}
+                    href={item.href}
+                    onClick={() => setIsMobileMenuOpen(false)}
+                    className="block px-4 py-3 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                    data-testid={`link-mobile-nav-${item.label.toLowerCase().replace(' ', '-')}`}
+                  >
+                    {item.label}
+                  </Link>
+                ) : (
+                  <a
+                    key={item.label}
+                    ref={index === 0 ? firstMenuItemRef : undefined}
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      closeMenuAndScroll(item.href);
+                    }}
+                    className="block px-4 py-3 text-base font-medium text-muted-foreground hover:text-foreground hover:bg-accent rounded-md transition-colors focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2"
+                    data-testid={`link-mobile-nav-${item.label.toLowerCase().replace(' ', '-')}`}
+                  >
+                    {item.label}
+                  </a>
+                )
               ))}
               <div className="pt-4">
                 <Button

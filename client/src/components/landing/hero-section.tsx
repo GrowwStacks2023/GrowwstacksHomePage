@@ -1,6 +1,8 @@
 import { Button } from '@/components/ui/button';
+import { Badge } from '@/components/ui/badge';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 import { Play, ArrowRight, Users, Calendar, Code, TrendingUp } from 'lucide-react';
+import teamImage from '@assets/stock_images/diverse_business_tea_8ee92351.jpg';
 
 const stats = [
   { icon: Users, value: '2000+', label: 'Clients Served' },
@@ -88,26 +90,50 @@ export function HeroSection() {
             </Button>
           </div>
 
-          {/* Stats Bar */}
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8 max-w-4xl mx-auto">
-            {stats.map((stat, index) => (
-              <div
-                key={stat.label}
-                className={`flex flex-col items-center p-4 lg:p-6 rounded-xl bg-card/80 backdrop-blur-sm border border-card-border shadow-sm transition-all duration-500 ${
-                  isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-                }`}
-                style={{ transitionDelay: `${(index + 1) * 100}ms` }}
-                data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}
-              >
-                <stat.icon className="h-6 w-6 text-primary mb-2" />
-                <span className="text-2xl lg:text-3xl font-bold text-foreground">
-                  {stat.value}
-                </span>
-                <span className="text-sm text-muted-foreground text-center">
-                  {stat.label}
-                </span>
+          {/* Team Photo with Stats */}
+          <div className="mt-12">
+            {/* Team Photo */}
+            <div 
+              className={`relative max-w-3xl mx-auto mb-8 transition-all duration-700 ${
+                isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+              }`}
+              style={{ transitionDelay: '200ms' }}
+            >
+              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
+                <img 
+                  src={teamImage} 
+                  alt="Growwstacks team collaborating on automation solutions" 
+                  className="w-full h-64 lg:h-80 object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
+                  <p className="text-white font-medium text-sm lg:text-base">Our expert team, ready to transform your business</p>
+                  <Badge className="bg-primary text-primary-foreground">50+ Experts</Badge>
+                </div>
               </div>
-            ))}
+            </div>
+
+            {/* Stats Bar */}
+            <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-8 max-w-4xl mx-auto">
+              {stats.map((stat, index) => (
+                <div
+                  key={stat.label}
+                  className={`flex flex-col items-center p-4 lg:p-6 rounded-xl bg-card/80 backdrop-blur-sm border border-card-border shadow-sm transition-all duration-500 ${
+                    isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
+                  }`}
+                  style={{ transitionDelay: `${(index + 1) * 100 + 300}ms` }}
+                  data-testid={`stat-${stat.label.toLowerCase().replace(/\s+/g, '-')}`}
+                >
+                  <stat.icon className="h-6 w-6 text-primary mb-2" />
+                  <span className="text-2xl lg:text-3xl font-bold text-foreground">
+                    {stat.value}
+                  </span>
+                  <span className="text-sm text-muted-foreground text-center">
+                    {stat.label}
+                  </span>
+                </div>
+              ))}
+            </div>
           </div>
         </div>
       </div>
