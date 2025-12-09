@@ -480,12 +480,38 @@
   }
 }
 
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes marquee-reverse {
+  0% {
+    transform: translateX(-50%);
+  }
+  100% {
+    transform: translateX(0);
+  }
+}
+
 .animate-marquee-left {
   animation: marquee-left 40s linear infinite;
 }
 
 .animate-marquee-right {
   animation: marquee-right 40s linear infinite;
+}
+
+.animate-marquee {
+  animation: marquee linear infinite;
+}
+
+.animate-marquee-reverse {
+  animation: marquee-reverse linear infinite;
 }
 
 /* Pause marquee on hover for better accessibility */
@@ -497,7 +523,9 @@
 /* Reduce motion for accessibility */
 @media (prefers-reduced-motion: reduce) {
   .animate-marquee-left,
-  .animate-marquee-right {
+  .animate-marquee-right,
+  .animate-marquee,
+  .animate-marquee-reverse {
     animation: none;
   }
 }

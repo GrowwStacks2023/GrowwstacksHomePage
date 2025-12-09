@@ -8,7 +8,14 @@ import {
   ArrowRight, Users, Award, Target, Heart, Lightbulb, 
   Shield, Rocket, Globe, CheckCircle2, Sparkles, Building
 } from 'lucide-react';
-import teamImage from '@assets/stock_images/diverse_business_tea_8ee92351.jpg';
+import { useState, useEffect } from 'react';
+import goldPartnerImage1 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg';
+import goldPartnerImage2 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(1)_1765282656495.jpg';
+
+const heroImages = [
+  { src: goldPartnerImage1, alt: 'Growwstacks team celebrating Make.com Platinum Partner certification' },
+  { src: goldPartnerImage2, alt: 'Growwstacks full team celebration for Platinum Partner achievement' },
+];
 
 const stats = [
   { value: '2000+', label: 'Projects Completed' },
@@ -54,6 +61,61 @@ const leadership = [
   { name: 'Integration Team', role: 'Platform Expertise', description: 'Certified across 20+ platforms' },
 ];
 
+function AboutImageCarousel() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+    }, 2000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="relative">
+      <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-card border border-border">
+        <div className="relative aspect-[16/10]">
+          {heroImages.map((image, index) => (
+            <img
+              key={index}
+              src={image.src}
+              alt={image.alt}
+              className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-1000 ${
+                index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+              }`}
+              data-testid={`img-about-carousel-${index}`}
+            />
+          ))}
+        </div>
+        
+        <div className="absolute bottom-4 left-1/2 -translate-x-1/2 flex gap-2">
+          {heroImages.map((_, index) => (
+            <button
+              key={index}
+              onClick={() => setCurrentImageIndex(index)}
+              className={`w-2 h-2 rounded-full transition-all ${
+                index === currentImageIndex
+                  ? 'bg-primary w-6'
+                  : 'bg-white/50 hover:bg-white/80'
+              }`}
+              aria-label={`Go to slide ${index + 1}`}
+              data-testid={`button-about-slide-${index}`}
+            />
+          ))}
+        </div>
+      </div>
+
+      <div className="absolute -bottom-6 -left-6 bg-card rounded-xl shadow-lg p-4 border border-border hidden lg:flex items-center gap-3">
+        <Award className="w-8 h-8 text-primary" />
+        <div>
+          <p className="font-semibold text-foreground text-sm">Make.com</p>
+          <p className="text-xs text-muted-foreground">Platinum Partner</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function AboutPage() {
   return (
     <div className="min-h-screen bg-background">
@@ -95,23 +157,7 @@ export default function AboutPage() {
                   </Link>
                 </div>
               </div>
-              <div className="relative">
-                <img 
-                  src={teamImage} 
-                  alt="Growwstacks team collaborating on automation projects"
-                  className="rounded-lg shadow-xl"
-                  data-testid="img-about-team"
-                />
-                <div className="absolute -bottom-6 -left-6 bg-card p-4 rounded-lg shadow-lg border">
-                  <div className="flex items-center gap-2">
-                    <Award className="w-8 h-8 text-primary" />
-                    <div>
-                      <div className="font-bold">Make.com</div>
-                      <div className="text-sm text-muted-foreground">Platinum Partner</div>
-                    </div>
-                  </div>
-                </div>
-              </div>
+              <AboutImageCarousel />
             </div>
 
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mb-20">
