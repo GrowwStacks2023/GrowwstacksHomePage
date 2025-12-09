@@ -4,11 +4,11 @@ import { Button } from '@/components/ui/button';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 import { ArrowRight, CheckCircle, Users, Zap } from 'lucide-react';
 import goldPartnerImage from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg';
-import teamImage from '@assets/stock_images/diverse_business_tea_8ee92351.jpg';
+import teamCelebrationImage from '@assets/IMG_1520_2_1_1765282446848.jpg';
 
 const heroImages = [
   { src: goldPartnerImage, alt: 'Growwstacks team celebrating Make.com Platinum Partner certification' },
-  { src: teamImage, alt: 'Growwstacks team collaborating on automation solutions' },
+  { src: teamCelebrationImage, alt: 'Growwstacks full team celebration for Platinum Partner achievement' },
 ];
 
 const trustBadges = [
@@ -120,13 +120,13 @@ export function HeroSection() {
               <div className="absolute -bottom-4 -left-4 w-32 h-32 bg-primary/10 rounded-full blur-3xl" />
               
               <div className="relative rounded-3xl overflow-hidden shadow-2xl bg-card border border-border">
-                <div className="relative aspect-[4/3]">
+                <div className="relative aspect-[16/10]">
                   {heroImages.map((image, index) => (
                     <img
                       key={index}
                       src={image.src}
                       alt={image.alt}
-                      className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+                      className={`absolute inset-0 w-full h-full object-contain transition-opacity duration-1000 ${
                         index === currentImageIndex ? 'opacity-100' : 'opacity-0'
                       }`}
                     />
