@@ -422,6 +422,197 @@
   );
 }
 
+/* Animated Hero Background - Kyndryl/Yellow.ai Style */
+@keyframes gradient-shift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes orb-float-1 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  25% {
+    transform: translate(100px, -50px) scale(1.1);
+  }
+  50% {
+    transform: translate(50px, 100px) scale(0.9);
+  }
+  75% {
+    transform: translate(-50px, 50px) scale(1.05);
+  }
+}
+
+@keyframes orb-float-2 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(-80px, 80px) scale(1.15);
+  }
+  66% {
+    transform: translate(60px, -40px) scale(0.85);
+  }
+}
+
+@keyframes orb-float-3 {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  20% {
+    transform: translate(40px, 60px) scale(1.1);
+  }
+  40% {
+    transform: translate(-60px, 30px) scale(0.95);
+  }
+  60% {
+    transform: translate(-30px, -50px) scale(1.05);
+  }
+  80% {
+    transform: translate(50px, -20px) scale(0.9);
+  }
+}
+
+@keyframes pulse-slow {
+  0%, 100% {
+    opacity: 0.4;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.8;
+    transform: scale(1.2);
+  }
+}
+
+.animate-pulse-slow {
+  animation: pulse-slow 4s ease-in-out infinite;
+}
+
+.hero-animated-gradient {
+  background: linear-gradient(
+    135deg,
+    hsl(145 60% 95%) 0%,
+    hsl(0 0% 100%) 25%,
+    hsl(210 40% 96%) 50%,
+    hsl(145 40% 92%) 75%,
+    hsl(0 0% 100%) 100%
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+.dark .hero-animated-gradient {
+  background: linear-gradient(
+    135deg,
+    hsl(220 17% 6%) 0%,
+    hsl(145 20% 8%) 25%,
+    hsl(270 20% 10%) 50%,
+    hsl(210 20% 8%) 75%,
+    hsl(220 17% 6%) 100%
+  );
+  background-size: 400% 400%;
+  animation: gradient-shift 15s ease infinite;
+}
+
+.floating-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(80px);
+  pointer-events: none;
+}
+
+.orb-1 {
+  width: 600px;
+  height: 600px;
+  background: radial-gradient(circle, hsl(145 100% 39% / 0.15) 0%, transparent 70%);
+  top: -10%;
+  right: -10%;
+  animation: orb-float-1 20s ease-in-out infinite;
+}
+
+.orb-2 {
+  width: 500px;
+  height: 500px;
+  background: radial-gradient(circle, hsl(210 100% 50% / 0.1) 0%, transparent 70%);
+  bottom: -15%;
+  left: -10%;
+  animation: orb-float-2 25s ease-in-out infinite;
+}
+
+.orb-3 {
+  width: 400px;
+  height: 400px;
+  background: radial-gradient(circle, hsl(270 80% 60% / 0.08) 0%, transparent 70%);
+  top: 30%;
+  left: 20%;
+  animation: orb-float-3 18s ease-in-out infinite;
+}
+
+.orb-4 {
+  width: 350px;
+  height: 350px;
+  background: radial-gradient(circle, hsl(145 100% 39% / 0.12) 0%, transparent 70%);
+  bottom: 20%;
+  right: 15%;
+  animation: orb-float-2 22s ease-in-out infinite reverse;
+}
+
+.orb-5 {
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, hsl(30 100% 50% / 0.06) 0%, transparent 70%);
+  top: 10%;
+  left: 40%;
+  animation: orb-float-1 28s ease-in-out infinite;
+}
+
+.dark .orb-1 {
+  background: radial-gradient(circle, hsl(145 100% 39% / 0.2) 0%, transparent 70%);
+}
+
+.dark .orb-2 {
+  background: radial-gradient(circle, hsl(210 100% 50% / 0.15) 0%, transparent 70%);
+}
+
+.dark .orb-3 {
+  background: radial-gradient(circle, hsl(270 80% 60% / 0.12) 0%, transparent 70%);
+}
+
+.dark .orb-4 {
+  background: radial-gradient(circle, hsl(145 100% 39% / 0.18) 0%, transparent 70%);
+}
+
+.dark .orb-5 {
+  background: radial-gradient(circle, hsl(30 100% 50% / 0.1) 0%, transparent 70%);
+}
+
+.hero-grid-pattern {
+  background-image: 
+    linear-gradient(hsl(var(--primary) / 0.1) 1px, transparent 1px),
+    linear-gradient(90deg, hsl(var(--primary) / 0.1) 1px, transparent 1px);
+  background-size: 50px 50px;
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .hero-animated-gradient {
+    animation: none;
+  }
+  .floating-orb {
+    animation: none;
+  }
+  .animate-pulse-slow {
+    animation: none;
+  }
+}
+
 /* Section backgrounds */
 .section-light-gray {
   background-color: hsl(var(--brand-light-gray));

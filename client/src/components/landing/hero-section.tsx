@@ -20,33 +20,31 @@ export function HeroSection() {
   return (
     <section
       id="home"
-      className="relative min-h-screen flex items-center hero-gradient overflow-hidden pt-24 lg:pt-0"
+      className="relative min-h-screen flex items-center overflow-hidden pt-24 lg:pt-0"
       data-testid="section-hero"
     >
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <NetworkAnimation />
-      </div>
+      <AnimatedBackground />
 
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none z-[1]">
         <div className="absolute top-[20%] left-0 right-0">
-          <TextCrawler texts={crawlerTexts[0]} direction="left" speed={30} opacity={0.08} />
+          <TextCrawler texts={crawlerTexts[0]} direction="left" speed={40} opacity={0.06} />
         </div>
         <div className="absolute top-[45%] left-0 right-0">
-          <TextCrawler texts={crawlerTexts[1]} direction="right" speed={25} opacity={0.06} />
+          <TextCrawler texts={crawlerTexts[1]} direction="right" speed={35} opacity={0.05} />
         </div>
         <div className="absolute top-[70%] left-0 right-0">
-          <TextCrawler texts={crawlerTexts[2]} direction="left" speed={35} opacity={0.05} />
+          <TextCrawler texts={crawlerTexts[2]} direction="left" speed={45} opacity={0.04} />
         </div>
       </div>
 
-      <div className="relative max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
+      <div className="relative z-[2] max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
         <div
           ref={ref}
           className={`max-w-4xl mx-auto text-center transition-all duration-700 ${
             isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
           }`}
         >
-          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8">
+          <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 mb-8 backdrop-blur-sm">
             <Zap className="h-4 w-4 text-primary" />
             <span className="text-sm font-medium text-primary">
               Platinum Partners with Make.com
@@ -111,8 +109,86 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent pointer-events-none" />
+      <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background to-transparent pointer-events-none z-[3]" />
     </section>
+  );
+}
+
+function AnimatedBackground() {
+  return (
+    <div className="absolute inset-0 overflow-hidden">
+      <div className="hero-animated-gradient absolute inset-0" />
+      
+      <div className="floating-orb orb-1" />
+      <div className="floating-orb orb-2" />
+      <div className="floating-orb orb-3" />
+      <div className="floating-orb orb-4" />
+      <div className="floating-orb orb-5" />
+      
+      <div className="absolute inset-0 hero-grid-pattern opacity-[0.03]" />
+      
+      <svg
+        className="absolute inset-0 w-full h-full opacity-10 dark:opacity-5"
+        viewBox="0 0 1200 800"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        {[
+          { cx: 150, cy: 200, delay: 0 },
+          { cx: 350, cy: 400, delay: 0.3 },
+          { cx: 550, cy: 150, delay: 0.6 },
+          { cx: 750, cy: 350, delay: 0.9 },
+          { cx: 950, cy: 250, delay: 1.2 },
+          { cx: 1100, cy: 450, delay: 1.5 },
+          { cx: 250, cy: 600, delay: 0.4 },
+          { cx: 650, cy: 550, delay: 0.8 },
+          { cx: 850, cy: 650, delay: 1.1 },
+        ].map((node, i) => (
+          <g key={i}>
+            <circle
+              cx={node.cx}
+              cy={node.cy}
+              r="4"
+              fill="hsl(var(--primary))"
+              className="animate-pulse-slow"
+              style={{ animationDelay: `${node.delay}s` }}
+            />
+            <circle
+              cx={node.cx}
+              cy={node.cy}
+              r="12"
+              fill="none"
+              stroke="hsl(var(--primary))"
+              strokeWidth="0.5"
+              opacity="0.5"
+              className="animate-pulse-slow"
+              style={{ animationDelay: `${node.delay}s` }}
+            />
+          </g>
+        ))}
+
+        {[
+          { x1: 150, y1: 200, x2: 350, y2: 400 },
+          { x1: 350, y1: 400, x2: 550, y2: 150 },
+          { x1: 550, y1: 150, x2: 750, y2: 350 },
+          { x1: 750, y1: 350, x2: 950, y2: 250 },
+          { x1: 950, y1: 250, x2: 1100, y2: 450 },
+          { x1: 250, y1: 600, x2: 350, y2: 400 },
+          { x1: 650, y1: 550, x2: 750, y2: 350 },
+          { x1: 850, y1: 650, x2: 950, y2: 250 },
+        ].map((line, i) => (
+          <line
+            key={i}
+            x1={line.x1}
+            y1={line.y1}
+            x2={line.x2}
+            y2={line.y2}
+            stroke="hsl(var(--primary))"
+            strokeWidth="0.5"
+            opacity="0.3"
+          />
+        ))}
+      </svg>
+    </div>
   );
 }
 
@@ -132,7 +208,7 @@ function TextCrawler({
   return (
     <div className="flex overflow-hidden whitespace-nowrap">
       <div 
-        className={`flex gap-8 animate-marquee ${direction === 'right' ? 'animate-marquee-reverse' : ''}`}
+        className={`flex gap-12 ${direction === 'right' ? 'animate-marquee-reverse' : 'animate-marquee'}`}
         style={{ 
           animationDuration: `${speed}s`,
           opacity 
@@ -141,86 +217,12 @@ function TextCrawler({
         {duplicatedTexts.map((text, index) => (
           <span 
             key={index}
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary"
+            className="text-4xl sm:text-5xl lg:text-6xl font-bold text-primary select-none"
           >
             {text}
           </span>
         ))}
       </div>
     </div>
-  );
-}
-
-function NetworkAnimation() {
-  return (
-    <svg
-      className="absolute inset-0 w-full h-full opacity-20 dark:opacity-10"
-      viewBox="0 0 1200 800"
-      preserveAspectRatio="xMidYMid slice"
-    >
-      {[
-        { cx: 150, cy: 200, delay: 0 },
-        { cx: 300, cy: 350, delay: 0.2 },
-        { cx: 450, cy: 150, delay: 0.4 },
-        { cx: 600, cy: 400, delay: 0.6 },
-        { cx: 750, cy: 250, delay: 0.8 },
-        { cx: 900, cy: 450, delay: 1 },
-        { cx: 1050, cy: 300, delay: 1.2 },
-        { cx: 200, cy: 500, delay: 0.3 },
-        { cx: 500, cy: 550, delay: 0.5 },
-        { cx: 800, cy: 600, delay: 0.7 },
-        { cx: 1000, cy: 150, delay: 0.9 },
-      ].map((node, i) => (
-        <g key={i}>
-          <circle
-            cx={node.cx}
-            cy={node.cy}
-            r="8"
-            fill="hsl(var(--primary))"
-            className="animate-float"
-            style={{ animationDelay: `${node.delay}s` }}
-          />
-          <circle
-            cx={node.cx}
-            cy={node.cy}
-            r="20"
-            fill="none"
-            stroke="hsl(var(--primary))"
-            strokeWidth="1"
-            opacity="0.3"
-            className="animate-float"
-            style={{ animationDelay: `${node.delay}s` }}
-          />
-        </g>
-      ))}
-
-      {[
-        { x1: 150, y1: 200, x2: 300, y2: 350 },
-        { x1: 300, y1: 350, x2: 450, y2: 150 },
-        { x1: 450, y1: 150, x2: 600, y2: 400 },
-        { x1: 600, y1: 400, x2: 750, y2: 250 },
-        { x1: 750, y1: 250, x2: 900, y2: 450 },
-        { x1: 900, y1: 450, x2: 1050, y2: 300 },
-        { x1: 150, y1: 200, x2: 200, y2: 500 },
-        { x1: 300, y1: 350, x2: 500, y2: 550 },
-        { x1: 600, y1: 400, x2: 500, y2: 550 },
-        { x1: 750, y1: 250, x2: 800, y2: 600 },
-        { x1: 900, y1: 450, x2: 800, y2: 600 },
-        { x1: 1050, y1: 300, x2: 1000, y2: 150 },
-        { x1: 450, y1: 150, x2: 1000, y2: 150 },
-      ].map((line, i) => (
-        <line
-          key={i}
-          x1={line.x1}
-          y1={line.y1}
-          x2={line.x2}
-          y2={line.y2}
-          stroke="hsl(var(--primary))"
-          strokeWidth="1"
-          className="network-line"
-          style={{ animationDelay: `${i * 0.15}s` }}
-        />
-      ))}
-    </svg>
   );
 }
