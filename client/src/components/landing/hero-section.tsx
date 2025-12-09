@@ -3,12 +3,12 @@ import { Link } from 'wouter';
 import { Button } from '@/components/ui/button';
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 import { ArrowRight, CheckCircle, Users, Zap } from 'lucide-react';
-import goldPartnerImage from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg';
-import teamCelebrationImage from '@assets/IMG_1520_2_1_1765282446848.jpg';
+import goldPartnerImage1 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg';
+import goldPartnerImage2 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(1)_1765282656495.jpg';
 
 const heroImages = [
-  { src: goldPartnerImage, alt: 'Growwstacks team celebrating Make.com Platinum Partner certification' },
-  { src: teamCelebrationImage, alt: 'Growwstacks full team celebration for Platinum Partner achievement' },
+  { src: goldPartnerImage1, alt: 'Growwstacks team celebrating Make.com Platinum Partner certification' },
+  { src: goldPartnerImage2, alt: 'Growwstacks full team celebration for Platinum Partner achievement' },
 ];
 
 const trustBadges = [
