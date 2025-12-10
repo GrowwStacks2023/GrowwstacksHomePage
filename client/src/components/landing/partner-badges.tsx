@@ -3,6 +3,49 @@ import { useState, useEffect } from "react";
 import { Award } from "lucide-react";
 import goldPartnerImage1 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg';
 import goldPartnerImage2 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(1)_1765282656495.jpg';
+import { 
+  SiSlack, 
+  SiHubspot, 
+  SiSalesforce, 
+  SiAirtable, 
+  SiNotion,
+  SiZapier,
+  SiShopify,
+  SiStripe,
+  SiTwilio,
+  SiMailchimp,
+  SiAsana,
+  SiTrello,
+  SiOpenai,
+  SiGooglecloud,
+  SiFigma,
+  SiZendesk,
+  SiIntercom,
+  SiMongodb,
+  SiPostgresql,
+  SiGithub
+} from 'react-icons/si';
+
+const tools = [
+  { name: 'Make', icon: null, color: '#6C63FF', textColor: 'text-white' },
+  { name: 'Zapier', icon: SiZapier, color: '#FF4F00' },
+  { name: 'Slack', icon: SiSlack, color: '#4A154B' },
+  { name: 'HubSpot', icon: SiHubspot, color: '#FF7A59' },
+  { name: 'Salesforce', icon: SiSalesforce, color: '#00A1E0' },
+  { name: 'Airtable', icon: SiAirtable, color: '#18BFFF' },
+  { name: 'n8n', icon: null, color: '#EA4B71', textColor: 'text-white' },
+  { name: 'Monday', icon: null, color: '#FF3D57', textColor: 'text-white' },
+  { name: 'Notion', icon: SiNotion, color: '#000000' },
+  { name: 'Shopify', icon: SiShopify, color: '#96BF48' },
+  { name: 'Stripe', icon: SiStripe, color: '#635BFF' },
+  { name: 'Twilio', icon: SiTwilio, color: '#F22F46' },
+  { name: 'OpenAI', icon: SiOpenai, color: '#412991' },
+  { name: 'Google', icon: SiGooglecloud, color: '#4285F4' },
+  { name: 'GitHub', icon: SiGithub, color: '#181717' },
+  { name: 'Intercom', icon: SiIntercom, color: '#1F8DED' },
+  { name: 'Zendesk', icon: SiZendesk, color: '#03363D' },
+  { name: 'Figma', icon: SiFigma, color: '#F24E1E' },
+];
 
 const heroImages = [
   { src: goldPartnerImage1, alt: 'Growwstacks team celebrating Make.com Platinum Partner certification' },
@@ -54,6 +97,53 @@ const partners = [
     darkMode: false,
   },
 ];
+
+function ToolLogoItem({ tool }: { tool: typeof tools[0] }) {
+  const IconComponent = tool.icon;
+  
+  return (
+    <div 
+      className="flex items-center justify-center mx-6 md:mx-8 flex-shrink-0"
+    >
+      {IconComponent ? (
+        <div className="flex items-center gap-2 opacity-70 hover:opacity-100 transition-opacity duration-300">
+          <IconComponent 
+            className="h-6 w-6 md:h-7 md:w-7" 
+            style={{ color: tool.color }}
+            aria-hidden="true"
+          />
+          <span className="text-sm md:text-base font-medium text-foreground hidden sm:block">
+            {tool.name}
+          </span>
+        </div>
+      ) : (
+        <div 
+          className="flex items-center gap-2 px-3 py-1.5 rounded-md opacity-70 hover:opacity-100 transition-opacity duration-300"
+          style={{ backgroundColor: tool.color }}
+        >
+          <span className={`text-sm md:text-base font-semibold ${tool.textColor || 'text-foreground'}`}>
+            {tool.name}
+          </span>
+        </div>
+      )}
+    </div>
+  );
+}
+
+function ToolsMarqueeTrack({ direction = 'left' }: { direction?: 'left' | 'right' }) {
+  const animationClass = direction === 'left' ? 'animate-marquee-left' : 'animate-marquee-right';
+  
+  return (
+    <div 
+      className={`flex ${animationClass}`}
+      aria-hidden="true"
+    >
+      {tools.map((tool, index) => (
+        <ToolLogoItem key={`${tool.name}-${index}`} tool={tool} />
+      ))}
+    </div>
+  );
+}
 
 function PartnerImageCarousel() {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -190,6 +280,52 @@ export function PartnerBadges() {
               </div>
             ))}
           </div>
+        </div>
+
+        {/* Scrolling Tools Marquee */}
+        <div className="mt-16">
+          <p className="text-center text-muted-foreground mb-6">
+            We integrate with 100+ tools and platforms to automate your workflows
+          </p>
+          
+          <div 
+            className={`relative transition-all duration-700 ${
+              isVisible ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ transitionDelay: '400ms' }}
+          >
+            {/* Gradient Masks */}
+            <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-[hsl(var(--section-light-gray))] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-[hsl(var(--section-light-gray))] to-transparent z-10 pointer-events-none" />
+
+            {/* First Row - scrolling left */}
+            <div 
+              className="flex overflow-hidden py-3"
+              role="marquee"
+              aria-label="Integration partners scrolling left"
+            >
+              <div className="flex motion-reduce:animate-none motion-reduce:justify-center">
+                <ToolsMarqueeTrack direction="left" />
+                <ToolsMarqueeTrack direction="left" />
+              </div>
+            </div>
+
+            {/* Second Row - scrolling right */}
+            <div 
+              className="flex overflow-hidden py-3"
+              role="marquee"
+              aria-label="Integration partners scrolling right"
+            >
+              <div className="flex motion-reduce:animate-none motion-reduce:justify-center">
+                <ToolsMarqueeTrack direction="right" />
+                <ToolsMarqueeTrack direction="right" />
+              </div>
+            </div>
+          </div>
+
+          <p className="text-center text-sm text-muted-foreground mt-6">
+            And <span className="font-semibold text-primary">100+ more</span> integrations available
+          </p>
         </div>
       </div>
     </section>
