@@ -380,13 +380,14 @@ function TechCards({
   technologies: typeof aiTechnologies;
   activeIndex: number;
 }) {
+  // Position cards only on far left edge - stacked vertically
   const positions = [
-    { top: "15%", left: "3%", rotateVal: -8, scaleVal: 0.9 },
-    { top: "60%", left: "5%", rotateVal: 6, scaleVal: 0.85 },
-    { bottom: "20%", left: "8%", rotateVal: -5, scaleVal: 0.88 },
-    { top: "12%", right: "3%", rotateVal: 8, scaleVal: 0.9 },
-    { top: "55%", right: "2%", rotateVal: -6, scaleVal: 0.85 },
-    { bottom: "15%", right: "5%", rotateVal: 5, scaleVal: 0.88 },
+    { top: "18%", left: "-2%", rotateVal: -6, scaleVal: 0.9 },
+    { top: "32%", left: "1%", rotateVal: 4, scaleVal: 0.88 },
+    { top: "46%", left: "-1%", rotateVal: -4, scaleVal: 0.85 },
+    { top: "60%", left: "2%", rotateVal: 5, scaleVal: 0.87 },
+    { top: "74%", left: "-2%", rotateVal: -5, scaleVal: 0.86 },
+    { top: "88%", left: "1%", rotateVal: 3, scaleVal: 0.84 },
   ];
 
   return (
