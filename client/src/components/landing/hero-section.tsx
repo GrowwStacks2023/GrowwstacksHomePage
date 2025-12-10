@@ -398,6 +398,7 @@ function TechCards({
         const position = positions[index % positions.length];
         const isActive = index === activeIndex;
         const { rotateVal, scaleVal, ...positionStyles } = position;
+        const isLeftSide = index < 3;
 
         return (
           <div
@@ -409,35 +410,53 @@ function TechCards({
               ...positionStyles,
               transform: `
                 rotate(${rotateVal}deg) 
-                scale(${isActive ? 1.05 : scaleVal})
+                scale(${isActive ? 1.02 : scaleVal})
               `,
-              opacity: isActive ? 1 : 0.4,
+              opacity: isActive ? 0.85 : 0.25,
             }}
           >
+            {/* Trail/fade effect - multiple shadows behind the card */}
+            <div 
+              className="absolute inset-0 rounded-xl bg-card/20 border border-border/10"
+              style={{
+                transform: `translate(${isLeftSide ? '-8px' : '8px'}, 4px)`,
+                opacity: 0.3,
+              }}
+            />
+            <div 
+              className="absolute inset-0 rounded-xl bg-card/15 border border-border/5"
+              style={{
+                transform: `translate(${isLeftSide ? '-16px' : '16px'}, 8px)`,
+                opacity: 0.15,
+              }}
+            />
+            
+            {/* Main card */}
             <div
-              className={`relative p-4 rounded-xl backdrop-blur-xl border transition-all duration-700 ${
+              className={`relative p-4 rounded-xl backdrop-blur-sm border transition-all duration-700 ${
                 isActive
-                  ? "bg-card/95 border-primary/50 shadow-2xl shadow-primary/30"
-                  : "bg-card/60 border-border/30 shadow-lg"
+                  ? "bg-card/80 border-primary/30 shadow-xl shadow-primary/10"
+                  : "bg-card/40 border-border/20 shadow-md"
               }`}
             >
               <div
-                className={`absolute inset-0 rounded-xl bg-gradient-to-br ${tech.gradient} opacity-0 group-hover:opacity-10 transition-opacity`}
+                className={`absolute inset-0 rounded-xl bg-gradient-to-br ${tech.gradient} opacity-0 group-hover:opacity-5 transition-opacity`}
               />
 
               <div className="relative flex items-center gap-3">
                 <div
-                  className={`p-2.5 rounded-lg bg-gradient-to-br ${tech.gradient} shadow-lg ${
+                  className={`p-2.5 rounded-lg bg-gradient-to-br ${tech.gradient} shadow-md ${
                     isActive ? "animate-pulse" : ""
                   }`}
+                  style={{ opacity: isActive ? 1 : 0.7 }}
                 >
                   <tech.icon className="h-5 w-5 text-white" />
                 </div>
                 <div>
-                  <div className="font-bold text-sm text-foreground">
+                  <div className="font-semibold text-sm text-foreground/80">
                     {tech.label}
                   </div>
-                  <div className="text-xs text-muted-foreground">
+                  <div className="text-xs text-muted-foreground/70">
                     {tech.subtitle}
                   </div>
                 </div>
