@@ -478,10 +478,7 @@ function TechCards({
               isActive ? "z-10" : "z-0"
             }`}
             style={{
-              top: position.top,
-              left: position.left,
-              right: position.right,
-              bottom: position.bottom,
+              ...position,
               transform: `
                 rotate(${position.rotate}deg) 
                 scale(${isActive ? 1 : position.scale})
