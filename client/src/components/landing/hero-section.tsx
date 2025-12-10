@@ -319,13 +319,86 @@ export function HeroSection() {
             ))}
           </div>
 
-          {/* Trusted By Section */}
-          <div className="mt-12 pt-8 border-t border-border/30">
-            <p className="text-sm text-muted-foreground mb-4">
-              Trusted by 1300+ global brands
+          {/* Process Video Showcase */}
+          <div 
+            className={`mt-12 transition-all duration-1000 ${
+              isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+            }`}
+            style={{ transitionDelay: '800ms' }}
+          >
+            <p className="text-sm text-muted-foreground mb-4 text-center">
+              See how we transform your business
             </p>
-            <div className="flex flex-wrap items-center justify-center gap-8 opacity-50 grayscale hover:grayscale-0 transition-all duration-500">
-              {/* Add brand logos here */}
+            <div className="relative max-w-4xl mx-auto rounded-2xl overflow-hidden bg-gradient-to-br from-background/90 to-background/70 backdrop-blur-xl border border-border/50 shadow-2xl shadow-primary/10">
+              {/* Video Container with Glow Effect */}
+              <div className="absolute -inset-1 bg-gradient-to-r from-primary/20 via-primary/10 to-primary/20 rounded-2xl blur-xl opacity-50" />
+              
+              <div className="relative aspect-video bg-background/80 flex items-center justify-center">
+                {/* Placeholder - Replace with actual video */}
+                <video 
+                  className="w-full h-full object-cover"
+                  autoPlay 
+                  muted 
+                  loop 
+                  playsInline
+                  poster=""
+                  data-testid="video-process"
+                >
+                  {/* Add your video source here */}
+                  {/* <source src="/path-to-your-video.mp4" type="video/mp4" /> */}
+                  <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10">
+                    <div className="relative">
+                      <div className="absolute inset-0 animate-ping">
+                        <Sparkles className="h-16 w-16 text-primary/30" />
+                      </div>
+                      <Sparkles className="h-16 w-16 text-primary" />
+                    </div>
+                    <p className="mt-4 text-lg font-medium text-foreground">Process Video Coming Soon</p>
+                    <p className="text-sm text-muted-foreground mt-1">From project pickup to successful delivery</p>
+                  </div>
+                </video>
+                
+                {/* Overlay for when video isn't loaded */}
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-gradient-to-br from-primary/5 to-primary/10 pointer-events-none">
+                  <div className="relative">
+                    <div className="absolute inset-0 animate-ping opacity-50">
+                      <Sparkles className="h-16 w-16 text-primary/30" />
+                    </div>
+                    <Sparkles className="h-16 w-16 text-primary" />
+                  </div>
+                  <p className="mt-4 text-lg font-medium text-foreground">Process Video Coming Soon</p>
+                  <p className="text-sm text-muted-foreground mt-1">From project pickup to successful delivery</p>
+                </div>
+              </div>
+              
+              {/* Video Info Bar */}
+              <div className="relative bg-background/90 backdrop-blur-sm border-t border-border/30 px-6 py-4">
+                <div className="flex items-center justify-between flex-wrap gap-4">
+                  <div className="flex items-center gap-3">
+                    <div className="p-2 rounded-lg bg-primary/10">
+                      <Workflow className="h-5 w-5 text-primary" />
+                    </div>
+                    <div>
+                      <p className="font-semibold text-foreground">Our Automation Journey</p>
+                      <p className="text-sm text-muted-foreground">Discovery to Deployment</p>
+                    </div>
+                  </div>
+                  <div className="flex items-center gap-4 text-sm text-muted-foreground">
+                    <span className="flex items-center gap-1.5">
+                      <CheckCircle className="h-4 w-4 text-primary" />
+                      Requirements Analysis
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <CheckCircle className="h-4 w-4 text-primary" />
+                      Custom Development
+                    </span>
+                    <span className="flex items-center gap-1.5">
+                      <CheckCircle className="h-4 w-4 text-primary" />
+                      Seamless Delivery
+                    </span>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
         </div>
@@ -471,6 +544,8 @@ function TechCards({
         const position = positions[index % positions.length];
         const isActive = index === activeIndex;
 
+        const { rotate, scale, ...positionStyles } = position;
+        
         return (
           <div
             key={tech.label}
@@ -478,10 +553,10 @@ function TechCards({
               isActive ? "z-10" : "z-0"
             }`}
             style={{
-              ...position,
+              ...positionStyles,
               transform: `
-                rotate(${position.rotate}deg) 
-                scale(${isActive ? 1 : position.scale})
+                rotate(${rotate}deg) 
+                scale(${isActive ? 1 : scale})
                 translateZ(${isActive ? "50px" : "0"})
               `,
               opacity: isActive ? 1 : 0.3,
