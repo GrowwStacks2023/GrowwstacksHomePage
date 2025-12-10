@@ -380,14 +380,17 @@ function TechCards({
   technologies: typeof aiTechnologies;
   activeIndex: number;
 }) {
-  // Position cards only on far left edge - stacked vertically
+  // Position cards on right side - top, center, bottom (3 cards stacked)
   const positions = [
-    { top: "18%", left: "-2%", rotateVal: -6, scaleVal: 0.9 },
-    { top: "32%", left: "1%", rotateVal: 4, scaleVal: 0.88 },
-    { top: "46%", left: "-1%", rotateVal: -4, scaleVal: 0.85 },
-    { top: "60%", left: "2%", rotateVal: 5, scaleVal: 0.87 },
-    { top: "74%", left: "-2%", rotateVal: -5, scaleVal: 0.86 },
-    { top: "88%", left: "1%", rotateVal: 3, scaleVal: 0.84 },
+    // Right side - top area (2 cards)
+    { top: "12%", right: "20px", rotateVal: 5, scaleVal: 0.92 },
+    { top: "26%", right: "40px", rotateVal: -4, scaleVal: 0.88 },
+    // Right side - center area (2 cards)
+    { top: "42%", right: "25px", rotateVal: 4, scaleVal: 0.9 },
+    { top: "56%", right: "45px", rotateVal: -5, scaleVal: 0.87 },
+    // Right side - bottom area (2 cards)
+    { top: "70%", right: "30px", rotateVal: 5, scaleVal: 0.89 },
+    { top: "84%", right: "50px", rotateVal: -3, scaleVal: 0.85 },
   ];
 
   return (
