@@ -7,6 +7,12 @@ import {
   Users,
   Zap,
   Clock,
+  MessageSquare,
+  Brain,
+  Database,
+  Bot,
+  Code,
+  Network,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import goldPartnerImage1 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg';
@@ -17,10 +23,50 @@ const heroImages = [
   { src: goldPartnerImage2, alt: 'Growwstacks full team celebration for Platinum Partner achievement' },
 ];
 
+const aiTechnologies = [
+  {
+    icon: MessageSquare,
+    label: "AI Chatbots",
+    subtitle: "Conversational Intelligence",
+    gradient: "from-blue-500 via-cyan-500 to-blue-600",
+  },
+  {
+    icon: Brain,
+    label: "Agentic AI",
+    subtitle: "Autonomous Systems",
+    gradient: "from-purple-500 via-pink-500 to-purple-600",
+  },
+  {
+    icon: Database,
+    label: "RAG Systems",
+    subtitle: "Knowledge Retrieval",
+    gradient: "from-green-500 via-emerald-500 to-green-600",
+  },
+  {
+    icon: Network,
+    label: "MCP Integration",
+    subtitle: "Multi-Channel Protocols",
+    gradient: "from-orange-500 via-red-500 to-orange-600",
+  },
+  {
+    icon: Bot,
+    label: "Voice AI",
+    subtitle: "Natural Speech",
+    gradient: "from-indigo-500 via-blue-500 to-indigo-600",
+  },
+  {
+    icon: Code,
+    label: "Workflow AI",
+    subtitle: "Process Optimization",
+    gradient: "from-amber-500 via-yellow-500 to-amber-600",
+  },
+];
+
 export function HeroSection() {
   const { ref, isVisible } = useScrollAnimation();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -45,6 +91,13 @@ export function HeroSection() {
     return () => clearInterval(interval);
   }, []);
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveCardIndex((prev) => (prev + 1) % aiTechnologies.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section
       ref={sectionRef}
@@ -52,7 +105,12 @@ export function HeroSection() {
       className="relative min-h-screen flex items-center overflow-hidden pt-20 lg:pt-0"
       data-testid="section-hero"
     >
-      <HeroBackground mousePosition={mousePosition} />
+      <EnhancedBackground mousePosition={mousePosition} />
+
+      {/* Floating Tech Cards */}
+      <div className="absolute inset-0 pointer-events-none z-[1] hidden xl:block">
+        <TechCards technologies={aiTechnologies} activeIndex={activeCardIndex} />
+      </div>
 
       <div className="relative z-[2] max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
         <div
@@ -166,17 +224,6 @@ export function HeroSection() {
                   />
                 ))}
               </div>
-              
-              {/* Video placeholder overlay - for when video is added */}
-              {/* <video 
-                className="w-full h-full object-cover"
-                autoPlay 
-                muted 
-                loop 
-                playsInline
-              >
-                <source src="/path-to-your-video.mp4" type="video/mp4" />
-              </video> */}
             </div>
 
             {/* 6+ Years Badge - Bottom Center */}
@@ -217,7 +264,7 @@ export function HeroSection() {
   );
 }
 
-function HeroBackground({
+function EnhancedBackground({
   mousePosition,
 }: {
   mousePosition: { x: number; y: number };
@@ -233,6 +280,45 @@ function HeroBackground({
         style={{
           background: `radial-gradient(circle at ${mousePosition.x * 100}% ${mousePosition.y * 100}%, hsl(var(--primary) / 0.15) 0%, transparent 50%)`,
           transition: "background 0.3s ease",
+        }}
+      />
+
+      {/* Enhanced floating orbs with glassmorphism */}
+      {[
+        { size: 600, top: "-15%", left: "-10%", opacity: 0.15, delay: 0 },
+        { size: 500, top: "30%", right: "-15%", opacity: 0.12, delay: 2 },
+        { size: 450, bottom: "-10%", left: "20%", opacity: 0.1, delay: 4 },
+        { size: 400, top: "50%", left: "10%", opacity: 0.08, delay: 1 },
+        { size: 550, top: "10%", right: "15%", opacity: 0.11, delay: 3 },
+      ].map((orb, i) => (
+        <div
+          key={i}
+          className="absolute rounded-full"
+          style={{
+            width: `${orb.size}px`,
+            height: `${orb.size}px`,
+            top: orb.top,
+            left: orb.left,
+            right: orb.right,
+            bottom: orb.bottom,
+            background: `radial-gradient(circle, hsl(var(--primary) / ${orb.opacity}) 0%, transparent 70%)`,
+            filter: "blur(60px)",
+            animation: `float-${i + 1} ${20 + i * 3}s ease-in-out infinite`,
+            animationDelay: `${orb.delay}s`,
+          }}
+        />
+      ))}
+
+      {/* Animated grid */}
+      <div
+        className="absolute inset-0 opacity-[0.02]"
+        style={{
+          backgroundImage: `
+            linear-gradient(hsl(var(--primary)) 1px, transparent 1px),
+            linear-gradient(90deg, hsl(var(--primary)) 1px, transparent 1px)
+          `,
+          backgroundSize: "60px 60px",
+          animation: "grid-move 20s linear infinite",
         }}
       />
 
@@ -254,61 +340,109 @@ function HeroBackground({
         </svg>
       </div>
 
-      {/* Floating dots pattern */}
-      <div className="absolute top-1/4 right-1/4 opacity-30">
-        <div className="grid grid-cols-5 gap-4">
-          {Array.from({ length: 25 }).map((_, i) => (
-            <div
-              key={i}
-              className="w-1.5 h-1.5 rounded-full bg-primary/40"
-              style={{
-                animationDelay: `${i * 0.1}s`,
-              }}
-            />
-          ))}
-        </div>
-      </div>
-
-      {/* Subtle floating orbs */}
-      {[
-        { size: 400, top: "-10%", left: "-5%", opacity: 0.08 },
-        { size: 350, bottom: "-10%", right: "-5%", opacity: 0.06 },
-        { size: 300, top: "40%", right: "20%", opacity: 0.05 },
-      ].map((orb, i) => (
-        <div
-          key={i}
-          className="absolute rounded-full animate-pulse-slow"
-          style={{
-            width: `${orb.size}px`,
-            height: `${orb.size}px`,
-            top: orb.top,
-            left: orb.left,
-            right: orb.right,
-            bottom: orb.bottom,
-            background: `radial-gradient(circle, hsl(var(--primary) / ${orb.opacity}) 0%, transparent 70%)`,
-            filter: "blur(40px)",
-          }}
-        />
-      ))}
-
-      {/* Animated line decorations */}
-      <svg className="absolute top-0 left-0 w-full h-full opacity-10 pointer-events-none" preserveAspectRatio="none">
-        <path
-          d="M0,100 Q200,50 400,100 T800,100"
-          stroke="hsl(var(--primary))"
-          strokeWidth="1"
-          fill="none"
-          className="animate-pulse-slow"
-        />
-        <path
-          d="M0,150 Q200,100 400,150 T800,150"
-          stroke="hsl(var(--primary))"
-          strokeWidth="1"
-          fill="none"
-          className="animate-pulse-slow"
-          style={{ animationDelay: "1s" }}
-        />
+      {/* Particle system */}
+      <svg
+        className="absolute inset-0 w-full h-full opacity-30"
+        viewBox="0 0 1200 800"
+        preserveAspectRatio="xMidYMid slice"
+      >
+        <defs>
+          <filter id="glow">
+            <feGaussianBlur stdDeviation="2" result="coloredBlur" />
+            <feMerge>
+              <feMergeNode in="coloredBlur" />
+              <feMergeNode in="SourceGraphic" />
+            </feMerge>
+          </filter>
+        </defs>
+        {Array.from({ length: 20 }).map((_, i) => (
+          <circle
+            key={i}
+            cx={Math.random() * 1200}
+            cy={Math.random() * 800}
+            r={Math.random() * 3 + 1}
+            fill="hsl(var(--primary))"
+            filter="url(#glow)"
+            opacity={Math.random() * 0.5 + 0.3}
+            className="animate-pulse-slow"
+            style={{ animationDelay: `${Math.random() * 2}s` }}
+          />
+        ))}
       </svg>
     </div>
+  );
+}
+
+function TechCards({
+  technologies,
+  activeIndex,
+}: {
+  technologies: typeof aiTechnologies;
+  activeIndex: number;
+}) {
+  const positions = [
+    { top: "15%", left: "3%", rotateVal: -8, scaleVal: 0.9 },
+    { top: "60%", left: "5%", rotateVal: 6, scaleVal: 0.85 },
+    { bottom: "20%", left: "8%", rotateVal: -5, scaleVal: 0.88 },
+    { top: "12%", right: "3%", rotateVal: 8, scaleVal: 0.9 },
+    { top: "55%", right: "2%", rotateVal: -6, scaleVal: 0.85 },
+    { bottom: "15%", right: "5%", rotateVal: 5, scaleVal: 0.88 },
+  ];
+
+  return (
+    <>
+      {technologies.map((tech, index) => {
+        const position = positions[index % positions.length];
+        const isActive = index === activeIndex;
+        const { rotateVal, scaleVal, ...positionStyles } = position;
+
+        return (
+          <div
+            key={tech.label}
+            className={`absolute group transition-all duration-700 ${
+              isActive ? "z-10" : "z-0"
+            }`}
+            style={{
+              ...positionStyles,
+              transform: `
+                rotate(${rotateVal}deg) 
+                scale(${isActive ? 1.05 : scaleVal})
+              `,
+              opacity: isActive ? 1 : 0.4,
+            }}
+          >
+            <div
+              className={`relative p-4 rounded-xl backdrop-blur-xl border transition-all duration-700 ${
+                isActive
+                  ? "bg-card/95 border-primary/50 shadow-2xl shadow-primary/30"
+                  : "bg-card/60 border-border/30 shadow-lg"
+              }`}
+            >
+              <div
+                className={`absolute inset-0 rounded-xl bg-gradient-to-br ${tech.gradient} opacity-0 group-hover:opacity-10 transition-opacity`}
+              />
+
+              <div className="relative flex items-center gap-3">
+                <div
+                  className={`p-2.5 rounded-lg bg-gradient-to-br ${tech.gradient} shadow-lg ${
+                    isActive ? "animate-pulse" : ""
+                  }`}
+                >
+                  <tech.icon className="h-5 w-5 text-white" />
+                </div>
+                <div>
+                  <div className="font-bold text-sm text-foreground">
+                    {tech.label}
+                  </div>
+                  <div className="text-xs text-muted-foreground">
+                    {tech.subtitle}
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </>
   );
 }
