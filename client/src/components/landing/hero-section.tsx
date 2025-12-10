@@ -7,66 +7,13 @@ import {
   Users,
   Zap,
   Clock,
-  MessageSquare,
-  Brain,
-  Database,
-  Bot,
-  Code,
-  Network,
+  Play,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import goldPartnerImage1 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg';
-import goldPartnerImage2 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(1)_1765282656495.jpg';
-
-const heroImages = [
-  { src: goldPartnerImage1, alt: 'Growwstacks team celebrating Make.com Platinum Partner certification' },
-  { src: goldPartnerImage2, alt: 'Growwstacks full team celebration for Platinum Partner achievement' },
-];
-
-const aiTechnologies = [
-  {
-    icon: MessageSquare,
-    label: "AI Chatbots",
-    subtitle: "Conversational Intelligence",
-    gradient: "from-blue-500 via-cyan-500 to-blue-600",
-  },
-  {
-    icon: Brain,
-    label: "Agentic AI",
-    subtitle: "Autonomous Systems",
-    gradient: "from-purple-500 via-pink-500 to-purple-600",
-  },
-  {
-    icon: Database,
-    label: "RAG Systems",
-    subtitle: "Knowledge Retrieval",
-    gradient: "from-green-500 via-emerald-500 to-green-600",
-  },
-  {
-    icon: Network,
-    label: "MCP Integration",
-    subtitle: "Multi-Channel Protocols",
-    gradient: "from-orange-500 via-red-500 to-orange-600",
-  },
-  {
-    icon: Bot,
-    label: "Voice AI",
-    subtitle: "Natural Speech",
-    gradient: "from-indigo-500 via-blue-500 to-indigo-600",
-  },
-  {
-    icon: Code,
-    label: "Workflow AI",
-    subtitle: "Process Optimization",
-    gradient: "from-amber-500 via-yellow-500 to-amber-600",
-  },
-];
 
 export function HeroSection() {
   const { ref, isVisible } = useScrollAnimation();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-  const [activeCardIndex, setActiveCardIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -84,20 +31,6 @@ export function HeroSection() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
-    }, 4000);
-    return () => clearInterval(interval);
-  }, []);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveCardIndex((prev) => (prev + 1) % aiTechnologies.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
   return (
     <section
       ref={sectionRef}
@@ -106,11 +39,6 @@ export function HeroSection() {
       data-testid="section-hero"
     >
       <EnhancedBackground mousePosition={mousePosition} />
-
-      {/* Floating Tech Cards */}
-      <div className="absolute inset-0 pointer-events-none z-[1] hidden xl:block">
-        <TechCards technologies={aiTechnologies} activeIndex={activeCardIndex} />
-      </div>
 
       <div className="relative z-[2] max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
         <div
@@ -191,7 +119,7 @@ export function HeroSection() {
             </div>
           </div>
 
-          {/* Right Side - Image/Video with Floating Badges */}
+          {/* Right Side - Process Video with Floating Badges */}
           <div
             className={`relative transition-all duration-1000 delay-300 ${
               isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
@@ -210,19 +138,39 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Main Image Container */}
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/50">
-              <div className="aspect-[4/3] relative">
-                {heroImages.map((image, index) => (
-                  <img
-                    key={image.src}
-                    src={image.src}
-                    alt={image.alt}
-                    className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-                      index === currentImageIndex ? 'opacity-100' : 'opacity-0'
-                    }`}
-                  />
-                ))}
+            {/* Main Video Container - Placeholder for How We Work Video */}
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/50 bg-gradient-to-br from-primary/5 via-background to-primary/10">
+              <div className="aspect-[4/3] relative flex items-center justify-center">
+                {/* Video Placeholder - Replace with actual video */}
+                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/5" />
+                
+                {/* Animated workflow visualization */}
+                <div className="relative z-10 text-center p-8">
+                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/20 border-2 border-primary/40 mb-6 group cursor-pointer hover:bg-primary/30 transition-all">
+                    <Play className="h-8 w-8 text-primary ml-1" />
+                  </div>
+                  <h3 className="text-xl font-bold text-foreground mb-2">How We Work</h3>
+                  <p className="text-sm text-muted-foreground max-w-xs mx-auto">
+                    From project pickup to delivery - see our complete automation workflow
+                  </p>
+                  
+                  {/* Workflow Steps Preview */}
+                  <div className="flex items-center justify-center gap-2 mt-6">
+                    {['Discovery', 'Design', 'Build', 'Test', 'Deploy'].map((step, i) => (
+                      <div key={step} className="flex items-center">
+                        <div className="px-3 py-1 rounded-full bg-primary/10 text-xs font-medium text-primary">
+                          {step}
+                        </div>
+                        {i < 4 && <ArrowRight className="h-3 w-3 text-muted-foreground mx-1" />}
+                      </div>
+                    ))}
+                  </div>
+                </div>
+
+                {/* Decorative elements */}
+                <div className="absolute top-4 left-4 w-16 h-16 border border-primary/20 rounded-lg opacity-50" />
+                <div className="absolute bottom-4 right-4 w-12 h-12 border border-primary/20 rounded-full opacity-50" />
+                <div className="absolute top-1/4 right-8 w-8 h-8 bg-primary/10 rounded-md opacity-50" />
               </div>
             </div>
 
@@ -237,22 +185,6 @@ export function HeroSection() {
                   <p className="text-xs text-muted-foreground">Industry Experience</p>
                 </div>
               </div>
-            </div>
-
-            {/* Image Navigation Dots */}
-            <div className="absolute bottom-16 left-1/2 -translate-x-1/2 flex gap-2 z-10">
-              {heroImages.map((_, index) => (
-                <button
-                  key={index}
-                  onClick={() => setCurrentImageIndex(index)}
-                  className={`w-2 h-2 rounded-full transition-all ${
-                    index === currentImageIndex 
-                      ? 'bg-primary w-6' 
-                      : 'bg-white/50 hover:bg-white/80'
-                  }`}
-                  aria-label={`Go to slide ${index + 1}`}
-                />
-              ))}
             </div>
           </div>
         </div>
@@ -370,101 +302,5 @@ function EnhancedBackground({
         ))}
       </svg>
     </div>
-  );
-}
-
-function TechCards({
-  technologies,
-  activeIndex,
-}: {
-  technologies: typeof aiTechnologies;
-  activeIndex: number;
-}) {
-  // Position cards on both sides - left and right edges as background decoration
-  const positions = [
-    // Left side - 3 cards stacked vertically
-    { top: "22%", left: "20px", rotateVal: -8, scaleVal: 0.88 },
-    { top: "48%", left: "35px", rotateVal: 6, scaleVal: 0.85 },
-    { top: "74%", left: "15px", rotateVal: -5, scaleVal: 0.82 },
-    // Right side - 3 cards stacked vertically  
-    { top: "18%", right: "20px", rotateVal: 8, scaleVal: 0.88 },
-    { top: "46%", right: "30px", rotateVal: -6, scaleVal: 0.85 },
-    { top: "72%", right: "25px", rotateVal: 5, scaleVal: 0.82 },
-  ];
-
-  return (
-    <>
-      {technologies.map((tech, index) => {
-        const position = positions[index % positions.length];
-        const isActive = index === activeIndex;
-        const { rotateVal, scaleVal, ...positionStyles } = position;
-        const isLeftSide = index < 3;
-
-        return (
-          <div
-            key={tech.label}
-            className={`absolute group transition-all duration-700 ${
-              isActive ? "z-10" : "z-0"
-            }`}
-            style={{
-              ...positionStyles,
-              transform: `
-                rotate(${rotateVal}deg) 
-                scale(${isActive ? 1.02 : scaleVal})
-              `,
-              opacity: isActive ? 0.85 : 0.25,
-            }}
-          >
-            {/* Trail/fade effect - multiple shadows behind the card */}
-            <div 
-              className="absolute inset-0 rounded-xl bg-card/20 border border-border/10"
-              style={{
-                transform: `translate(${isLeftSide ? '-8px' : '8px'}, 4px)`,
-                opacity: 0.3,
-              }}
-            />
-            <div 
-              className="absolute inset-0 rounded-xl bg-card/15 border border-border/5"
-              style={{
-                transform: `translate(${isLeftSide ? '-16px' : '16px'}, 8px)`,
-                opacity: 0.15,
-              }}
-            />
-            
-            {/* Main card */}
-            <div
-              className={`relative p-4 rounded-xl backdrop-blur-sm border transition-all duration-700 ${
-                isActive
-                  ? "bg-card/80 border-primary/30 shadow-xl shadow-primary/10"
-                  : "bg-card/40 border-border/20 shadow-md"
-              }`}
-            >
-              <div
-                className={`absolute inset-0 rounded-xl bg-gradient-to-br ${tech.gradient} opacity-0 group-hover:opacity-5 transition-opacity`}
-              />
-
-              <div className="relative flex items-center gap-3">
-                <div
-                  className={`p-2.5 rounded-lg bg-gradient-to-br ${tech.gradient} shadow-md ${
-                    isActive ? "animate-pulse" : ""
-                  }`}
-                  style={{ opacity: isActive ? 1 : 0.7 }}
-                >
-                  <tech.icon className="h-5 w-5 text-white" />
-                </div>
-                <div>
-                  <div className="font-semibold text-sm text-foreground/80">
-                    {tech.label}
-                  </div>
-                  <div className="text-xs text-muted-foreground/70">
-                    {tech.subtitle}
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        );
-      })}
-    </>
   );
 }
