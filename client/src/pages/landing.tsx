@@ -8,7 +8,6 @@ import { RagMcpSection } from '@/components/landing/rag-mcp-section';
 import { FrameworkSection } from '@/components/landing/framework-section';
 import { CaseStudiesSection } from '@/components/landing/case-studies-section';
 import { IndustriesSection } from '@/components/landing/industries-section';
-import { ToolsSection } from '@/components/landing/tools-section';
 import { WhyChooseUs } from '@/components/landing/why-choose-us';
 import { DeliveryExcellence } from '@/components/landing/delivery-excellence';
 import { TestimonialsSection } from '@/components/landing/testimonials-section';
@@ -76,7 +75,6 @@ export default function LandingPage() {
         <FrameworkSection />
         <CaseStudiesSection />
         <IndustriesSection />
-        <ToolsSection />
         <WhyChooseUs />
         <DeliveryExcellence />
         <TestimonialsSection />
