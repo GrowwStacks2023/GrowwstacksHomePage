@@ -15,6 +15,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import { AIAgentsShowcase } from "./AIAgentsShowcase";
 
 export function HeroSection() {
   const { ref, isVisible } = useScrollAnimation();
@@ -308,7 +309,7 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Right Side - Premium Video Container */}
+            {/* Right Side - AI Agents Showcase */}
             <div
               className={`relative transition-all duration-1000 delay-300 ${
                 isVisible
@@ -331,23 +332,12 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* Main Video Container with premium effects */}
-              <div className="relative rounded-3xl overflow-hidden shadow-2xl border-2 border-primary/20 group">
+              {/* AI Agents Showcase - Replaces YouTube Video */}
+              <div className="relative group">
                 {/* Glow effect */}
                 <div className="absolute -inset-1 bg-gradient-to-r from-primary via-primary/50 to-primary rounded-3xl opacity-20 group-hover:opacity-40 blur-xl transition-opacity duration-500" />
 
-                <div className="relative aspect-video rounded-3xl overflow-hidden">
-                  {/* Video overlay gradient */}
-                  <div className="absolute inset-0 bg-gradient-to-tr from-primary/5 via-transparent to-transparent pointer-events-none z-10" />
-
-                  <iframe
-                    src="https://www.youtube.com/embed/S2kymv60ndQ?rel=0&modestbranding=1"
-                    title="How Growwstacks Works - From Project Pickup to Delivery"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="absolute inset-0 w-full h-full"
-                  />
-                </div>
+                <AIAgentsShowcase />
               </div>
 
               {/* 6+ Years Badge - Floating */}
@@ -599,7 +589,7 @@ function AIAutomationAnimation() {
         <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
         <span className="text-xs font-medium text-muted-foreground">AI Agents Working</span>
       </div>
-      
+
       <div className="relative h-24 w-full">
         <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 80">
           <defs>
