@@ -229,7 +229,7 @@ export function AIAgentsShowcase() {
         ))}
       </div>
       {/* Main content */}
-      <div className="relative z-10 flex flex-col items-center justify-center h-full p-8 bg-[#2b2c37]">
+      <div className="relative z-10 flex flex-col items-center justify-center h-full p-8 bg-[#23252f00]">
         {/* Pulsing rings */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div
