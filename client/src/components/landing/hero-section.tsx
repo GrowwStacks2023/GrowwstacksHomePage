@@ -41,6 +41,7 @@ export function HeroSection() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
+
   return (
     <>
       <style>{`
@@ -577,46 +578,11 @@ function AIAutomationAnimation() {
   }, []);
 
   const nodes = [
-    {
-      id: 0,
-      label: "Input",
-      icon: Database,
-      x: 10,
-      y: 50,
-      color: "from-blue-500 to-cyan-500",
-    },
-    {
-      id: 1,
-      label: "Process",
-      icon: Brain,
-      x: 30,
-      y: 25,
-      color: "from-purple-500 to-pink-500",
-    },
-    {
-      id: 2,
-      label: "AI Agent",
-      icon: Bot,
-      x: 50,
-      y: 50,
-      color: "from-primary to-primary/70",
-    },
-    {
-      id: 3,
-      label: "Analyze",
-      icon: Network,
-      x: 70,
-      y: 25,
-      color: "from-orange-500 to-amber-500",
-    },
-    {
-      id: 4,
-      label: "Output",
-      icon: Zap,
-      x: 90,
-      y: 50,
-      color: "from-green-500 to-emerald-500",
-    },
+    { id: 0, label: "Input", icon: Database, x: 10, y: 50, color: "from-blue-500 to-cyan-500" },
+    { id: 1, label: "Process", icon: Brain, x: 30, y: 25, color: "from-purple-500 to-pink-500" },
+    { id: 2, label: "AI Agent", icon: Bot, x: 50, y: 50, color: "from-primary to-primary/70" },
+    { id: 3, label: "Analyze", icon: Network, x: 70, y: 25, color: "from-orange-500 to-amber-500" },
+    { id: 4, label: "Output", icon: Zap, x: 90, y: 50, color: "from-green-500 to-emerald-500" },
   ];
 
   const connections = [
@@ -631,30 +597,16 @@ function AIAutomationAnimation() {
     <div className="mt-8 p-4 rounded-2xl bg-card/30 border border-border/50 backdrop-blur-sm">
       <div className="flex items-center gap-2 mb-3">
         <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-        <span className="text-xs font-medium text-muted-foreground">
-          AI Agents Working
-        </span>
+        <span className="text-xs font-medium text-muted-foreground">AI Agents Working</span>
       </div>
-
+      
       <div className="relative h-24 w-full">
         <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 80">
           <defs>
             <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop
-                offset="0%"
-                stopColor="hsl(var(--primary))"
-                stopOpacity="0"
-              />
-              <stop
-                offset="50%"
-                stopColor="hsl(var(--primary))"
-                stopOpacity="1"
-              />
-              <stop
-                offset="100%"
-                stopColor="hsl(var(--primary))"
-                stopOpacity="0"
-              />
+              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0" />
+              <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="1" />
+              <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
             </linearGradient>
             <filter id="glowEffect">
               <feGaussianBlur stdDeviation="1" result="coloredBlur" />
@@ -755,16 +707,12 @@ function AIAutomationAnimation() {
             <div
               key={i}
               className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                activeNode === i
-                  ? "bg-primary scale-125"
-                  : "bg-muted-foreground/30"
+                activeNode === i ? "bg-primary scale-125" : "bg-muted-foreground/30"
               }`}
             />
           ))}
         </div>
-        <span className="text-[10px] text-muted-foreground">
-          Automated Workflow
-        </span>
+        <span className="text-[10px] text-muted-foreground">Automated Workflow</span>
       </div>
     </div>
   );
