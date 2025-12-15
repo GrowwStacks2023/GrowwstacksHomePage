@@ -198,7 +198,6 @@ export function AIAgentsShowcase() {
           }
         }
       `}</style>
-
       {/* Mouse-follow spotlight */}
       <div
         className="absolute inset-0 pointer-events-none transition-opacity duration-300"
@@ -206,7 +205,6 @@ export function AIAgentsShowcase() {
           background: `radial-gradient(circle 200px at ${mousePosition.x * 100}% ${mousePosition.y * 100}%, rgba(255,255,255,0.05), transparent)`,
         }}
       />
-
       {/* Background glow for active slide */}
       <div
         className={`absolute inset-0 ${activeSlide.bgGlow} blur-3xl transition-all duration-700`}
@@ -214,7 +212,6 @@ export function AIAgentsShowcase() {
           opacity: 0.4,
         }}
       />
-
       {/* Floating particles */}
       <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {Array.from({ length: 15 }).map((_, i) => (
@@ -231,9 +228,8 @@ export function AIAgentsShowcase() {
           />
         ))}
       </div>
-
       {/* Main content */}
-      <div className="relative z-10 flex flex-col items-center justify-center h-full p-8">
+      <div className="relative z-10 flex flex-col items-center justify-center h-full p-8 bg-[#2b2c37]">
         {/* Pulsing rings */}
         <div className="absolute inset-0 flex items-center justify-center pointer-events-none">
           <div
