@@ -65,8 +65,6 @@ export function HeroSection() {
               <br />
               Business with{" "}
               <span className="text-primary">AI</span>
-              <br />
-              Automation.
             </h1>
 
             {/* Subheadline */}
