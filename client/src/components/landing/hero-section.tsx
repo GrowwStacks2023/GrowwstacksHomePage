@@ -316,21 +316,6 @@ export function HeroSection() {
                   : "opacity-0 translate-y-10 scale-95"
               }`}
             >
-              {/* AI-First Badge - Floating */}
-              <div className="absolute -top-6 -right-6 lg:-top-8 lg:-right-10 z-20 animate-float-slow">
-                <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-gradient-to-br from-card via-card to-card/95 border-2 border-primary/30 shadow-2xl shadow-primary/20 backdrop-blur-md hover:scale-105 transition-transform duration-300">
-                  <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary via-primary/90 to-primary/80 shadow-lg">
-                    <CheckCircle className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-foreground text-sm">
-                      AI-First
-                    </p>
-                    <p className="text-xs text-muted-foreground">Development</p>
-                  </div>
-                </div>
-              </div>
-
               {/* AI Agents Showcase - Replaces YouTube Video */}
               <div className="relative group">
                 {/* Glow effect */}
