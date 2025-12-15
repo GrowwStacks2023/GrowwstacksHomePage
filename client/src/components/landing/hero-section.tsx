@@ -8,12 +8,28 @@ import {
   Zap,
   Clock,
   Play,
+  MessageSquare,
+  Brain,
+  Database,
+  Bot,
+  Code,
+  Network,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+
+const aiTechnologies = [
+  { icon: MessageSquare, label: "AI Chatbots", subtitle: "Conversational Intelligence", gradient: "from-blue-500 to-cyan-500" },
+  { icon: Brain, label: "Agentic AI", subtitle: "Autonomous Systems", gradient: "from-purple-500 to-pink-500" },
+  { icon: Database, label: "RAG Systems", subtitle: "Knowledge Retrieval", gradient: "from-green-500 to-emerald-500" },
+  { icon: Network, label: "MCP Integration", subtitle: "Multi-Channel", gradient: "from-orange-500 to-red-500" },
+  { icon: Bot, label: "Voice AI", subtitle: "Natural Speech", gradient: "from-indigo-500 to-blue-500" },
+  { icon: Code, label: "Workflow AI", subtitle: "Process Optimization", gradient: "from-amber-500 to-yellow-500" },
+];
 
 export function HeroSection() {
   const { ref, isVisible } = useScrollAnimation();
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [activeCardIndex, setActiveCardIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -31,6 +47,13 @@ export function HeroSection() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setActiveCardIndex((prev) => (prev + 1) % aiTechnologies.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
   return (
     <section
       ref={sectionRef}
@@ -39,6 +62,11 @@ export function HeroSection() {
       data-testid="section-hero"
     >
       <EnhancedBackground mousePosition={mousePosition} />
+
+      {/* Floating Tech Cards - Only in hero gaps */}
+      <div className="absolute inset-0 pointer-events-none z-[1] hidden xl:block">
+        <FloatingTechCards technologies={aiTechnologies} activeIndex={activeCardIndex} />
+      </div>
 
       <div className="relative z-[2] max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
         <div
@@ -139,10 +167,8 @@ export function HeroSection() {
             {/* Main Video Container - Placeholder for How We Work Video */}
             <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/50 bg-gradient-to-br from-primary/5 via-background to-primary/10">
               <div className="aspect-[4/3] relative flex items-center justify-center">
-                {/* Video Placeholder - Replace with actual video */}
                 <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/5" />
                 
-                {/* Animated workflow visualization */}
                 <div className="relative z-10 text-center p-8">
                   <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/20 border-2 border-primary/40 mb-6 group cursor-pointer hover:bg-primary/30 transition-all">
                     <Play className="h-8 w-8 text-primary ml-1" />
@@ -152,8 +178,7 @@ export function HeroSection() {
                     From project pickup to delivery - see our complete automation workflow
                   </p>
                   
-                  {/* Workflow Steps Preview */}
-                  <div className="flex items-center justify-center gap-2 mt-6">
+                  <div className="flex items-center justify-center gap-2 mt-6 flex-wrap">
                     {['Discovery', 'Design', 'Build', 'Test', 'Deploy'].map((step, i) => (
                       <div key={step} className="flex items-center">
                         <div className="px-3 py-1 rounded-full bg-primary/10 text-xs font-medium text-primary">
@@ -165,10 +190,8 @@ export function HeroSection() {
                   </div>
                 </div>
 
-                {/* Decorative elements */}
                 <div className="absolute top-4 left-4 w-16 h-16 border border-primary/20 rounded-lg opacity-50" />
                 <div className="absolute bottom-4 right-4 w-12 h-12 border border-primary/20 rounded-full opacity-50" />
-                <div className="absolute top-1/4 right-8 w-8 h-8 bg-primary/10 rounded-md opacity-50" />
               </div>
             </div>
 
@@ -194,6 +217,87 @@ export function HeroSection() {
   );
 }
 
+function FloatingTechCards({
+  technologies,
+  activeIndex,
+}: {
+  technologies: typeof aiTechnologies;
+  activeIndex: number;
+}) {
+  // Position cards in the empty spaces: top area (below nav) and bottom area
+  const positions = [
+    // Top area - scattered below navbar
+    { top: "8%", left: "8%", rotateVal: -10, scaleVal: 0.85 },
+    { top: "5%", left: "28%", rotateVal: 6, scaleVal: 0.8 },
+    { top: "10%", right: "12%", rotateVal: 8, scaleVal: 0.82 },
+    // Bottom area - scattered near bottom of hero
+    { bottom: "12%", left: "5%", rotateVal: 7, scaleVal: 0.83 },
+    { bottom: "8%", left: "25%", rotateVal: -8, scaleVal: 0.78 },
+    { bottom: "15%", right: "8%", rotateVal: -6, scaleVal: 0.8 },
+  ];
+
+  return (
+    <>
+      {technologies.map((tech, index) => {
+        const position = positions[index % positions.length];
+        const isActive = index === activeIndex;
+        const { rotateVal, scaleVal, ...positionStyles } = position;
+        const isLeftSide = 'left' in position;
+
+        return (
+          <div
+            key={tech.label}
+            className={`absolute transition-all duration-1000 ${isActive ? "z-10" : "z-0"}`}
+            style={{
+              ...positionStyles,
+              transform: `rotate(${rotateVal}deg) scale(${isActive ? 0.95 : scaleVal})`,
+              opacity: isActive ? 0.7 : 0.2,
+            }}
+          >
+            {/* Trail effect */}
+            <div 
+              className="absolute inset-0 rounded-xl bg-card/15"
+              style={{
+                transform: `translate(${isLeftSide ? '-12px' : '12px'}, 6px)`,
+                opacity: 0.2,
+              }}
+            />
+            <div 
+              className="absolute inset-0 rounded-xl bg-card/10"
+              style={{
+                transform: `translate(${isLeftSide ? '-24px' : '24px'}, 12px)`,
+                opacity: 0.1,
+              }}
+            />
+            
+            {/* Main card */}
+            <div
+              className={`relative p-3 rounded-xl backdrop-blur-sm border transition-all duration-1000 ${
+                isActive
+                  ? "bg-card/60 border-primary/20 shadow-lg"
+                  : "bg-card/25 border-border/10 shadow-sm"
+              }`}
+            >
+              <div className="flex items-center gap-2.5">
+                <div
+                  className={`p-2 rounded-lg bg-gradient-to-br ${tech.gradient} ${isActive ? "animate-pulse" : ""}`}
+                  style={{ opacity: isActive ? 0.85 : 0.5 }}
+                >
+                  <tech.icon className="h-4 w-4 text-white" />
+                </div>
+                <div>
+                  <div className="font-medium text-xs text-foreground/70">{tech.label}</div>
+                  <div className="text-[10px] text-muted-foreground/50">{tech.subtitle}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        );
+      })}
+    </>
+  );
+}
+
 function EnhancedBackground({
   mousePosition,
 }: {
@@ -201,10 +305,8 @@ function EnhancedBackground({
 }) {
   return (
     <div className="absolute inset-0 overflow-hidden">
-      {/* Base gradient */}
       <div className="absolute inset-0 bg-gradient-to-br from-background via-background to-primary/5" />
 
-      {/* Mouse-following gradient */}
       <div
         className="absolute inset-0 opacity-30"
         style={{
@@ -213,7 +315,6 @@ function EnhancedBackground({
         }}
       />
 
-      {/* Enhanced floating orbs with glassmorphism */}
       {[
         { size: 600, top: "-15%", left: "-10%", opacity: 0.15, delay: 0 },
         { size: 500, top: "30%", right: "-15%", opacity: 0.12, delay: 2 },
@@ -239,7 +340,6 @@ function EnhancedBackground({
         />
       ))}
 
-      {/* Animated grid */}
       <div
         className="absolute inset-0 opacity-[0.02]"
         style={{
@@ -252,25 +352,6 @@ function EnhancedBackground({
         }}
       />
 
-      {/* Decorative circles - Top left */}
-      <div className="absolute top-20 left-10 opacity-20">
-        <svg width="200" height="200" viewBox="0 0 200 200" fill="none">
-          <circle cx="100" cy="100" r="80" stroke="hsl(var(--primary))" strokeWidth="1" strokeDasharray="4 4" />
-          <circle cx="100" cy="100" r="60" stroke="hsl(var(--primary))" strokeWidth="1" strokeDasharray="4 4" />
-          <circle cx="100" cy="100" r="40" stroke="hsl(var(--primary))" strokeWidth="1" strokeDasharray="4 4" />
-        </svg>
-      </div>
-
-      {/* Decorative circles - Bottom right */}
-      <div className="absolute bottom-20 right-10 opacity-20">
-        <svg width="150" height="150" viewBox="0 0 150 150" fill="none">
-          <circle cx="75" cy="75" r="60" stroke="hsl(var(--primary))" strokeWidth="1" strokeDasharray="4 4" />
-          <circle cx="75" cy="75" r="45" stroke="hsl(var(--primary))" strokeWidth="1" strokeDasharray="4 4" />
-          <circle cx="75" cy="75" r="30" stroke="hsl(var(--primary))" strokeWidth="1" strokeDasharray="4 4" />
-        </svg>
-      </div>
-
-      {/* Particle system */}
       <svg
         className="absolute inset-0 w-full h-full opacity-30"
         viewBox="0 0 1200 800"

@@ -1,7 +1,6 @@
 import { Link } from 'wouter';
 import { Navigation } from '@/components/landing/navigation';
 import { HeroSection } from '@/components/landing/hero-section';
-import { FloatingTechCards } from '@/components/landing/floating-tech-cards';
 import { PartnerBadges } from '@/components/landing/partner-badges';
 import { AIFirstDelivery } from '@/components/landing/ai-first-delivery';
 import { AISolutionsSection } from '@/components/landing/ai-solutions-section';
@@ -65,9 +64,8 @@ function ContactCTA() {
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-background relative">
+    <div className="min-h-screen bg-background">
       <Navigation />
-      <FloatingTechCards />
       <main>
         <HeroSection />
         <PartnerBadges />
