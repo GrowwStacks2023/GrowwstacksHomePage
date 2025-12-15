@@ -7,7 +7,6 @@ import {
   Users,
   Zap,
   Clock,
-  Play,
   MessageSquare,
   Brain,
   Database,
@@ -164,34 +163,16 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Main Video Container - Placeholder for How We Work Video */}
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/50 bg-gradient-to-br from-primary/5 via-background to-primary/10">
-              <div className="aspect-[4/3] relative flex items-center justify-center">
-                <div className="absolute inset-0 bg-gradient-to-br from-primary/10 via-transparent to-primary/5" />
-                
-                <div className="relative z-10 text-center p-8">
-                  <div className="inline-flex items-center justify-center w-20 h-20 rounded-full bg-primary/20 border-2 border-primary/40 mb-6 group cursor-pointer hover:bg-primary/30 transition-all">
-                    <Play className="h-8 w-8 text-primary ml-1" />
-                  </div>
-                  <h3 className="text-xl font-bold text-foreground mb-2">How We Work</h3>
-                  <p className="text-sm text-muted-foreground max-w-xs mx-auto">
-                    From project pickup to delivery - see our complete automation workflow
-                  </p>
-                  
-                  <div className="flex items-center justify-center gap-2 mt-6 flex-wrap">
-                    {['Discovery', 'Design', 'Build', 'Test', 'Deploy'].map((step, i) => (
-                      <div key={step} className="flex items-center">
-                        <div className="px-3 py-1 rounded-full bg-primary/10 text-xs font-medium text-primary">
-                          {step}
-                        </div>
-                        {i < 4 && <ArrowRight className="h-3 w-3 text-muted-foreground mx-1" />}
-                      </div>
-                    ))}
-                  </div>
-                </div>
-
-                <div className="absolute top-4 left-4 w-16 h-16 border border-primary/20 rounded-lg opacity-50" />
-                <div className="absolute bottom-4 right-4 w-12 h-12 border border-primary/20 rounded-full opacity-50" />
+            {/* Main Video Container - How We Work Video */}
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl border border-border/50">
+              <div className="aspect-video relative">
+                <iframe
+                  src="https://www.youtube.com/embed/S2kymv60ndQ?rel=0&modestbranding=1"
+                  title="How Growwstacks Works - From Project Pickup to Delivery"
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                  allowFullScreen
+                  className="absolute inset-0 w-full h-full"
+                />
               </div>
             </div>
 
