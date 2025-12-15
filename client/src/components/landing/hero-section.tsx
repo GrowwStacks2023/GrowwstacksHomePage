@@ -7,66 +7,18 @@ import {
   Users,
   Zap,
   Clock,
-  MessageSquare,
   Brain,
   Database,
   Bot,
-  Code,
   Network,
   Sparkles,
   TrendingUp,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 
-const aiTechnologies = [
-  {
-    icon: MessageSquare,
-    label: "AI Chatbots",
-    subtitle: "Conversational Intelligence",
-    gradient: "from-blue-500 via-blue-400 to-cyan-500",
-    color: "rgba(59, 130, 246, 0.5)",
-  },
-  {
-    icon: Brain,
-    label: "Agentic AI",
-    subtitle: "Autonomous Systems",
-    gradient: "from-purple-500 via-purple-400 to-pink-500",
-    color: "rgba(168, 85, 247, 0.5)",
-  },
-  {
-    icon: Database,
-    label: "RAG Systems",
-    subtitle: "Knowledge Retrieval",
-    gradient: "from-green-500 via-green-400 to-emerald-500",
-    color: "rgba(34, 197, 94, 0.5)",
-  },
-  {
-    icon: Network,
-    label: "MCP Integration",
-    subtitle: "Multi-Channel",
-    gradient: "from-orange-500 via-orange-400 to-red-500",
-    color: "rgba(249, 115, 22, 0.5)",
-  },
-  {
-    icon: Bot,
-    label: "Voice AI",
-    subtitle: "Natural Speech",
-    gradient: "from-indigo-500 via-indigo-400 to-blue-500",
-    color: "rgba(99, 102, 241, 0.5)",
-  },
-  {
-    icon: Code,
-    label: "Workflow AI",
-    subtitle: "Process Optimization",
-    gradient: "from-amber-500 via-amber-400 to-yellow-500",
-    color: "rgba(245, 158, 11, 0.5)",
-  },
-];
-
 export function HeroSection() {
   const { ref, isVisible } = useScrollAnimation();
   const [mousePosition, setMousePosition] = useState({ x: 0.5, y: 0.5 });
-  const [activeCardIndex, setActiveCardIndex] = useState(0);
   const sectionRef = useRef<HTMLElement>(null);
   const [mounted, setMounted] = useState(false);
 
@@ -89,12 +41,6 @@ export function HeroSection() {
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
 
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setActiveCardIndex((prev) => (prev + 1) % aiTechnologies.length);
-    }, 3500);
-    return () => clearInterval(interval);
-  }, []);
 
   return (
     <>
@@ -257,15 +203,6 @@ export function HeroSection() {
           mounted={mounted}
         />
 
-        {/* Floating Tech Cards */}
-        <div className="absolute inset-0 pointer-events-none z-[1] hidden xl:block">
-          <FloatingTechCards
-            technologies={aiTechnologies}
-            activeIndex={activeCardIndex}
-            mounted={mounted}
-          />
-        </div>
-
         {/* Floating Particles */}
         <FloatingParticles mounted={mounted} />
 
@@ -427,6 +364,9 @@ export function HeroSection() {
                   </div>
                 </div>
               </div>
+
+              {/* AI Automation Animation */}
+              <AIAutomationAnimation />
             </div>
           </div>
         </div>
@@ -434,98 +374,6 @@ export function HeroSection() {
         {/* Bottom gradient fade */}
         <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-[3]" />
       </section>
-    </>
-  );
-}
-
-function FloatingTechCards({
-  technologies,
-  activeIndex,
-  mounted,
-}: {
-  technologies: typeof aiTechnologies;
-  activeIndex: number;
-  mounted: boolean;
-}) {
-  const positions = [
-    { top: "8%", left: "8%", delay: 0 },
-    { top: "5%", left: "28%", delay: 0.5 },
-    { top: "10%", right: "12%", delay: 1 },
-    { bottom: "12%", left: "5%", delay: 1.5 },
-    { bottom: "8%", left: "25%", delay: 2 },
-    { bottom: "15%", right: "8%", delay: 2.5 },
-  ];
-
-  return (
-    <>
-      {technologies.map((tech, index) => {
-        const position = positions[index % positions.length];
-        const isActive = index === activeIndex;
-        const { delay, ...positionStyles } = position;
-
-        return (
-          <div
-            key={tech.label}
-            className={`absolute transition-all duration-700 ease-out ${
-              mounted
-                ? "opacity-100 translate-y-0"
-                : "opacity-0 -translate-y-10"
-            }`}
-            style={{
-              ...positionStyles,
-              transform: `translateY(${isActive ? "-5px" : "0"}) scale(${isActive ? 1 : 0.95})`,
-              transitionDelay: `${delay}s`,
-              zIndex: isActive ? 10 : 0,
-            }}
-          >
-            {/* Glow effect for active card */}
-            {isActive && (
-              <div
-                className="absolute -inset-2 rounded-2xl opacity-50 blur-xl animate-pulse"
-                style={{
-                  background: `radial-gradient(circle, ${tech.color} 0%, transparent 70%)`,
-                }}
-              />
-            )}
-
-            {/* Main card */}
-            <div
-              className={`relative p-4 rounded-xl backdrop-blur-md border-2 transition-all duration-700 ${
-                isActive
-                  ? "bg-card/80 border-primary/40 shadow-2xl"
-                  : "bg-card/40 border-border/20 shadow-lg hover:bg-card/60 hover:border-border/40"
-              }`}
-            >
-              <div className="flex items-center gap-3">
-                <div
-                  className={`p-2.5 rounded-xl bg-gradient-to-br ${tech.gradient} shadow-lg transition-all duration-500 ${
-                    isActive ? "scale-110 animate-pulse" : "scale-100"
-                  }`}
-                >
-                  <tech.icon className="h-5 w-5 text-white" />
-                </div>
-                <div>
-                  <div
-                    className={`font-semibold text-sm transition-colors duration-500 ${
-                      isActive ? "text-foreground" : "text-foreground/70"
-                    }`}
-                  >
-                    {tech.label}
-                  </div>
-                  <div className="text-xs text-muted-foreground">
-                    {tech.subtitle}
-                  </div>
-                </div>
-              </div>
-
-              {/* Active indicator */}
-              {isActive && (
-                <div className="absolute -bottom-1 -right-1 w-3 h-3 rounded-full bg-primary animate-ping" />
-              )}
-            </div>
-          </div>
-        );
-      })}
     </>
   );
 }
@@ -712,6 +560,160 @@ function EnhancedPremiumBackground({
           backgroundImage: `url("data:image/svg+xml,%3Csvg viewBox='0 0 400 400' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' /%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)' /%3E%3C/svg%3E")`,
         }}
       />
+    </div>
+  );
+}
+
+function AIAutomationAnimation() {
+  const [activeNode, setActiveNode] = useState(0);
+
+  useEffect(() => {
+    const nodeInterval = setInterval(() => {
+      setActiveNode((prev) => (prev + 1) % 5);
+    }, 2000);
+
+    return () => {
+      clearInterval(nodeInterval);
+    };
+  }, []);
+
+  const nodes = [
+    { id: 0, label: "Input", icon: Database, x: 10, y: 50, color: "from-blue-500 to-cyan-500" },
+    { id: 1, label: "Process", icon: Brain, x: 30, y: 25, color: "from-purple-500 to-pink-500" },
+    { id: 2, label: "AI Agent", icon: Bot, x: 50, y: 50, color: "from-primary to-primary/70" },
+    { id: 3, label: "Analyze", icon: Network, x: 70, y: 25, color: "from-orange-500 to-amber-500" },
+    { id: 4, label: "Output", icon: Zap, x: 90, y: 50, color: "from-green-500 to-emerald-500" },
+  ];
+
+  const connections = [
+    { from: 0, to: 1 },
+    { from: 1, to: 2 },
+    { from: 2, to: 3 },
+    { from: 3, to: 4 },
+    { from: 1, to: 3 },
+  ];
+
+  return (
+    <div className="mt-8 p-4 rounded-2xl bg-card/30 border border-border/50 backdrop-blur-sm">
+      <div className="flex items-center gap-2 mb-3">
+        <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+        <span className="text-xs font-medium text-muted-foreground">AI Agents Working</span>
+      </div>
+      
+      <div className="relative h-24 w-full">
+        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 80">
+          <defs>
+            <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0" />
+              <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="1" />
+              <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
+            </linearGradient>
+            <filter id="glowEffect">
+              <feGaussianBlur stdDeviation="1" result="coloredBlur" />
+              <feMerge>
+                <feMergeNode in="coloredBlur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+          </defs>
+
+          {connections.map((conn, i) => {
+            const fromNode = nodes.find((n) => n.id === conn.from)!;
+            const toNode = nodes.find((n) => n.id === conn.to)!;
+            const isActive = activeNode === conn.from || activeNode === conn.to;
+
+            return (
+              <g key={i}>
+                <line
+                  x1={fromNode.x}
+                  y1={fromNode.y}
+                  x2={toNode.x}
+                  y2={toNode.y}
+                  stroke="hsl(var(--border))"
+                  strokeWidth="0.5"
+                  strokeDasharray="2,2"
+                />
+                {isActive && (
+                  <circle
+                    r="1.5"
+                    fill="hsl(var(--primary))"
+                    filter="url(#glowEffect)"
+                  >
+                    <animateMotion
+                      dur="1s"
+                      repeatCount="indefinite"
+                      path={`M${fromNode.x},${fromNode.y} L${toNode.x},${toNode.y}`}
+                    />
+                  </circle>
+                )}
+              </g>
+            );
+          })}
+
+          {nodes.map((node) => {
+            const isActive = activeNode === node.id;
+            return (
+              <g key={node.id}>
+                <circle
+                  cx={node.x}
+                  cy={node.y}
+                  r={isActive ? 7 : 5}
+                  className={`transition-all duration-500 ${isActive ? "fill-primary" : "fill-muted"}`}
+                  filter={isActive ? "url(#glowEffect)" : ""}
+                />
+                {isActive && (
+                  <circle
+                    cx={node.x}
+                    cy={node.y}
+                    r="10"
+                    fill="none"
+                    stroke="hsl(var(--primary))"
+                    strokeWidth="0.5"
+                    opacity="0.5"
+                  >
+                    <animate
+                      attributeName="r"
+                      from="7"
+                      to="14"
+                      dur="1s"
+                      repeatCount="indefinite"
+                    />
+                    <animate
+                      attributeName="opacity"
+                      from="0.6"
+                      to="0"
+                      dur="1s"
+                      repeatCount="indefinite"
+                    />
+                  </circle>
+                )}
+                <text
+                  x={node.x}
+                  y={node.y + 14}
+                  textAnchor="middle"
+                  className="fill-muted-foreground text-[3px] font-medium"
+                >
+                  {node.label}
+                </text>
+              </g>
+            );
+          })}
+        </svg>
+      </div>
+
+      <div className="flex items-center justify-between mt-2">
+        <div className="flex items-center gap-1">
+          {nodes.map((node, i) => (
+            <div
+              key={i}
+              className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
+                activeNode === i ? "bg-primary scale-125" : "bg-muted-foreground/30"
+              }`}
+            />
+          ))}
+        </div>
+        <span className="text-[10px] text-muted-foreground">Automated Workflow</span>
+      </div>
     </div>
   );
 }
