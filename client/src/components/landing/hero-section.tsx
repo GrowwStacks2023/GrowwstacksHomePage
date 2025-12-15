@@ -324,21 +324,6 @@ export function HeroSection() {
                 <AIAgentsShowcase />
               </div>
 
-              {/* 6+ Years Badge - Floating */}
-              <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 z-20 animate-float-delayed">
-                <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-gradient-to-br from-card via-card to-card/95 border-2 border-primary/30 shadow-2xl shadow-primary/20 backdrop-blur-md hover:scale-105 transition-transform duration-300">
-                  <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary via-primary/90 to-primary/80 shadow-lg">
-                    <Clock className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-foreground text-sm">
-                      6+ Years
-                    </p>
-                    <p className="text-xs text-muted-foreground">Experience</p>
-                  </div>
-                </div>
-              </div>
-
               {/* AI Automation Animation */}
               <AIAutomationAnimation />
             </div>
