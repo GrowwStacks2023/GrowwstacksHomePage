@@ -761,21 +761,22 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
         return (
           <div
             key={index}
-            className={`absolute transition-all duration-1000 ${
-              mounted ? "opacity-60" : "opacity-0"
+            className={`absolute transition-all duration-700 ease-out ${
+              mounted ? "opacity-70 scale-100 translate-y-0" : "opacity-0 scale-50 translate-y-4"
             }`}
             style={{
               left: card.x,
               top: card.y,
-              animation: `float-card-${index % 3} ${8 + index * 2}s ease-in-out infinite`,
-              animationDelay: `${card.delay}s`,
+              transitionDelay: `${index * 200}ms`,
+              animation: mounted ? `float-card-${index % 3} ${8 + index * 2}s ease-in-out infinite` : 'none',
+              animationDelay: `${card.delay + 1.5}s`,
             }}
           >
-            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-card/80 border border-border/50 backdrop-blur-md shadow-lg">
-              <div className={`p-1.5 rounded-lg bg-gradient-to-br ${card.color}`}>
-                <IconComponent className="h-3 w-3 text-white" />
+            <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-card/90 border border-border/50 backdrop-blur-md shadow-xl">
+              <div className={`p-2 rounded-lg bg-gradient-to-br ${card.color} shadow-md`}>
+                <IconComponent className="h-4 w-4 text-white" />
               </div>
-              <span className="text-xs font-medium text-foreground/80">{card.label}</span>
+              <span className="text-sm font-semibold text-foreground/90">{card.label}</span>
             </div>
           </div>
         );
