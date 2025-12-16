@@ -11,6 +11,7 @@ import { IndustriesSection } from '@/components/landing/industries-section';
 import { WhyChooseUs } from '@/components/landing/why-choose-us';
 import { DeliveryExcellence } from '@/components/landing/delivery-excellence';
 import { TestimonialsSection } from '@/components/landing/testimonials-section';
+import { GoogleReviews } from '@/components/landing/google-reviews';
 import { Footer } from '@/components/landing/footer';
 import { Button } from '@/components/ui/button';
 import { ArrowRight, Phone, Mail, Calendar } from 'lucide-react';
@@ -78,6 +79,7 @@ export default function LandingPage() {
         <WhyChooseUs />
         <DeliveryExcellence />
         <TestimonialsSection />
+        <GoogleReviews />
         <ContactCTA />
       </main>
       <Footer />
