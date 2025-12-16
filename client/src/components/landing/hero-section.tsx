@@ -17,6 +17,8 @@ import {
   BarChart3,
   MessageSquare,
   Shield,
+  Layers,
+  Server,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { AIAgentsShowcase } from "./AIAgentsShowcase";
@@ -748,6 +750,8 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
     { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600", x: "48%", y: "8%", delay: 0.5 },
     { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600", x: "3%", y: "35%", delay: 1.5 },
     { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600", x: "91%", y: "45%", delay: 2.5 },
+    { icon: Layers, label: "RAG Agents", color: "from-teal-500 to-cyan-600", x: "91%", y: "70%", delay: 1.8 },
+    { icon: Server, label: "MCP Server", color: "from-slate-500 to-gray-600", x: "48%", y: "85%", delay: 2.2 },
   ];
 
   return (
