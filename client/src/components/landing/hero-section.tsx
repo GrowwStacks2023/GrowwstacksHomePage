@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { AIAgentsShowcase } from "./AIAgentsShowcase";
+import { HeroReviewsWidget } from "./hero-reviews-widget";
 import goldPartnerImage1 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg';
 import goldPartnerImage2 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(1)_1765282656495.jpg';
 
@@ -221,6 +222,7 @@ export function HeroSection() {
 
         {/* Floating Tech Cards in Background */}
         <FloatingTechCards mounted={mounted} />
+        <HeroReviewsWidget mounted={mounted} />
 
         <div className="relative z-[2] max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
           <div
@@ -780,7 +782,10 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
             style={{
               left: card.x,
               top: card.y,
-              animation: isVisible ? `float-card-${index % 3} ${8 + index * 2}s ease-in-out infinite` : 'none',
+              animationName: isVisible ? `float-card-${index % 3}` : 'none',
+              animationDuration: `${8 + index * 2}s`,
+              animationTimingFunction: 'ease-in-out',
+              animationIterationCount: 'infinite',
               animationDelay: `${0.5}s`,
             }}
           >

@@ -3,54 +3,41 @@ import { useScrollAnimation } from "@/hooks/use-scroll-animation";
 import { Star, ChevronLeft, ChevronRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { SiGoogle } from "react-icons/si";
+import { useQuery } from "@tanstack/react-query";
 
-const reviews = [
-  {
-    id: 1,
-    author: "Paris Picard",
-    initials: "PP",
-    rating: 5,
-    date: "11-22-2024",
-    text: "Manish has helped us implement several different integrations successfully with HubSpot, AirParser, Zapier, and more. Thank you!",
-    color: "bg-violet-500",
-  },
-  {
-    id: 2,
-    author: "Rhys Jones",
-    initials: "RJ",
-    rating: 5,
-    date: "11-22-2024",
-    text: "Manish and the Growwstacks team are complete experts at what they do! I'd highly recommend them to any business, they were professional, fast, and real...",
-    color: "bg-blue-500",
-  },
-  {
-    id: 3,
-    author: "Michael Chen",
-    initials: "MC",
-    rating: 5,
-    date: "10-15-2024",
-    text: "Outstanding automation solutions! The team delivered exactly what we needed and exceeded our expectations. Our workflow efficiency improved by 300%.",
-    color: "bg-emerald-500",
-  },
-  {
-    id: 4,
-    author: "Sarah Williams",
-    initials: "SW",
-    rating: 5,
-    date: "09-28-2024",
-    text: "Best automation partner we've worked with. They understood our complex requirements and built a seamless Make.com integration that saved us 20+ hours weekly.",
-    color: "bg-rose-500",
-  },
-  {
-    id: 5,
-    author: "David Kumar",
-    initials: "DK",
-    rating: 5,
-    date: "08-10-2024",
-    text: "Exceptional service and deep technical expertise. The AI chatbot they built for us has transformed our customer support operations completely.",
-    color: "bg-amber-500",
-  },
+interface GoogleReview {
+  author_name: string;
+  rating: number;
+  relative_time_description: string;
+  text: string;
+  profile_photo_url?: string | null;
+}
+
+interface GoogleReviewsData {
+  rating: number;
+  totalReviews: number;
+  reviews: GoogleReview[];
+}
+
+const avatarColors = [
+  "bg-violet-500",
+  "bg-blue-500",
+  "bg-emerald-500",
+  "bg-rose-500",
+  "bg-amber-500",
+  "bg-cyan-500",
+  "bg-indigo-500",
+  "bg-pink-500",
 ];
+
+function getInitials(name: string): string {
+  return name
+    .split(" ")
+    .map((n) => n[0])
+    .join("")
+    .toUpperCase()
+    .slice(0, 2);
+}
 
 function StarRating({ rating }: { rating: number }) {
   return (
@@ -71,6 +58,14 @@ export function GoogleReviews() {
   const { ref, isVisible } = useScrollAnimation();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [visibleCount, setVisibleCount] = useState(3);
+
+  const { data: reviewsData, isLoading } = useQuery<GoogleReviewsData>({
+    queryKey: ["/api/google-reviews"],
+  });
+
+  const reviews = reviewsData?.reviews || [];
+  const rating = reviewsData?.rating || 5.0;
+  const totalReviews = reviewsData?.totalReviews || 10;
 
   useEffect(() => {
     const handleResize = () => {
@@ -127,11 +122,11 @@ export function GoogleReviews() {
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl font-bold text-foreground">5.0</span>
-                  <StarRating rating={5} />
+                  <span className="text-2xl font-bold text-foreground">{rating.toFixed(1)}</span>
+                  <StarRating rating={Math.round(rating)} />
                 </div>
                 <p className="text-sm text-muted-foreground">
-                  Based on {reviews.length * 2} Google Reviews
+                  Based on {totalReviews} Google Reviews
                 </p>
               </div>
             </div>
@@ -172,31 +167,31 @@ export function GoogleReviews() {
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {visibleReviews.map((review, index) => (
               <div
-                key={review.id}
+                key={index}
                 className={`bg-card border border-border/50 rounded-xl p-6 shadow-sm transition-all duration-500 ${
                   isVisible
                     ? "opacity-100 translate-y-0"
                     : "opacity-0 translate-y-10"
                 }`}
                 style={{ transitionDelay: `${index * 100}ms` }}
-                data-testid={`card-review-${review.id}`}
+                data-testid={`card-review-${index}`}
               >
                 {/* Review Header */}
                 <div className="flex items-start justify-between mb-4">
                   <div className="flex items-center gap-3">
                     <div
-                      className={`w-10 h-10 rounded-full ${review.color} flex items-center justify-center text-white font-semibold text-sm`}
+                      className={`w-10 h-10 rounded-full ${avatarColors[index % avatarColors.length]} flex items-center justify-center text-white font-semibold text-sm`}
                     >
-                      {review.initials}
+                      {getInitials(review.author_name)}
                     </div>
                     <div>
                       <p className="font-semibold text-foreground">
-                        {review.author}
+                        {review.author_name}
                       </p>
                       <div className="flex items-center gap-2">
                         <StarRating rating={review.rating} />
                         <span className="text-xs text-muted-foreground">
-                          {review.date}
+                          {review.relative_time_description}
                         </span>
                       </div>
                     </div>
