@@ -15,6 +15,7 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
+import { AIAgentsShowcase } from "./AIAgentsShowcase";
 
 export function HeroSection() {
   const { ref, isVisible } = useScrollAnimation();
@@ -40,7 +41,6 @@ export function HeroSection() {
     window.addEventListener("mousemove", handleMouseMove);
     return () => window.removeEventListener("mousemove", handleMouseMove);
   }, []);
-
 
   return (
     <>
@@ -316,51 +316,12 @@ export function HeroSection() {
                   : "opacity-0 translate-y-10 scale-95"
               }`}
             >
-              {/* AI-First Badge - Floating */}
-              <div className="absolute -top-6 -right-6 lg:-top-8 lg:-right-10 z-20 animate-float-slow">
-                <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-gradient-to-br from-card via-card to-card/95 border-2 border-primary/30 shadow-2xl shadow-primary/20 backdrop-blur-md hover:scale-105 transition-transform duration-300">
-                  <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary via-primary/90 to-primary/80 shadow-lg">
-                    <CheckCircle className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-foreground text-sm">
-                      AI-First
-                    </p>
-                    <p className="text-xs text-muted-foreground">Development</p>
-                  </div>
-                </div>
-              </div>
-
-              {/* YouTube Video Embed */}
+              {/* AI Agents Showcase - Replaces YouTube Video */}
               <div className="relative group">
                 {/* Glow effect */}
                 <div className="absolute -inset-1 bg-gradient-to-r from-primary via-primary/50 to-primary rounded-3xl opacity-20 group-hover:opacity-40 blur-xl transition-opacity duration-500" />
 
-                <div className="relative aspect-video w-full max-w-2xl rounded-2xl overflow-hidden border-2 border-primary/20 shadow-2xl shadow-primary/10 bg-card">
-                  <iframe
-                    src="https://www.youtube.com/embed/S2kymv60ndQ?rel=0&modestbranding=1"
-                    title="Growwstacks Workflow Automation"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                    allowFullScreen
-                    className="absolute inset-0 w-full h-full"
-                    data-testid="video-hero-youtube"
-                  />
-                </div>
-              </div>
-
-              {/* 6+ Years Badge - Floating */}
-              <div className="absolute -bottom-6 left-1/2 -translate-x-1/2 z-20 animate-float-delayed">
-                <div className="flex items-center gap-3 px-5 py-4 rounded-2xl bg-gradient-to-br from-card via-card to-card/95 border-2 border-primary/30 shadow-2xl shadow-primary/20 backdrop-blur-md hover:scale-105 transition-transform duration-300">
-                  <div className="p-2.5 rounded-xl bg-gradient-to-br from-primary via-primary/90 to-primary/80 shadow-lg">
-                    <Clock className="h-6 w-6 text-white" />
-                  </div>
-                  <div>
-                    <p className="font-bold text-foreground text-sm">
-                      6+ Years
-                    </p>
-                    <p className="text-xs text-muted-foreground">Experience</p>
-                  </div>
-                </div>
+                <AIAgentsShowcase />
               </div>
 
               {/* AI Automation Animation */}
@@ -576,11 +537,46 @@ function AIAutomationAnimation() {
   }, []);
 
   const nodes = [
-    { id: 0, label: "Input", icon: Database, x: 10, y: 50, color: "from-blue-500 to-cyan-500" },
-    { id: 1, label: "Process", icon: Brain, x: 30, y: 25, color: "from-purple-500 to-pink-500" },
-    { id: 2, label: "AI Agent", icon: Bot, x: 50, y: 50, color: "from-primary to-primary/70" },
-    { id: 3, label: "Analyze", icon: Network, x: 70, y: 25, color: "from-orange-500 to-amber-500" },
-    { id: 4, label: "Output", icon: Zap, x: 90, y: 50, color: "from-green-500 to-emerald-500" },
+    {
+      id: 0,
+      label: "Input",
+      icon: Database,
+      x: 10,
+      y: 50,
+      color: "from-blue-500 to-cyan-500",
+    },
+    {
+      id: 1,
+      label: "Process",
+      icon: Brain,
+      x: 30,
+      y: 25,
+      color: "from-purple-500 to-pink-500",
+    },
+    {
+      id: 2,
+      label: "AI Agent",
+      icon: Bot,
+      x: 50,
+      y: 50,
+      color: "from-primary to-primary/70",
+    },
+    {
+      id: 3,
+      label: "Analyze",
+      icon: Network,
+      x: 70,
+      y: 25,
+      color: "from-orange-500 to-amber-500",
+    },
+    {
+      id: 4,
+      label: "Output",
+      icon: Zap,
+      x: 90,
+      y: 50,
+      color: "from-green-500 to-emerald-500",
+    },
   ];
 
   const connections = [
@@ -595,16 +591,30 @@ function AIAutomationAnimation() {
     <div className="mt-8 p-4 rounded-2xl bg-card/30 border border-border/50 backdrop-blur-sm">
       <div className="flex items-center gap-2 mb-3">
         <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-        <span className="text-xs font-medium text-muted-foreground">AI Agents Working</span>
+        <span className="text-xs font-medium text-muted-foreground">
+          AI Agents Working
+        </span>
       </div>
 
       <div className="relative h-24 w-full">
         <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 80">
           <defs>
             <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stopColor="hsl(var(--primary))" stopOpacity="0" />
-              <stop offset="50%" stopColor="hsl(var(--primary))" stopOpacity="1" />
-              <stop offset="100%" stopColor="hsl(var(--primary))" stopOpacity="0" />
+              <stop
+                offset="0%"
+                stopColor="hsl(var(--primary))"
+                stopOpacity="0"
+              />
+              <stop
+                offset="50%"
+                stopColor="hsl(var(--primary))"
+                stopOpacity="1"
+              />
+              <stop
+                offset="100%"
+                stopColor="hsl(var(--primary))"
+                stopOpacity="0"
+              />
             </linearGradient>
             <filter id="glowEffect">
               <feGaussianBlur stdDeviation="1" result="coloredBlur" />
@@ -705,12 +715,16 @@ function AIAutomationAnimation() {
             <div
               key={i}
               className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                activeNode === i ? "bg-primary scale-125" : "bg-muted-foreground/30"
+                activeNode === i
+                  ? "bg-primary scale-125"
+                  : "bg-muted-foreground/30"
               }`}
             />
           ))}
         </div>
-        <span className="text-[10px] text-muted-foreground">Automated Workflow</span>
+        <span className="text-[10px] text-muted-foreground">
+          Automated Workflow
+        </span>
       </div>
     </div>
   );
