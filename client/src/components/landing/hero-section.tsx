@@ -742,12 +742,12 @@ function AIAutomationAnimation() {
 
 function FloatingTechCards({ mounted }: { mounted: boolean }) {
   const cards = [
-    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600", x: "5%", y: "15%", delay: 0 },
-    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600", x: "85%", y: "20%", delay: 1 },
-    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600", x: "10%", y: "70%", delay: 2 },
-    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600", x: "80%", y: "75%", delay: 0.5 },
-    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600", x: "15%", y: "45%", delay: 1.5 },
-    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600", x: "88%", y: "50%", delay: 2.5 },
+    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600", x: "2%", y: "12%", delay: 0 },
+    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600", x: "92%", y: "18%", delay: 1 },
+    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600", x: "3%", y: "55%", delay: 2 },
+    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600", x: "48%", y: "8%", delay: 0.5 },
+    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600", x: "3%", y: "35%", delay: 1.5 },
+    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600", x: "91%", y: "45%", delay: 2.5 },
   ];
 
   return (
