@@ -246,13 +246,14 @@ export function HeroSection() {
               {/* Main Headline with gradient text */}
               <h1 className="text-4xl sm:text-5xl lg:text-6xl xl:text-7xl font-bold tracking-tight mb-6 leading-[1.1] relative">
                 <span className="block text-foreground mb-2">
-                  Transform Your
+                  We Transform Your
                 </span>
                 <span className="block text-foreground mb-2">
                   Business with
                 </span>
-                <span className="block bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent animate-gradient-x">
-                  AI
+                <span className="block">
+                  <span className="bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent animate-gradient-x">AI</span>
+                  <span className="text-foreground"> & Automation</span>
                 </span>
                 {/* Decorative element */}
                 <div className="absolute -left-4 top-1/2 w-1 h-20 bg-gradient-to-b from-primary/0 via-primary to-primary/0 rounded-full" />
@@ -337,9 +338,6 @@ export function HeroSection() {
 
                 <AIAgentsShowcase />
               </div>
-
-              {/* Team Photo Carousel */}
-              <HeroTeamPhotos />
 
               {/* AI Automation Animation */}
               <AIAutomationAnimation />
