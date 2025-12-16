@@ -743,33 +743,45 @@ function AIAutomationAnimation() {
 }
 
 function FloatingTechCards({ mounted }: { mounted: boolean }) {
+  const [visibleCards, setVisibleCards] = useState<number[]>([]);
+  
   const cards = [
-    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600", x: "2%", y: "12%", delay: 0 },
-    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600", x: "92%", y: "18%", delay: 1 },
-    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600", x: "3%", y: "55%", delay: 2 },
-    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600", x: "48%", y: "8%", delay: 0.5 },
-    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600", x: "3%", y: "35%", delay: 1.5 },
-    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600", x: "91%", y: "45%", delay: 2.5 },
-    { icon: Layers, label: "RAG Agents", color: "from-teal-500 to-cyan-600", x: "91%", y: "70%", delay: 1.8 },
-    { icon: Server, label: "MCP Server", color: "from-slate-500 to-gray-600", x: "48%", y: "85%", delay: 2.2 },
+    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600", x: "2%", y: "12%" },
+    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600", x: "92%", y: "18%" },
+    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600", x: "3%", y: "55%" },
+    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600", x: "48%", y: "8%" },
+    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600", x: "3%", y: "35%" },
+    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600", x: "91%", y: "45%" },
+    { icon: Layers, label: "RAG Agents", color: "from-teal-500 to-cyan-600", x: "91%", y: "70%" },
+    { icon: Server, label: "MCP Server", color: "from-slate-500 to-gray-600", x: "48%", y: "85%" },
   ];
+
+  useEffect(() => {
+    if (mounted) {
+      cards.forEach((_, index) => {
+        setTimeout(() => {
+          setVisibleCards(prev => [...prev, index]);
+        }, 300 + index * 250);
+      });
+    }
+  }, [mounted]);
 
   return (
     <div className="absolute inset-0 pointer-events-none z-[1] overflow-hidden hidden lg:block">
       {cards.map((card, index) => {
         const IconComponent = card.icon;
+        const isVisible = visibleCards.includes(index);
         return (
           <div
             key={index}
-            className={`absolute transition-all duration-700 ease-out ${
-              mounted ? "opacity-70 scale-100 translate-y-0" : "opacity-0 scale-50 translate-y-4"
+            className={`absolute transition-all duration-500 ease-out ${
+              isVisible ? "opacity-70 scale-100 translate-y-0" : "opacity-0 scale-0 translate-y-8"
             }`}
             style={{
               left: card.x,
               top: card.y,
-              transitionDelay: `${index * 200}ms`,
-              animation: mounted ? `float-card-${index % 3} ${8 + index * 2}s ease-in-out infinite` : 'none',
-              animationDelay: `${card.delay + 1.5}s`,
+              animation: isVisible ? `float-card-${index % 3} ${8 + index * 2}s ease-in-out infinite` : 'none',
+              animationDelay: `${0.5}s`,
             }}
           >
             <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-card/90 border border-border/50 backdrop-blur-md shadow-xl">
