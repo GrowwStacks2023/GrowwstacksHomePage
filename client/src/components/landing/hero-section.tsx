@@ -220,9 +220,6 @@ export function HeroSection() {
         {/* Floating Particles */}
         <FloatingParticles mounted={mounted} />
 
-        {/* Floating Tech Cards in Background */}
-        <FloatingTechCards mounted={mounted} />
-
         <div className="relative z-[2] max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
           <div
             ref={ref}
@@ -341,10 +338,10 @@ export function HeroSection() {
               <AIAutomationAnimation />
             </div>
           </div>
-        </div>
 
-        {/* Bottom gradient fade */}
-        <div className="absolute bottom-0 left-0 right-0 h-32 bg-gradient-to-t from-background via-background/80 to-transparent pointer-events-none z-[3]" />
+          {/* Tech Cards Row - In content flow */}
+          <FloatingTechCards mounted={mounted} />
+        </div>
       </section>
     </>
   );
@@ -775,11 +772,11 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
   }, [allVisible, cards.length]);
 
   return (
-    <div className="absolute bottom-0 left-0 right-0 z-[3] pointer-events-none">
-      <div className="w-full bg-gradient-to-t from-background/95 via-background/80 to-transparent py-6 px-4">
-        <div className="max-w-[1400px] mx-auto">
+    <div className="relative w-full mt-8 z-[3]">
+      <div className="w-full bg-gradient-to-t from-background via-background/90 to-transparent pt-8 pb-4 px-4">
+        <div className="max-w-[1400px] mx-auto overflow-x-auto scrollbar-hide">
           <div 
-            className={`flex flex-wrap justify-center gap-4 transition-all duration-700 ${
+            className={`flex flex-nowrap justify-center gap-3 lg:gap-4 transition-all duration-700 min-w-max ${
               allVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
             }`}
           >
@@ -789,7 +786,7 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
               return (
                 <div
                   key={index}
-                  className={`flex items-center gap-3 px-5 py-3 rounded-xl border-2 backdrop-blur-md shadow-lg transition-all duration-500 ${
+                  className={`flex items-center gap-2 px-3 py-2.5 lg:px-4 lg:py-3 rounded-xl border-2 backdrop-blur-md shadow-lg transition-all duration-500 whitespace-nowrap ${
                     isActive 
                       ? "bg-card border-primary scale-105 shadow-primary/30 shadow-2xl" 
                       : "bg-card/90 border-border/60 scale-100"
@@ -798,10 +795,10 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
                     transitionDelay: allVisible ? '0ms' : `${index * 100}ms`,
                   }}
                 >
-                  <div className={`p-2.5 rounded-xl bg-gradient-to-br ${card.color} ${isActive ? 'shadow-lg' : 'shadow-md'}`}>
-                    <IconComponent className={`h-5 w-5 text-white transition-all ${isActive ? 'scale-110' : ''}`} />
+                  <div className={`p-2 lg:p-2.5 rounded-lg bg-gradient-to-br ${card.color} ${isActive ? 'shadow-lg' : 'shadow-md'}`}>
+                    <IconComponent className={`h-4 w-4 lg:h-5 lg:w-5 text-white transition-all ${isActive ? 'scale-110' : ''}`} />
                   </div>
-                  <span className={`text-sm font-semibold transition-colors ${isActive ? 'text-foreground' : 'text-foreground/80'}`}>
+                  <span className={`text-xs lg:text-sm font-semibold transition-colors ${isActive ? 'text-foreground' : 'text-foreground/80'}`}>
                     {card.label}
                   </span>
                   {isActive && (
