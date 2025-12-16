@@ -775,40 +775,42 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
   }, [allVisible, cards.length]);
 
   return (
-    <div className="absolute bottom-8 left-0 right-0 z-[3] pointer-events-none hidden md:block">
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div 
-          className={`flex flex-wrap justify-center gap-3 transition-all duration-700 ${
-            allVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
-          }`}
-        >
-          {cards.map((card, index) => {
-            const IconComponent = card.icon;
-            const isActive = activeCard === index;
-            return (
-              <div
-                key={index}
-                className={`flex items-center gap-2 px-3 py-2 rounded-xl border backdrop-blur-md shadow-lg transition-all duration-500 ${
-                  isActive 
-                    ? "bg-card border-primary/50 scale-110 shadow-primary/20 shadow-xl" 
-                    : "bg-card/70 border-border/50 scale-100"
-                }`}
-                style={{
-                  transitionDelay: allVisible ? '0ms' : `${index * 100}ms`,
-                }}
-              >
-                <div className={`p-1.5 rounded-lg bg-gradient-to-br ${card.color} ${isActive ? 'shadow-md' : ''}`}>
-                  <IconComponent className={`h-3.5 w-3.5 text-white transition-all ${isActive ? 'scale-110' : ''}`} />
+    <div className="absolute bottom-0 left-0 right-0 z-[3] pointer-events-none">
+      <div className="w-full bg-gradient-to-t from-background/95 via-background/80 to-transparent py-6 px-4">
+        <div className="max-w-[1400px] mx-auto">
+          <div 
+            className={`flex flex-wrap justify-center gap-4 transition-all duration-700 ${
+              allVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+            }`}
+          >
+            {cards.map((card, index) => {
+              const IconComponent = card.icon;
+              const isActive = activeCard === index;
+              return (
+                <div
+                  key={index}
+                  className={`flex items-center gap-3 px-5 py-3 rounded-xl border-2 backdrop-blur-md shadow-lg transition-all duration-500 ${
+                    isActive 
+                      ? "bg-card border-primary scale-105 shadow-primary/30 shadow-2xl" 
+                      : "bg-card/90 border-border/60 scale-100"
+                  }`}
+                  style={{
+                    transitionDelay: allVisible ? '0ms' : `${index * 100}ms`,
+                  }}
+                >
+                  <div className={`p-2.5 rounded-xl bg-gradient-to-br ${card.color} ${isActive ? 'shadow-lg' : 'shadow-md'}`}>
+                    <IconComponent className={`h-5 w-5 text-white transition-all ${isActive ? 'scale-110' : ''}`} />
+                  </div>
+                  <span className={`text-sm font-semibold transition-colors ${isActive ? 'text-foreground' : 'text-foreground/80'}`}>
+                    {card.label}
+                  </span>
+                  {isActive && (
+                    <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+                  )}
                 </div>
-                <span className={`text-xs font-medium transition-colors ${isActive ? 'text-foreground' : 'text-foreground/70'}`}>
-                  {card.label}
-                </span>
-                {isActive && (
-                  <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
-                )}
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
       </div>
     </div>
