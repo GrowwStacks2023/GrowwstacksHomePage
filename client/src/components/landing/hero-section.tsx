@@ -331,13 +331,8 @@ export function HeroSection() {
                   : "opacity-0 translate-y-10 scale-95"
               }`}
             >
-              {/* AI Agents Showcase - Replaces YouTube Video */}
-              <div className="relative group">
-                {/* Glow effect */}
-                <div className="absolute -inset-1 bg-gradient-to-r from-primary via-primary/50 to-primary rounded-3xl opacity-20 group-hover:opacity-40 blur-xl transition-opacity duration-500" />
-
-                <AIAgentsShowcase />
-              </div>
+              {/* Team Photo Carousel */}
+              <HeroTeamPhotos />
 
               {/* AI Automation Animation */}
               <AIAutomationAnimation />
