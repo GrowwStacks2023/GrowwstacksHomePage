@@ -13,9 +13,20 @@ import {
   Network,
   Sparkles,
   TrendingUp,
+  Settings,
+  BarChart3,
+  MessageSquare,
+  Shield,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
 import { AIAgentsShowcase } from "./AIAgentsShowcase";
+import goldPartnerImage1 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg';
+import goldPartnerImage2 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(1)_1765282656495.jpg';
+
+const heroImages = [
+  { src: goldPartnerImage1, alt: 'Growwstacks team celebrating Make.com Platinum Partner certification' },
+  { src: goldPartnerImage2, alt: 'Growwstacks full team celebration for Platinum Partner achievement' },
+];
 
 export function HeroSection() {
   const { ref, isVisible } = useScrollAnimation();
@@ -206,6 +217,9 @@ export function HeroSection() {
         {/* Floating Particles */}
         <FloatingParticles mounted={mounted} />
 
+        {/* Floating Tech Cards in Background */}
+        <FloatingTechCards mounted={mounted} />
+
         <div className="relative z-[2] max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
           <div
             ref={ref}
@@ -323,6 +337,9 @@ export function HeroSection() {
 
                 <AIAgentsShowcase />
               </div>
+
+              {/* Team Photo Carousel */}
+              <HeroTeamPhotos />
 
               {/* AI Automation Animation */}
               <AIAutomationAnimation />
@@ -725,6 +742,120 @@ function AIAutomationAnimation() {
         <span className="text-[10px] text-muted-foreground">
           Automated Workflow
         </span>
+      </div>
+    </div>
+  );
+}
+
+function FloatingTechCards({ mounted }: { mounted: boolean }) {
+  const cards = [
+    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600", x: "5%", y: "15%", delay: 0 },
+    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600", x: "85%", y: "20%", delay: 1 },
+    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600", x: "10%", y: "70%", delay: 2 },
+    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600", x: "80%", y: "75%", delay: 0.5 },
+    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600", x: "15%", y: "45%", delay: 1.5 },
+    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600", x: "88%", y: "50%", delay: 2.5 },
+  ];
+
+  return (
+    <div className="absolute inset-0 pointer-events-none z-[1] overflow-hidden hidden lg:block">
+      {cards.map((card, index) => {
+        const IconComponent = card.icon;
+        return (
+          <div
+            key={index}
+            className={`absolute transition-all duration-1000 ${
+              mounted ? "opacity-60" : "opacity-0"
+            }`}
+            style={{
+              left: card.x,
+              top: card.y,
+              animation: `float-card-${index % 3} ${8 + index * 2}s ease-in-out infinite`,
+              animationDelay: `${card.delay}s`,
+            }}
+          >
+            <div className="flex items-center gap-2 px-3 py-2 rounded-xl bg-card/80 border border-border/50 backdrop-blur-md shadow-lg">
+              <div className={`p-1.5 rounded-lg bg-gradient-to-br ${card.color}`}>
+                <IconComponent className="h-3 w-3 text-white" />
+              </div>
+              <span className="text-xs font-medium text-foreground/80">{card.label}</span>
+            </div>
+          </div>
+        );
+      })}
+      <style>{`
+        @keyframes float-card-0 {
+          0%, 100% { transform: translate(0, 0) rotate(0deg); }
+          25% { transform: translate(10px, -15px) rotate(2deg); }
+          50% { transform: translate(-5px, -25px) rotate(-1deg); }
+          75% { transform: translate(15px, -10px) rotate(1deg); }
+        }
+        @keyframes float-card-1 {
+          0%, 100% { transform: translate(0, 0) rotate(0deg); }
+          25% { transform: translate(-15px, 10px) rotate(-2deg); }
+          50% { transform: translate(10px, 20px) rotate(1deg); }
+          75% { transform: translate(-10px, 5px) rotate(-1deg); }
+        }
+        @keyframes float-card-2 {
+          0%, 100% { transform: translate(0, 0) rotate(0deg); }
+          25% { transform: translate(20px, 5px) rotate(1deg); }
+          50% { transform: translate(-10px, -15px) rotate(-2deg); }
+          75% { transform: translate(5px, 10px) rotate(1deg); }
+        }
+      `}</style>
+    </div>
+  );
+}
+
+function HeroTeamPhotos() {
+  const [currentImageIndex, setCurrentImageIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
+    }, 3000);
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="mt-6 relative">
+      <div className="relative rounded-xl overflow-hidden shadow-lg border border-border/50 bg-card">
+        <div className="relative aspect-[16/9]">
+          {heroImages.map((image, index) => (
+            <img
+              key={index}
+              src={image.src}
+              alt={image.alt}
+              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
+                index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+              }`}
+              data-testid={`img-hero-team-${index}`}
+            />
+          ))}
+          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+        </div>
+        
+        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-sm">
+            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
+            <span className="text-xs font-medium text-white">Our Team</span>
+          </div>
+          <div className="flex gap-1.5">
+            {heroImages.map((_, index) => (
+              <button
+                key={index}
+                onClick={() => setCurrentImageIndex(index)}
+                className={`w-2 h-2 rounded-full transition-all ${
+                  index === currentImageIndex
+                    ? 'bg-primary w-4'
+                    : 'bg-white/50 hover:bg-white/80'
+                }`}
+                aria-label={`Go to slide ${index + 1}`}
+                data-testid={`button-hero-team-slide-${index}`}
+              />
+            ))}
+          </div>
+        </div>
       </div>
     </div>
   );
