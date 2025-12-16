@@ -246,14 +246,19 @@ export function PartnerBadges() {
                 style={{ transitionDelay: `${index * 100}ms` }}
                 data-testid={`badge-${partner.name.toLowerCase().replace(/\./g, "")}`}
               >
-                {/* Logo Container with fixed white background for dark mode visibility */}
+                {/* Logo Container with fixed height for consistency */}
                 <div
-                  className="relative w-full h-14 mb-3 flex items-center justify-center p-2 rounded-lg bg-white group-hover:scale-105 transition-transform duration-300"
+                  className={`relative w-full h-14 mb-3 flex items-center justify-center p-2 rounded-lg ${partner.bgColor} group-hover:scale-105 transition-transform duration-300`}
                 >
                   <img
                     src={partner.logo}
                     alt={partner.logoAlt}
-                    className="max-w-full max-h-full object-contain"
+                    className={`max-w-full max-h-full object-contain ${
+                      (partner as any).transparentBg ? 'dark:invert-0' : ''
+                    }`}
+                    style={{
+                      mixBlendMode: (partner as any).transparentBg ? 'multiply' : 'normal',
+                    }}
                     loading="lazy"
                     onError={(e) => {
                       e.currentTarget.style.display = "none";

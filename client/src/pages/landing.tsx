@@ -64,7 +64,7 @@ function ContactCTA() {
 
 export default function LandingPage() {
   return (
-    <div className="min-h-screen bg-background overflow-x-hidden">
+    <div className="min-h-screen bg-background">
       <Navigation />
       <main>
         <HeroSection />
