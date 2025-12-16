@@ -222,7 +222,6 @@ export function HeroSection() {
 
         {/* Floating Tech Cards in Background */}
         <FloatingTechCards mounted={mounted} />
-        <HeroReviewsWidget mounted={mounted} />
 
         <div className="relative z-[2] max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
           <div
@@ -745,79 +744,73 @@ function AIAutomationAnimation() {
 }
 
 function FloatingTechCards({ mounted }: { mounted: boolean }) {
-  const [visibleCards, setVisibleCards] = useState<number[]>([]);
+  const [activeCard, setActiveCard] = useState(0);
+  const [allVisible, setAllVisible] = useState(false);
   
   const cards = [
-    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600", x: "2%", y: "12%" },
-    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600", x: "92%", y: "18%" },
-    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600", x: "3%", y: "55%" },
-    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600", x: "48%", y: "8%" },
-    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600", x: "3%", y: "35%" },
-    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600", x: "91%", y: "45%" },
-    { icon: Layers, label: "RAG Agents", color: "from-teal-500 to-cyan-600", x: "91%", y: "70%" },
-    { icon: Server, label: "MCP Server", color: "from-slate-500 to-gray-600", x: "48%", y: "85%" },
+    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600" },
+    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600" },
+    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600" },
+    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600" },
+    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600" },
+    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600" },
+    { icon: Layers, label: "RAG Agents", color: "from-teal-500 to-cyan-600" },
+    { icon: Server, label: "MCP Server", color: "from-slate-500 to-gray-600" },
   ];
 
   useEffect(() => {
     if (mounted) {
-      cards.forEach((_, index) => {
-        setTimeout(() => {
-          setVisibleCards(prev => [...prev, index]);
-        }, 300 + index * 250);
-      });
+      const showTimer = setTimeout(() => setAllVisible(true), 500);
+      return () => clearTimeout(showTimer);
     }
   }, [mounted]);
 
+  useEffect(() => {
+    if (allVisible) {
+      const interval = setInterval(() => {
+        setActiveCard((prev) => (prev + 1) % cards.length);
+      }, 2000);
+      return () => clearInterval(interval);
+    }
+  }, [allVisible, cards.length]);
+
   return (
-    <div className="absolute inset-0 pointer-events-none z-[1] overflow-hidden hidden lg:block">
-      {cards.map((card, index) => {
-        const IconComponent = card.icon;
-        const isVisible = visibleCards.includes(index);
-        return (
-          <div
-            key={index}
-            className={`absolute transition-all duration-500 ease-out ${
-              isVisible ? "opacity-70 scale-100 translate-y-0" : "opacity-0 scale-0 translate-y-8"
-            }`}
-            style={{
-              left: card.x,
-              top: card.y,
-              animationName: isVisible ? `float-card-${index % 3}` : 'none',
-              animationDuration: `${8 + index * 2}s`,
-              animationTimingFunction: 'ease-in-out',
-              animationIterationCount: 'infinite',
-              animationDelay: `${0.5}s`,
-            }}
-          >
-            <div className="flex items-center gap-3 px-4 py-3 rounded-xl bg-card/90 border border-border/50 backdrop-blur-md shadow-xl">
-              <div className={`p-2 rounded-lg bg-gradient-to-br ${card.color} shadow-md`}>
-                <IconComponent className="h-4 w-4 text-white" />
+    <div className="absolute bottom-8 left-0 right-0 z-[3] pointer-events-none hidden md:block">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div 
+          className={`flex flex-wrap justify-center gap-3 transition-all duration-700 ${
+            allVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+          }`}
+        >
+          {cards.map((card, index) => {
+            const IconComponent = card.icon;
+            const isActive = activeCard === index;
+            return (
+              <div
+                key={index}
+                className={`flex items-center gap-2 px-3 py-2 rounded-xl border backdrop-blur-md shadow-lg transition-all duration-500 ${
+                  isActive 
+                    ? "bg-card border-primary/50 scale-110 shadow-primary/20 shadow-xl" 
+                    : "bg-card/70 border-border/50 scale-100"
+                }`}
+                style={{
+                  transitionDelay: allVisible ? '0ms' : `${index * 100}ms`,
+                }}
+              >
+                <div className={`p-1.5 rounded-lg bg-gradient-to-br ${card.color} ${isActive ? 'shadow-md' : ''}`}>
+                  <IconComponent className={`h-3.5 w-3.5 text-white transition-all ${isActive ? 'scale-110' : ''}`} />
+                </div>
+                <span className={`text-xs font-medium transition-colors ${isActive ? 'text-foreground' : 'text-foreground/70'}`}>
+                  {card.label}
+                </span>
+                {isActive && (
+                  <div className="w-1.5 h-1.5 rounded-full bg-primary animate-pulse" />
+                )}
               </div>
-              <span className="text-sm font-semibold text-foreground/90">{card.label}</span>
-            </div>
-          </div>
-        );
-      })}
-      <style>{`
-        @keyframes float-card-0 {
-          0%, 100% { transform: translate(0, 0) rotate(0deg); }
-          25% { transform: translate(10px, -15px) rotate(2deg); }
-          50% { transform: translate(-5px, -25px) rotate(-1deg); }
-          75% { transform: translate(15px, -10px) rotate(1deg); }
-        }
-        @keyframes float-card-1 {
-          0%, 100% { transform: translate(0, 0) rotate(0deg); }
-          25% { transform: translate(-15px, 10px) rotate(-2deg); }
-          50% { transform: translate(10px, 20px) rotate(1deg); }
-          75% { transform: translate(-10px, 5px) rotate(-1deg); }
-        }
-        @keyframes float-card-2 {
-          0%, 100% { transform: translate(0, 0) rotate(0deg); }
-          25% { transform: translate(20px, 5px) rotate(1deg); }
-          50% { transform: translate(-10px, -15px) rotate(-2deg); }
-          75% { transform: translate(5px, 10px) rotate(1deg); }
-        }
-      `}</style>
+            );
+          })}
+        </div>
+      </div>
     </div>
   );
 }
