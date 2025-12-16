@@ -15,7 +15,6 @@ import {
   TrendingUp,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import { AIAgentsShowcase } from "./AIAgentsShowcase";
 
 export function HeroSection() {
   const { ref, isVisible } = useScrollAnimation();
@@ -332,12 +331,21 @@ export function HeroSection() {
                 </div>
               </div>
 
-              {/* AI Agents Showcase - Replaces YouTube Video */}
+              {/* YouTube Video Embed */}
               <div className="relative group">
                 {/* Glow effect */}
                 <div className="absolute -inset-1 bg-gradient-to-r from-primary via-primary/50 to-primary rounded-3xl opacity-20 group-hover:opacity-40 blur-xl transition-opacity duration-500" />
 
-                <AIAgentsShowcase />
+                <div className="relative aspect-video w-full max-w-2xl rounded-2xl overflow-hidden border-2 border-primary/20 shadow-2xl shadow-primary/10 bg-card">
+                  <iframe
+                    src="https://www.youtube.com/embed/S2kymv60ndQ?rel=0&modestbranding=1"
+                    title="Growwstacks Workflow Automation"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                    className="absolute inset-0 w-full h-full"
+                    data-testid="video-hero-youtube"
+                  />
+                </div>
               </div>
 
               {/* 6+ Years Badge - Floating */}
