@@ -744,16 +744,16 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
   const [activeCard, setActiveCard] = useState(0);
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
   
-  // Cards positioned in white spaces around the hero content
+  // Cards positioned unevenly in white spaces - more natural/random placement
   const cards = [
-    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600", x: "3%", y: "15%" },
-    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600", x: "88%", y: "12%" },
-    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600", x: "2%", y: "45%" },
-    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600", x: "90%", y: "38%" },
-    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600", x: "4%", y: "75%" },
-    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600", x: "89%", y: "65%" },
-    { icon: Layers, label: "RAG Agents", color: "from-teal-500 to-cyan-600", x: "15%", y: "88%" },
-    { icon: Server, label: "MCP Server", color: "from-slate-500 to-gray-600", x: "75%", y: "85%" },
+    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600", x: "2%", y: "18%" },
+    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600", x: "85%", y: "8%" },
+    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600", x: "1%", y: "52%" },
+    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600", x: "88%", y: "28%" },
+    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600", x: "3%", y: "82%" },
+    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600", x: "86%", y: "55%" },
+    { icon: Layers, label: "RAG Agents", color: "from-teal-500 to-cyan-600", x: "18%", y: "92%" },
+    { icon: Server, label: "MCP Server", color: "from-slate-500 to-gray-600", x: "72%", y: "82%" },
   ];
 
   // Pop cards in one by one
@@ -789,7 +789,9 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
             key={index}
             className={`absolute transition-all duration-700 ease-out ${
               isVisible 
-                ? "opacity-100 scale-100 translate-y-0" 
+                ? isActive 
+                  ? "opacity-100 scale-100 translate-y-0" 
+                  : "opacity-40 scale-100 translate-y-0"
                 : "opacity-0 scale-50 translate-y-4"
             }`}
             style={{
@@ -799,19 +801,19 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
             }}
           >
             <div 
-              className={`flex items-center gap-3 px-4 py-3 rounded-xl backdrop-blur-md shadow-xl transition-all duration-500 ${
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl backdrop-blur-md transition-all duration-500 ${
                 isActive 
-                  ? "bg-card border-2 border-primary scale-110 shadow-primary/30 shadow-2xl" 
-                  : "bg-card/80 border border-border/50 scale-100"
+                  ? "bg-card border-2 border-primary scale-110 shadow-2xl shadow-primary/40" 
+                  : "bg-card/60 border border-border/30 scale-100 shadow-lg"
               }`}
               style={{
                 animation: isVisible ? `float-gentle-${index % 3} ${12 + index * 2}s ease-in-out infinite` : 'none',
               }}
             >
-              <div className={`p-2.5 rounded-xl bg-gradient-to-br ${card.color} ${isActive ? 'shadow-lg' : 'shadow-md'}`}>
+              <div className={`p-2.5 rounded-xl bg-gradient-to-br ${card.color} transition-all duration-300 ${isActive ? 'shadow-lg' : 'shadow-sm opacity-70'}`}>
                 <IconComponent className={`h-5 w-5 text-white transition-transform duration-300 ${isActive ? 'scale-110' : ''}`} />
               </div>
-              <span className={`text-sm font-semibold transition-colors duration-300 ${isActive ? 'text-foreground' : 'text-foreground/70'}`}>
+              <span className={`text-sm font-semibold transition-all duration-300 ${isActive ? 'text-foreground' : 'text-foreground/50'}`}>
                 {card.label}
               </span>
               {isActive && (
