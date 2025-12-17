@@ -338,10 +338,10 @@ export function HeroSection() {
               <AIAutomationAnimation />
             </div>
           </div>
-
-          {/* Tech Cards Row - In content flow */}
-          <FloatingTechCards mounted={mounted} />
         </div>
+
+        {/* Floating Tech Cards in Background White Spaces */}
+        <FloatingTechCards mounted={mounted} />
       </section>
     </>
   );
@@ -742,74 +742,100 @@ function AIAutomationAnimation() {
 
 function FloatingTechCards({ mounted }: { mounted: boolean }) {
   const [activeCard, setActiveCard] = useState(0);
-  const [allVisible, setAllVisible] = useState(false);
+  const [visibleCards, setVisibleCards] = useState<number[]>([]);
   
+  // Cards positioned in white spaces around the hero content
   const cards = [
-    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600" },
-    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600" },
-    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600" },
-    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600" },
-    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600" },
-    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600" },
-    { icon: Layers, label: "RAG Agents", color: "from-teal-500 to-cyan-600" },
-    { icon: Server, label: "MCP Server", color: "from-slate-500 to-gray-600" },
+    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600", x: "3%", y: "15%" },
+    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600", x: "88%", y: "12%" },
+    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600", x: "2%", y: "45%" },
+    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600", x: "90%", y: "38%" },
+    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600", x: "4%", y: "75%" },
+    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600", x: "89%", y: "65%" },
+    { icon: Layers, label: "RAG Agents", color: "from-teal-500 to-cyan-600", x: "15%", y: "88%" },
+    { icon: Server, label: "MCP Server", color: "from-slate-500 to-gray-600", x: "75%", y: "85%" },
   ];
 
+  // Pop cards in one by one
   useEffect(() => {
     if (mounted) {
-      const showTimer = setTimeout(() => setAllVisible(true), 500);
-      return () => clearTimeout(showTimer);
+      cards.forEach((_, index) => {
+        setTimeout(() => {
+          setVisibleCards(prev => [...prev, index]);
+        }, 400 + index * 200);
+      });
     }
   }, [mounted]);
 
+  // Cycle through highlighting cards
   useEffect(() => {
-    if (allVisible) {
+    if (visibleCards.length === cards.length) {
       const interval = setInterval(() => {
         setActiveCard((prev) => (prev + 1) % cards.length);
       }, 2000);
       return () => clearInterval(interval);
     }
-  }, [allVisible, cards.length]);
+  }, [visibleCards.length, cards.length]);
 
   return (
-    <div className="relative w-full mt-8 z-[3]">
-      <div className="w-full bg-gradient-to-t from-background via-background/90 to-transparent pt-8 pb-4 px-4">
-        <div className="max-w-[1400px] mx-auto overflow-x-auto scrollbar-hide">
-          <div 
-            className={`flex flex-nowrap justify-center gap-3 lg:gap-4 transition-all duration-700 min-w-max ${
-              allVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-8"
+    <div className="absolute inset-0 pointer-events-none z-[1] overflow-hidden hidden lg:block">
+      {cards.map((card, index) => {
+        const IconComponent = card.icon;
+        const isVisible = visibleCards.includes(index);
+        const isActive = activeCard === index;
+        
+        return (
+          <div
+            key={index}
+            className={`absolute transition-all duration-700 ease-out ${
+              isVisible 
+                ? "opacity-100 scale-100 translate-y-0" 
+                : "opacity-0 scale-50 translate-y-4"
             }`}
+            style={{
+              left: card.x,
+              top: card.y,
+              transitionDelay: `${index * 50}ms`,
+            }}
           >
-            {cards.map((card, index) => {
-              const IconComponent = card.icon;
-              const isActive = activeCard === index;
-              return (
-                <div
-                  key={index}
-                  className={`flex items-center gap-2 px-3 py-2.5 lg:px-4 lg:py-3 rounded-xl border-2 backdrop-blur-md shadow-lg transition-all duration-500 whitespace-nowrap ${
-                    isActive 
-                      ? "bg-card border-primary scale-105 shadow-primary/30 shadow-2xl" 
-                      : "bg-card/90 border-border/60 scale-100"
-                  }`}
-                  style={{
-                    transitionDelay: allVisible ? '0ms' : `${index * 100}ms`,
-                  }}
-                >
-                  <div className={`p-2 lg:p-2.5 rounded-lg bg-gradient-to-br ${card.color} ${isActive ? 'shadow-lg' : 'shadow-md'}`}>
-                    <IconComponent className={`h-4 w-4 lg:h-5 lg:w-5 text-white transition-all ${isActive ? 'scale-110' : ''}`} />
-                  </div>
-                  <span className={`text-xs lg:text-sm font-semibold transition-colors ${isActive ? 'text-foreground' : 'text-foreground/80'}`}>
-                    {card.label}
-                  </span>
-                  {isActive && (
-                    <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-                  )}
-                </div>
-              );
-            })}
+            <div 
+              className={`flex items-center gap-3 px-4 py-3 rounded-xl backdrop-blur-md shadow-xl transition-all duration-500 ${
+                isActive 
+                  ? "bg-card border-2 border-primary scale-110 shadow-primary/30 shadow-2xl" 
+                  : "bg-card/80 border border-border/50 scale-100"
+              }`}
+              style={{
+                animation: isVisible ? `float-gentle-${index % 3} ${12 + index * 2}s ease-in-out infinite` : 'none',
+              }}
+            >
+              <div className={`p-2.5 rounded-xl bg-gradient-to-br ${card.color} ${isActive ? 'shadow-lg' : 'shadow-md'}`}>
+                <IconComponent className={`h-5 w-5 text-white transition-transform duration-300 ${isActive ? 'scale-110' : ''}`} />
+              </div>
+              <span className={`text-sm font-semibold transition-colors duration-300 ${isActive ? 'text-foreground' : 'text-foreground/70'}`}>
+                {card.label}
+              </span>
+              {isActive && (
+                <div className="w-2.5 h-2.5 rounded-full bg-primary animate-pulse shadow-lg shadow-primary/50" />
+              )}
+            </div>
           </div>
-        </div>
-      </div>
+        );
+      })}
+      
+      <style>{`
+        @keyframes float-gentle-0 {
+          0%, 100% { transform: translate(0, 0); }
+          50% { transform: translate(8px, -12px); }
+        }
+        @keyframes float-gentle-1 {
+          0%, 100% { transform: translate(0, 0); }
+          50% { transform: translate(-10px, 8px); }
+        }
+        @keyframes float-gentle-2 {
+          0%, 100% { transform: translate(0, 0); }
+          50% { transform: translate(6px, 10px); }
+        }
+      `}</style>
     </div>
   );
 }
