@@ -358,42 +358,41 @@ export function PartnerBadges() {
           </div>
         </div>
 
-        {/* Scrolling Tools Marquee - Full Width Single Row */}
+        {/* Scrolling Tools Marquee */}
         <div className="mt-16">
           <p className="text-center text-muted-foreground mb-6">
             We integrate with 100+ tools and platforms to automate your workflows
           </p>
-        </div>
-      </div>
-      
-      {/* Full-width marquee outside the container */}
-      <div 
-        className={`relative w-full transition-all duration-700 ${
-          isVisible ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{ transitionDelay: '800ms' }}
-      >
-        {/* Gradient Masks */}
-        <div className="absolute left-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-r from-[hsl(var(--section-light-gray))] to-transparent z-10 pointer-events-none" />
-        <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-[hsl(var(--section-light-gray))] to-transparent z-10 pointer-events-none" />
+          
+          <div 
+            className={`relative transition-all duration-700 ${
+              isVisible ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ transitionDelay: '80ms' }}
+          >
+            {/* Gradient Masks */}
+            <div className="absolute left-30 top-0 bottom-0 w-36 md:w-40 bg-gradient-to-r from-[hsl(var(--section-light-gray))] to-transparent z-10 pointer-events-none" />
+            <div className="absolute right-0 top-0 bottom-0 w-16 md:w-32 bg-gradient-to-l from-[hsl(var(--section-light-gray))] to-transparent z-10 pointer-events-none" />
 
-        {/* Single Row - scrolling left only */}
-        <div 
-          className="flex overflow-hidden py-4"
-          role="marquee"
-          aria-label="Integration partners scrolling"
-        >
-          <div className="flex motion-reduce:animate-none motion-reduce:justify-center">
-            <ToolsMarqueeTrack direction="left" />
-            <ToolsMarqueeTrack direction="left" />
+           
+
+            {/* Second Row - scrolling right */}
+            <div 
+              className="flex overflow-hidden py-3"
+              role="marquee"
+              aria-label="Integration partners scrolling right"
+            >
+              <div className="flex motion-reduce:animate-none motion-reduce:justify-center">
+                <ToolsMarqueeTrack direction="right" />
+                <ToolsMarqueeTrack direction="right" />
+              </div>
+            </div>
           </div>
+
+          <p className="text-center text-sm text-muted-foreground mt-6">
+            And <span className="font-semibold text-primary">100+ more</span> integrations available
+          </p>
         </div>
-      </div>
-      
-      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
-        <p className="text-center text-sm text-muted-foreground mt-6 mb-4">
-          And <span className="font-semibold text-primary">100+ more</span> integrations available
-        </p>
       </div>
     </section>
   );
