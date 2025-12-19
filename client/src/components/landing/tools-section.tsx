@@ -19,18 +19,54 @@ import {
   SiIntercom,
   SiMongodb,
   SiPostgresql,
-  SiGithub
+  SiGithub,
+  SiJira,
+  SiDropbox,
+  SiZoom,
+  SiCalendly,
+  SiClickup,
+  SiLinear,
+  SiWebflow,
+  SiWordpress,
+  SiMeta
 } from 'react-icons/si';
 
+// Custom SVG icons for brands without react-icons
+function MakeIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg className={className} style={style} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 15.5v-4.5H7.5L13 6.5v4.5h3.5L11 17.5z"/>
+    </svg>
+  );
+}
+
+function N8nIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg className={className} style={style} viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+    </svg>
+  );
+}
+
+function MondayIcon({ className, style }: { className?: string; style?: React.CSSProperties }) {
+  return (
+    <svg className={className} style={style} viewBox="0 0 24 24" fill="currentColor">
+      <circle cx="6" cy="12" r="3" fill="#FF3D57"/>
+      <circle cx="12" cy="12" r="3" fill="#FFCB00"/>
+      <circle cx="18" cy="12" r="3" fill="#00D647"/>
+    </svg>
+  );
+}
+
 const tools = [
-  { name: 'Make', icon: null, color: '#6C63FF', textColor: 'text-white' },
+  { name: 'Make', icon: MakeIcon, color: '#6C63FF', isCustom: true },
   { name: 'Zapier', icon: SiZapier, color: '#FF4F00' },
   { name: 'Slack', icon: SiSlack, color: '#4A154B' },
   { name: 'HubSpot', icon: SiHubspot, color: '#FF7A59' },
   { name: 'Salesforce', icon: SiSalesforce, color: '#00A1E0' },
   { name: 'Airtable', icon: SiAirtable, color: '#18BFFF' },
-  { name: 'n8n', icon: null, color: '#EA4B71', textColor: 'text-white' },
-  { name: 'Monday', icon: null, color: '#FF3D57', textColor: 'text-white' },
+  { name: 'n8n', icon: N8nIcon, color: '#EA4B71', isCustom: true },
+  { name: 'Monday', icon: MondayIcon, color: '#FF3D57', isCustom: true },
   { name: 'Notion', icon: SiNotion, color: '#000000' },
   { name: 'Shopify', icon: SiShopify, color: '#96BF48' },
   { name: 'Stripe', icon: SiStripe, color: '#635BFF' },
@@ -46,6 +82,15 @@ const tools = [
   { name: 'Figma', icon: SiFigma, color: '#F24E1E' },
   { name: 'Zendesk', icon: SiZendesk, color: '#03363D' },
   { name: 'Intercom', icon: SiIntercom, color: '#1F8DED' },
+  { name: 'Jira', icon: SiJira, color: '#0052CC' },
+  { name: 'Dropbox', icon: SiDropbox, color: '#0061FF' },
+  { name: 'Zoom', icon: SiZoom, color: '#2D8CFF' },
+  { name: 'Calendly', icon: SiCalendly, color: '#006BFF' },
+  { name: 'ClickUp', icon: SiClickup, color: '#7B68EE' },
+  { name: 'Linear', icon: SiLinear, color: '#5E6AD2' },
+  { name: 'Webflow', icon: SiWebflow, color: '#4353FF' },
+  { name: 'WordPress', icon: SiWordpress, color: '#21759B' },
+  { name: 'Meta', icon: SiMeta, color: '#0081FB' },
 ];
 
 function LogoItem({ tool }: { tool: typeof tools[0] }) {
@@ -53,30 +98,19 @@ function LogoItem({ tool }: { tool: typeof tools[0] }) {
   
   return (
     <div 
-      className="flex items-center justify-center mx-8 md:mx-12 flex-shrink-0"
+      className="flex items-center justify-center mx-6 md:mx-10 flex-shrink-0"
       data-testid={`logo-${tool.name.toLowerCase()}`}
     >
-      {IconComponent ? (
-        <div className="flex items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
-          <IconComponent 
-            className="h-8 w-8 md:h-10 md:w-10" 
-            style={{ color: tool.color }}
-            aria-hidden="true"
-          />
-          <span className="text-lg md:text-xl font-semibold text-foreground hidden sm:block">
-            {tool.name}
-          </span>
-        </div>
-      ) : (
-        <div 
-          className="flex items-center gap-2 px-4 py-2 rounded-lg opacity-60 hover:opacity-100 transition-opacity duration-300"
-          style={{ backgroundColor: tool.color }}
-        >
-          <span className={`text-lg md:text-xl font-bold ${tool.textColor || 'text-foreground'}`}>
-            {tool.name}
-          </span>
-        </div>
-      )}
+      <div className="flex items-center gap-2 opacity-60 hover:opacity-100 transition-opacity duration-300 grayscale hover:grayscale-0">
+        <IconComponent 
+          className="h-7 w-7 md:h-9 md:w-9" 
+          style={{ color: tool.color }}
+          aria-hidden="true"
+        />
+        <span className="text-base md:text-lg font-semibold text-foreground hidden sm:block">
+          {tool.name}
+        </span>
+      </div>
     </div>
   );
 }

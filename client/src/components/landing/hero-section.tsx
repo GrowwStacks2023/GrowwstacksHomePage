@@ -23,12 +23,18 @@ import {
 import { useState, useEffect, useRef } from "react";
 import { AIAgentsShowcase } from "./AIAgentsShowcase";
 import { HeroReviewsWidget } from "./hero-reviews-widget";
-import goldPartnerImage1 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg';
-import goldPartnerImage2 from '@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(1)_1765282656495.jpg';
+import goldPartnerImage1 from "@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg";
+import goldPartnerImage2 from "@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(1)_1765282656495.jpg";
 
 const heroImages = [
-  { src: goldPartnerImage1, alt: 'Growwstacks team celebrating Make.com Platinum Partner certification' },
-  { src: goldPartnerImage2, alt: 'Growwstacks full team celebration for Platinum Partner achievement' },
+  {
+    src: goldPartnerImage1,
+    alt: "Growwstacks team celebrating Make.com Platinum Partner certification",
+  },
+  {
+    src: goldPartnerImage2,
+    alt: "Growwstacks full team celebration for Platinum Partner achievement",
+  },
 ];
 
 export function HeroSection() {
@@ -252,7 +258,9 @@ export function HeroSection() {
                   Business with
                 </span>
                 <span className="block">
-                  <span className="bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent animate-gradient-x">AI</span>
+                  <span className="bg-gradient-to-r from-primary via-primary/80 to-primary bg-clip-text text-transparent animate-gradient-x">
+                    AI
+                  </span>
                   <span className="text-foreground"> & Automation</span>
                 </span>
                 {/* Decorative element */}
@@ -743,26 +751,77 @@ function AIAutomationAnimation() {
 function FloatingTechCards({ mounted }: { mounted: boolean }) {
   const [activeCard, setActiveCard] = useState(0);
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
-  
+
   // Cards positioned unevenly in white spaces - more natural/random placement
   const cards = [
-    { icon: Bot, label: "AI Agents", color: "from-violet-500 to-purple-600", x: "2%", y: "18%" },
-    { icon: Database, label: "Data Flow", color: "from-cyan-500 to-blue-600", x: "85%", y: "8%" },
-    { icon: Settings, label: "Automation", color: "from-amber-500 to-orange-600", x: "1%", y: "52%" },
-    { icon: BarChart3, label: "Analytics", color: "from-emerald-500 to-green-600", x: "88%", y: "28%" },
-    { icon: MessageSquare, label: "Chatbots", color: "from-rose-500 to-pink-600", x: "3%", y: "82%" },
-    { icon: Shield, label: "Security", color: "from-indigo-500 to-blue-600", x: "86%", y: "55%" },
-    { icon: Layers, label: "RAG Agents", color: "from-teal-500 to-cyan-600", x: "18%", y: "92%" },
-    { icon: Server, label: "MCP Server", color: "from-slate-500 to-gray-600", x: "72%", y: "82%" },
+    {
+      icon: Bot,
+      label: "AI Agents",
+      color: "from-violet-500 to-purple-600",
+      x: "1%",
+      y: "11%",
+    },
+    {
+      icon: Database,
+      label: "Data Flow",
+      color: "from-cyan-500 to-blue-600",
+      x: "86%",
+      y: "8%",
+    },
+    {
+      icon: Settings,
+      label: "Automation",
+      color: "from-amber-500 to-orange-600",
+      x: "1%",
+      y: "52%",
+    },
+    {
+      icon: BarChart3,
+      label: "Analytics",
+      color: "from-emerald-500 to-green-600",
+      x: "50%",
+      y: "10%",
+    },
+    {
+      icon: MessageSquare,
+      label: "Chatbots",
+      color: "from-rose-500 to-pink-600",
+      x: "35%",
+      y: "82%",
+    },
+    {
+      icon: Shield,
+      label: "Security",
+      color: "from-indigo-500 to-blue-600",
+      x: "89%",
+      y: "55%",
+    },
+    {
+      icon: Layers,
+      label: "RAG Agents",
+      color: "from-teal-500 to-cyan-600",
+      x: "18%",
+      y: "92%",
+    },
+    {
+      icon: Server,
+      label: "MCP Server",
+      color: "from-slate-500 to-gray-600",
+      x: "72%",
+      y: "88%",
+    },
   ];
 
   // Pop cards in one by one
   useEffect(() => {
     if (mounted) {
       cards.forEach((_, index) => {
-        setTimeout(() => {
-          setVisibleCards(prev => [...prev, index]);
-        }, 400 + index * 200);
+        setTimeout(
+          () => {
+            setVisibleCards((prev) => [...prev, index]);
+          },
+          400 + index * 200,
+        );
       });
     }
   }, [mounted]);
@@ -783,14 +842,14 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
         const IconComponent = card.icon;
         const isVisible = visibleCards.includes(index);
         const isActive = activeCard === index;
-        
+
         return (
           <div
             key={index}
             className={`absolute transition-all duration-700 ease-out ${
-              isVisible 
-                ? isActive 
-                  ? "opacity-100 scale-100 translate-y-0" 
+              isVisible
+                ? isActive
+                  ? "opacity-100 scale-100 translate-y-0"
                   : "opacity-40 scale-100 translate-y-0"
                 : "opacity-0 scale-50 translate-y-4"
             }`}
@@ -800,20 +859,28 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
               transitionDelay: `${index * 50}ms`,
             }}
           >
-            <div 
+            <div
               className={`flex items-center gap-3 px-4 py-3 rounded-xl backdrop-blur-md transition-all duration-500 ${
-                isActive 
-                  ? "bg-card border-2 border-primary scale-110 shadow-2xl shadow-primary/40" 
+                isActive
+                  ? "bg-card border-2 border-primary scale-110 shadow-2xl shadow-primary/40"
                   : "bg-card/60 border border-border/30 scale-100 shadow-lg"
               }`}
               style={{
-                animation: isVisible ? `float-gentle-${index % 3} ${12 + index * 2}s ease-in-out infinite` : 'none',
+                animation: isVisible
+                  ? `float-gentle-${index % 3} ${12 + index * 2}s ease-in-out infinite`
+                  : "none",
               }}
             >
-              <div className={`p-2.5 rounded-xl bg-gradient-to-br ${card.color} transition-all duration-300 ${isActive ? 'shadow-lg' : 'shadow-sm opacity-70'}`}>
-                <IconComponent className={`h-5 w-5 text-white transition-transform duration-300 ${isActive ? 'scale-110' : ''}`} />
+              <div
+                className={`p-2.5 rounded-xl bg-gradient-to-br ${card.color} transition-all duration-300 ${isActive ? "shadow-lg" : "shadow-sm opacity-70"}`}
+              >
+                <IconComponent
+                  className={`h-5 w-5 text-white transition-transform duration-300 ${isActive ? "scale-110" : ""}`}
+                />
               </div>
-              <span className={`text-sm font-semibold transition-all duration-300 ${isActive ? 'text-foreground' : 'text-foreground/50'}`}>
+              <span
+                className={`text-sm font-semibold transition-all duration-300 ${isActive ? "text-foreground" : "text-foreground/50"}`}
+              >
                 {card.label}
               </span>
               {isActive && (
@@ -823,7 +890,7 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
           </div>
         );
       })}
-      
+
       <style>{`
         @keyframes float-gentle-0 {
           0%, 100% { transform: translate(0, 0); }
@@ -862,14 +929,14 @@ function HeroTeamPhotos() {
               src={image.src}
               alt={image.alt}
               className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-                index === currentImageIndex ? 'opacity-100' : 'opacity-0'
+                index === currentImageIndex ? "opacity-100" : "opacity-0"
               }`}
               data-testid={`img-hero-team-${index}`}
             />
           ))}
           <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
         </div>
-        
+
         <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
           <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-sm">
             <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
@@ -882,8 +949,8 @@ function HeroTeamPhotos() {
                 onClick={() => setCurrentImageIndex(index)}
                 className={`w-2 h-2 rounded-full transition-all ${
                   index === currentImageIndex
-                    ? 'bg-primary w-4'
-                    : 'bg-white/50 hover:bg-white/80'
+                    ? "bg-primary w-4"
+                    : "bg-white/50 hover:bg-white/80"
                 }`}
                 aria-label={`Go to slide ${index + 1}`}
                 data-testid={`button-hero-team-slide-${index}`}
