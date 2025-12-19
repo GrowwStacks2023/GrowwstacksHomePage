@@ -132,7 +132,6 @@ export function RagMcpSection() {
                 alt="RAG visualization"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-card dark:from-slate-900/80 via-transparent to-transparent" />
             </div>
             <div className="p-6 lg:p-8 border-b border-border">
               <div className="flex items-center gap-3">
@@ -180,7 +179,6 @@ export function RagMcpSection() {
                 alt="MCP visualization"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-card dark:from-slate-900/80 via-transparent to-transparent" />
             </div>
             <div className="p-6 lg:p-8 border-b border-border">
               <div className="flex items-center gap-3">

@@ -165,8 +165,6 @@ export function AISolutionsSection() {
                   alt={`${solution.title} background`}
                   className="w-full h-full object-cover"
                 />
-                {/* Gradient overlay for text readability */}
-                <div className="absolute inset-0 bg-gradient-to-t from-card dark:from-slate-900/80 via-transparent to-transparent" />
                 
                 {/* Badge positioned on image */}
                 <Badge 

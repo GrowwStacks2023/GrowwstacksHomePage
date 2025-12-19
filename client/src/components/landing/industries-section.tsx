@@ -153,8 +153,6 @@ export function IndustriesSection() {
                   alt={`${industry.title} background`}
                   className="w-full h-full object-cover"
                 />
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-card dark:from-slate-900/80 via-transparent to-transparent" />
               </div>
               
               <CardHeader className="flex flex-row items-center gap-3 pb-4 pt-3">
