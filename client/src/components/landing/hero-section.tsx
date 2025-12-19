@@ -6,7 +6,6 @@ import {
   CheckCircle,
   Users,
   Zap,
-  Clock,
   Brain,
   Database,
   Bot,
@@ -21,21 +20,6 @@ import {
   Server,
 } from "lucide-react";
 import { useState, useEffect, useRef } from "react";
-import { AIAgentsShowcase } from "./AIAgentsShowcase";
-import { HeroReviewsWidget } from "./hero-reviews-widget";
-import goldPartnerImage1 from "@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(2)_1765282021845.jpg";
-import goldPartnerImage2 from "@assets/Gold_Partner_Celebrations_-_GrowwStacks_2024_(1)_1765282656495.jpg";
-
-const heroImages = [
-  {
-    src: goldPartnerImage1,
-    alt: "Growwstacks team celebrating Make.com Platinum Partner certification",
-  },
-  {
-    src: goldPartnerImage2,
-    alt: "Growwstacks full team celebration for Platinum Partner achievement",
-  },
-];
 
 export function HeroSection() {
   const { ref, isVisible } = useScrollAnimation();
@@ -229,7 +213,7 @@ export function HeroSection() {
         <div className="relative z-[2] max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8 py-16 lg:py-24 w-full">
           <div
             ref={ref}
-            className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-16 items-center"
+            className="max-w-3xl mx-auto text-center lg:text-left lg:max-w-none lg:mx-0"
           >
             {/* Left Side - Text Content */}
             <div
@@ -331,20 +315,6 @@ export function HeroSection() {
               </div>
             </div>
 
-            {/* Right Side - AI Agents Showcase */}
-            <div
-              className={`relative transition-all duration-1000 delay-300 ${
-                isVisible
-                  ? "opacity-100 translate-y-0 scale-100"
-                  : "opacity-0 translate-y-10 scale-95"
-              }`}
-            >
-              {/* Team Photo Carousel */}
-              <HeroTeamPhotos />
-
-              {/* AI Automation Animation */}
-              <AIAutomationAnimation />
-            </div>
           </div>
         </div>
 
@@ -541,213 +511,6 @@ function EnhancedPremiumBackground({
   );
 }
 
-function AIAutomationAnimation() {
-  const [activeNode, setActiveNode] = useState(0);
-
-  useEffect(() => {
-    const nodeInterval = setInterval(() => {
-      setActiveNode((prev) => (prev + 1) % 5);
-    }, 2000);
-
-    return () => {
-      clearInterval(nodeInterval);
-    };
-  }, []);
-
-  const nodes = [
-    {
-      id: 0,
-      label: "Input",
-      icon: Database,
-      x: 10,
-      y: 50,
-      color: "from-blue-500 to-cyan-500",
-    },
-    {
-      id: 1,
-      label: "Process",
-      icon: Brain,
-      x: 30,
-      y: 25,
-      color: "from-purple-500 to-pink-500",
-    },
-    {
-      id: 2,
-      label: "AI Agent",
-      icon: Bot,
-      x: 50,
-      y: 50,
-      color: "from-primary to-primary/70",
-    },
-    {
-      id: 3,
-      label: "Analyze",
-      icon: Network,
-      x: 70,
-      y: 25,
-      color: "from-orange-500 to-amber-500",
-    },
-    {
-      id: 4,
-      label: "Output",
-      icon: Zap,
-      x: 90,
-      y: 50,
-      color: "from-green-500 to-emerald-500",
-    },
-  ];
-
-  const connections = [
-    { from: 0, to: 1 },
-    { from: 1, to: 2 },
-    { from: 2, to: 3 },
-    { from: 3, to: 4 },
-    { from: 1, to: 3 },
-  ];
-
-  return (
-    <div className="mt-8 p-4 rounded-2xl bg-card/30 border border-border/50 backdrop-blur-sm">
-      <div className="flex items-center gap-2 mb-3">
-        <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-        <span className="text-xs font-medium text-muted-foreground">
-          AI Agents Working
-        </span>
-      </div>
-
-      <div className="relative h-24 w-full">
-        <svg className="absolute inset-0 w-full h-full" viewBox="0 0 100 80">
-          <defs>
-            <linearGradient id="flowGradient" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop
-                offset="0%"
-                stopColor="hsl(var(--primary))"
-                stopOpacity="0"
-              />
-              <stop
-                offset="50%"
-                stopColor="hsl(var(--primary))"
-                stopOpacity="1"
-              />
-              <stop
-                offset="100%"
-                stopColor="hsl(var(--primary))"
-                stopOpacity="0"
-              />
-            </linearGradient>
-            <filter id="glowEffect">
-              <feGaussianBlur stdDeviation="1" result="coloredBlur" />
-              <feMerge>
-                <feMergeNode in="coloredBlur" />
-                <feMergeNode in="SourceGraphic" />
-              </feMerge>
-            </filter>
-          </defs>
-
-          {connections.map((conn, i) => {
-            const fromNode = nodes.find((n) => n.id === conn.from)!;
-            const toNode = nodes.find((n) => n.id === conn.to)!;
-            const isActive = activeNode === conn.from || activeNode === conn.to;
-
-            return (
-              <g key={i}>
-                <line
-                  x1={fromNode.x}
-                  y1={fromNode.y}
-                  x2={toNode.x}
-                  y2={toNode.y}
-                  stroke="hsl(var(--border))"
-                  strokeWidth="0.5"
-                  strokeDasharray="2,2"
-                />
-                {isActive && (
-                  <circle
-                    r="1.5"
-                    fill="hsl(var(--primary))"
-                    filter="url(#glowEffect)"
-                  >
-                    <animateMotion
-                      dur="1s"
-                      repeatCount="indefinite"
-                      path={`M${fromNode.x},${fromNode.y} L${toNode.x},${toNode.y}`}
-                    />
-                  </circle>
-                )}
-              </g>
-            );
-          })}
-
-          {nodes.map((node) => {
-            const isActive = activeNode === node.id;
-            return (
-              <g key={node.id}>
-                <circle
-                  cx={node.x}
-                  cy={node.y}
-                  r={isActive ? 7 : 5}
-                  className={`transition-all duration-500 ${isActive ? "fill-primary" : "fill-muted"}`}
-                  filter={isActive ? "url(#glowEffect)" : ""}
-                />
-                {isActive && (
-                  <circle
-                    cx={node.x}
-                    cy={node.y}
-                    r="10"
-                    fill="none"
-                    stroke="hsl(var(--primary))"
-                    strokeWidth="0.5"
-                    opacity="0.5"
-                  >
-                    <animate
-                      attributeName="r"
-                      from="7"
-                      to="14"
-                      dur="1s"
-                      repeatCount="indefinite"
-                    />
-                    <animate
-                      attributeName="opacity"
-                      from="0.6"
-                      to="0"
-                      dur="1s"
-                      repeatCount="indefinite"
-                    />
-                  </circle>
-                )}
-                <text
-                  x={node.x}
-                  y={node.y + 14}
-                  textAnchor="middle"
-                  className="fill-muted-foreground text-[3px] font-medium"
-                >
-                  {node.label}
-                </text>
-              </g>
-            );
-          })}
-        </svg>
-      </div>
-
-      <div className="flex items-center justify-between mt-2">
-        <div className="flex items-center gap-1">
-          {nodes.map((node, i) => (
-            <div
-              key={i}
-              className={`w-1.5 h-1.5 rounded-full transition-all duration-300 ${
-                activeNode === i
-                  ? "bg-primary scale-125"
-                  : "bg-muted-foreground/30"
-              }`}
-            />
-          ))}
-        </div>
-        <span className="text-[10px] text-muted-foreground">
-          Automated Workflow
-        </span>
-      </div>
-    </div>
-  );
-}
-
 function FloatingTechCards({ mounted }: { mounted: boolean }) {
   const [activeCard, setActiveCard] = useState(0);
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
@@ -909,56 +672,3 @@ function FloatingTechCards({ mounted }: { mounted: boolean }) {
   );
 }
 
-function HeroTeamPhotos() {
-  const [currentImageIndex, setCurrentImageIndex] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentImageIndex((prev) => (prev + 1) % heroImages.length);
-    }, 3000);
-    return () => clearInterval(interval);
-  }, []);
-
-  return (
-    <div className="mt-6 relative">
-      <div className="relative rounded-xl overflow-hidden shadow-lg border border-border/50 bg-card">
-        <div className="relative aspect-[16/9]">
-          {heroImages.map((image, index) => (
-            <img
-              key={index}
-              src={image.src}
-              alt={image.alt}
-              className={`absolute inset-0 w-full h-full object-cover transition-opacity duration-1000 ${
-                index === currentImageIndex ? "opacity-100" : "opacity-0"
-              }`}
-              data-testid={`img-hero-team-${index}`}
-            />
-          ))}
-          <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
-        </div>
-
-        <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
-          <div className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-black/50 backdrop-blur-sm">
-            <div className="w-2 h-2 rounded-full bg-primary animate-pulse" />
-            <span className="text-xs font-medium text-white">Our Team</span>
-          </div>
-          <div className="flex gap-1.5">
-            {heroImages.map((_, index) => (
-              <button
-                key={index}
-                onClick={() => setCurrentImageIndex(index)}
-                className={`w-2 h-2 rounded-full transition-all ${
-                  index === currentImageIndex
-                    ? "bg-primary w-4"
-                    : "bg-white/50 hover:bg-white/80"
-                }`}
-                aria-label={`Go to slide ${index + 1}`}
-                data-testid={`button-hero-team-slide-${index}`}
-              />
-            ))}
-          </div>
-        </div>
-      </div>
-    </div>
-  );
-}
