@@ -18,10 +18,14 @@ const aiSolutions = [
   {
     title: 'Agentic AI',
     icon: Brain,
-    iconBg: 'bg-purple-500/10',
+    iconBg: 'bg-purple-500/10 dark:bg-purple-500/20',
+    iconBorder: 'border-purple-500/30',
     iconColor: 'text-purple-500',
     accentColor: 'bg-purple-500',
+    gradientBg: 'bg-gradient-to-r from-purple-600 via-violet-500 to-purple-400',
     badge: 'Advanced',
+    badgeBg: 'bg-purple-500/20 dark:bg-purple-500/30',
+    badgeText: 'text-purple-600 dark:text-purple-300',
     description: 'Autonomous AI agents that think, plan, and execute complex business tasks without constant human supervision.',
     features: [
       'Multi-step task completion',
@@ -34,10 +38,14 @@ const aiSolutions = [
   {
     title: 'Voice AI Agents',
     icon: Phone,
-    iconBg: 'bg-blue-500/10',
+    iconBg: 'bg-blue-500/10 dark:bg-blue-500/20',
+    iconBorder: 'border-blue-500/30',
     iconColor: 'text-blue-500',
     accentColor: 'bg-blue-500',
+    gradientBg: 'bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-400',
     badge: 'Popular',
+    badgeBg: 'bg-blue-500/20 dark:bg-blue-500/30',
+    badgeText: 'text-blue-600 dark:text-blue-300',
     description: 'Human-like voice agents that handle calls 24/7 - from customer support to appointment booking and lead qualification.',
     features: [
       'Natural conversation flow',
@@ -50,10 +58,14 @@ const aiSolutions = [
   {
     title: 'AI Chatbots',
     icon: MessageSquare,
-    iconBg: 'bg-green-500/10',
+    iconBg: 'bg-green-500/10 dark:bg-green-500/20',
+    iconBorder: 'border-green-500/30',
     iconColor: 'text-green-500',
     accentColor: 'bg-green-500',
+    gradientBg: 'bg-gradient-to-r from-green-600 via-emerald-500 to-green-400',
     badge: 'Essential',
+    badgeBg: 'bg-green-500/20 dark:bg-green-500/30',
+    badgeText: 'text-green-600 dark:text-green-300',
     description: 'Intelligent conversational agents for websites, apps, and messaging platforms that understand context and intent.',
     features: [
       'Context-aware responses',
@@ -133,21 +145,24 @@ export function AISolutionsSection() {
           {aiSolutions.map((solution, index) => (
             <Card
               key={solution.title}
-              className={`relative overflow-hidden card-hover-lift transition-all duration-500 ${
+              className={`relative overflow-hidden card-hover-lift transition-all duration-500 bg-card dark:bg-slate-900/80 ${
                 isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
               }`}
               style={{ transitionDelay: `${200 + index * 100}ms` }}
               data-testid={`card-ai-${solution.title.toLowerCase().replace(/\s+/g, '-')}`}
             >
-              {/* Top accent bar */}
-              <div className={`absolute top-0 left-0 right-0 h-1 ${solution.accentColor}`} />
+              {/* Top gradient accent bar */}
+              <div className={`absolute top-0 left-0 right-0 h-1.5 ${solution.gradientBg}`} />
               
               <CardHeader className="pb-4 pt-6">
                 <div className="flex items-center justify-between mb-4">
-                  <div className={`p-3 rounded-xl ${solution.iconBg}`}>
+                  <div className={`p-3 rounded-xl border ${solution.iconBg} ${solution.iconBorder}`}>
                     <solution.icon className={`h-6 w-6 ${solution.iconColor}`} />
                   </div>
-                  <Badge variant="secondary" className="text-xs">
+                  <Badge 
+                    variant="secondary" 
+                    className={`text-xs ${solution.badgeBg} ${solution.badgeText} border-0`}
+                  >
                     {solution.badge}
                   </Badge>
                 </div>
