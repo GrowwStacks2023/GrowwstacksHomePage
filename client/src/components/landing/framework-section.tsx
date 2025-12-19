@@ -20,9 +20,9 @@ import { FaXTwitter } from 'react-icons/fa6';
 
 const leadGenPlatforms = [
   { name: 'LinkedIn', icon: SiLinkedin, color: 'text-[#0A66C2]' },
-  { name: 'Apollo', icon: null, label: 'Apollo' },
-  { name: 'HubSpot', icon: null, label: 'HubSpot' },
-  { name: 'Salesforce', icon: null, label: 'Salesforce' },
+  { name: 'Apollo', logoUrl: 'https://play-lh.googleusercontent.com/WZA5KX51hz8MHYucAmbCNBlJGu0hFfVOQD6Zge-nOxZlZh-73qQBZ-GRLcfCzfFeYVA' },
+  { name: 'HubSpot', logoUrl: 'https://1000logos.net/wp-content/uploads/2022/12/HubSpot-Emblem.png' },
+  { name: 'Salesforce', logoUrl: 'https://www.salesforce.com/news/wp-content/uploads/sites/3/2021/05/Salesforce-logo.jpg' },
 ];
 
 const socialPlatforms = [
@@ -158,17 +158,21 @@ export function FrameworkSection() {
                     <div className="flex items-center gap-4">
                       {/* Platform Logos */}
                       <div className="flex items-center gap-2">
-                        {framework.platforms.map((platform, platformIndex) => (
+                        {framework.platforms.map((platform: any, platformIndex: number) => (
                           <div
                             key={platformIndex}
-                            className="flex items-center justify-center w-8 h-8 rounded-lg bg-card shadow-sm"
+                            className="flex items-center justify-center w-8 h-8 rounded-lg bg-card shadow-sm overflow-hidden"
                             title={platform.name}
                           >
                             {platform.icon ? (
                               <platform.icon className={`h-4 w-4 ${platform.color}`} />
-                            ) : (
-                              <span className="text-[8px] font-bold text-muted-foreground">{platform.label}</span>
-                            )}
+                            ) : platform.logoUrl ? (
+                              <img 
+                                src={platform.logoUrl} 
+                                alt={platform.name} 
+                                className="w-6 h-6 object-contain"
+                              />
+                            ) : null}
                           </div>
                         ))}
                       </div>
