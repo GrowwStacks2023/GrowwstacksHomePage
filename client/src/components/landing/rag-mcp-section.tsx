@@ -14,6 +14,9 @@ import {
   ArrowRight
 } from 'lucide-react';
 
+import ragImage from '@assets/generated_images/rag_knowledge_database_visualization.png';
+import mcpImage from '@assets/generated_images/mcp_protocol_connectivity_visualization.png';
+
 const ragFeatures = [
   {
     icon: Database,
@@ -117,14 +120,23 @@ export function RagMcpSection() {
         <div className="grid lg:grid-cols-2 gap-8 mb-16">
           {/* RAG Column */}
           <Card
-            className={`overflow-hidden transition-all duration-700 ${
+            className={`overflow-hidden transition-all duration-700 bg-card dark:bg-slate-900/80 ${
               isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
             }`}
             style={{ transitionDelay: '200ms' }}
           >
-            <div className="p-6 lg:p-8 border-b border-border bg-blue-500/5">
+            {/* Background image header */}
+            <div className="relative h-32 overflow-hidden">
+              <img 
+                src={ragImage} 
+                alt="RAG visualization"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-card dark:from-slate-900/80 via-transparent to-transparent" />
+            </div>
+            <div className="p-6 lg:p-8 border-b border-border">
               <div className="flex items-center gap-3">
-                <div className="p-3 rounded-xl bg-blue-500/10">
+                <div className="p-3 rounded-xl bg-blue-500/10 border border-blue-500/30">
                   <Database className="h-6 w-6 text-blue-500" />
                 </div>
                 <div>
@@ -156,14 +168,23 @@ export function RagMcpSection() {
 
           {/* MCP Column */}
           <Card
-            className={`overflow-hidden transition-all duration-700 ${
+            className={`overflow-hidden transition-all duration-700 bg-card dark:bg-slate-900/80 ${
               isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
             }`}
             style={{ transitionDelay: '300ms' }}
           >
-            <div className="p-6 lg:p-8 border-b border-border bg-purple-500/5">
+            {/* Background image header */}
+            <div className="relative h-32 overflow-hidden">
+              <img 
+                src={mcpImage} 
+                alt="MCP visualization"
+                className="w-full h-full object-cover"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-card dark:from-slate-900/80 via-transparent to-transparent" />
+            </div>
+            <div className="p-6 lg:p-8 border-b border-border">
               <div className="flex items-center gap-3">
-                <div className="p-3 rounded-xl bg-purple-500/10">
+                <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-500/30">
                   <Link2 className="h-6 w-6 text-purple-500" />
                 </div>
                 <div>
