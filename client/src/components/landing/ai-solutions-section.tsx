@@ -14,6 +14,10 @@ import {
   ArrowRight
 } from 'lucide-react';
 
+import agenticAiImage from '@assets/generated_images/purple_ai_brain_neural_network.png';
+import voiceAiImage from '@assets/generated_images/blue_voice_ai_sound_waves.png';
+import chatbotImage from '@assets/generated_images/green_ai_chatbot_bubbles.png';
+
 const aiSolutions = [
   {
     title: 'Agentic AI',
@@ -23,6 +27,7 @@ const aiSolutions = [
     iconColor: 'text-purple-500',
     accentColor: 'bg-purple-500',
     gradientBg: 'bg-gradient-to-r from-purple-600 via-violet-500 to-purple-400',
+    backgroundImage: agenticAiImage,
     badge: 'Advanced',
     badgeBg: 'bg-purple-500/20 dark:bg-purple-500/30',
     badgeText: 'text-purple-600 dark:text-purple-300',
@@ -43,6 +48,7 @@ const aiSolutions = [
     iconColor: 'text-blue-500',
     accentColor: 'bg-blue-500',
     gradientBg: 'bg-gradient-to-r from-blue-600 via-cyan-500 to-blue-400',
+    backgroundImage: voiceAiImage,
     badge: 'Popular',
     badgeBg: 'bg-blue-500/20 dark:bg-blue-500/30',
     badgeText: 'text-blue-600 dark:text-blue-300',
@@ -63,6 +69,7 @@ const aiSolutions = [
     iconColor: 'text-green-500',
     accentColor: 'bg-green-500',
     gradientBg: 'bg-gradient-to-r from-green-600 via-emerald-500 to-green-400',
+    backgroundImage: chatbotImage,
     badge: 'Essential',
     badgeBg: 'bg-green-500/20 dark:bg-green-500/30',
     badgeText: 'text-green-600 dark:text-green-300',
@@ -151,23 +158,33 @@ export function AISolutionsSection() {
               style={{ transitionDelay: `${200 + index * 100}ms` }}
               data-testid={`card-ai-${solution.title.toLowerCase().replace(/\s+/g, '-')}`}
             >
-              {/* Top gradient accent bar */}
-              <div className={`absolute top-0 left-0 right-0 h-1.5 ${solution.gradientBg}`} />
+              {/* Background image header */}
+              <div className="relative h-32 overflow-hidden">
+                <img 
+                  src={solution.backgroundImage} 
+                  alt={`${solution.title} background`}
+                  className="w-full h-full object-cover"
+                />
+                {/* Gradient overlay for text readability */}
+                <div className="absolute inset-0 bg-gradient-to-t from-card dark:from-slate-900/80 via-transparent to-transparent" />
+                
+                {/* Badge positioned on image */}
+                <Badge 
+                  variant="secondary" 
+                  className={`absolute top-3 right-3 text-xs ${solution.badgeBg} ${solution.badgeText} border-0 backdrop-blur-sm`}
+                >
+                  {solution.badge}
+                </Badge>
+              </div>
               
-              <CardHeader className="pb-4 pt-6">
-                <div className="flex items-center justify-between mb-4">
-                  <div className={`p-3 rounded-xl border ${solution.iconBg} ${solution.iconBorder}`}>
-                    <solution.icon className={`h-6 w-6 ${solution.iconColor}`} />
+              <CardHeader className="pb-4 pt-4">
+                <div className="flex items-center gap-3 mb-2">
+                  <div className={`p-2.5 rounded-xl border ${solution.iconBg} ${solution.iconBorder}`}>
+                    <solution.icon className={`h-5 w-5 ${solution.iconColor}`} />
                   </div>
-                  <Badge 
-                    variant="secondary" 
-                    className={`text-xs ${solution.badgeBg} ${solution.badgeText} border-0`}
-                  >
-                    {solution.badge}
-                  </Badge>
+                  <CardTitle className="text-xl">{solution.title}</CardTitle>
                 </div>
-                <CardTitle className="text-xl">{solution.title}</CardTitle>
-                <p className="text-sm text-muted-foreground mt-2">
+                <p className="text-sm text-muted-foreground">
                   {solution.description}
                 </p>
               </CardHeader>
