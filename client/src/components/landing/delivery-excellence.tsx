@@ -1,5 +1,6 @@
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
 import { Card } from '@/components/ui/card';
+import { useState, useEffect } from 'react';
 import { 
   MessageSquare, 
   FileSearch, 
@@ -69,6 +70,17 @@ const processSteps = [
 
 export function DeliveryExcellence() {
   const { ref, isVisible } = useScrollAnimation();
+  const [visibleSteps, setVisibleSteps] = useState<number[]>([]);
+
+  useEffect(() => {
+    if (isVisible) {
+      processSteps.forEach((_, index) => {
+        setTimeout(() => {
+          setVisibleSteps(prev => [...prev, index]);
+        }, 400 + index * 300);
+      });
+    }
+  }, [isVisible]);
 
   return (
     <section
@@ -106,8 +118,11 @@ export function DeliveryExcellence() {
                 <video
                   src="https://ik.imagekit.io/ui4mpbzoy/Video%20Project%20Process%20edited.mp4"
                   controls
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
                   className="w-full h-full object-cover"
-                  poster=""
                   data-testid="video-delivery-process"
                 >
                   Your browser does not support the video tag.
@@ -120,26 +135,29 @@ export function DeliveryExcellence() {
           </div>
 
           {/* Process Steps */}
-          <div
-            className={`transition-all duration-700 ${
-              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
-            }`}
-            style={{ transitionDelay: '300ms' }}
-          >
+          <div>
             <div className="space-y-4">
               {processSteps.map((step, index) => (
                 <div
                   key={step.step}
-                  className="flex items-start gap-4 group"
+                  className={`flex items-start gap-4 group transition-all duration-500 ${
+                    visibleSteps.includes(index) 
+                      ? 'opacity-100 translate-x-0' 
+                      : 'opacity-0 translate-x-10'
+                  }`}
                   data-testid={`process-step-${step.step}`}
                 >
                   {/* Step Number & Line */}
                   <div className="flex flex-col items-center">
-                    <div className={`w-10 h-10 rounded-full ${step.color} flex items-center justify-center text-white font-bold text-sm`}>
+                    <div className={`w-10 h-10 rounded-full ${step.color} flex items-center justify-center text-white font-bold text-sm transform transition-transform duration-300 ${
+                      visibleSteps.includes(index) ? 'scale-100' : 'scale-0'
+                    }`}>
                       {step.step}
                     </div>
                     {index < processSteps.length - 1 && (
-                      <div className="w-0.5 h-12 bg-border mt-2" />
+                      <div className={`w-0.5 h-12 bg-border mt-2 transition-all duration-300 ${
+                        visibleSteps.includes(index) ? 'opacity-100' : 'opacity-0'
+                      }`} />
                     )}
                   </div>
 
