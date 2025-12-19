@@ -1,73 +1,69 @@
 import { useScrollAnimation } from '@/hooks/use-scroll-animation';
-import {
-  Accordion,
-  AccordionContent,
-  AccordionItem,
-  AccordionTrigger,
-} from '@/components/ui/accordion';
-import { Cpu, Shield, Building2, Target, Code2, Rocket } from 'lucide-react';
+import { Card } from '@/components/ui/card';
+import { 
+  MessageSquare, 
+  FileSearch, 
+  Lightbulb, 
+  Code2, 
+  Rocket, 
+  Headphones,
+  ArrowRight
+} from 'lucide-react';
 
-const excellenceItems = [
+const processSteps = [
   {
-    icon: Cpu,
-    title: 'AI-Accelerated Development',
-    iconColor: 'text-primary',
-    content: [
-      'AI-powered code generation reduces development time by 40-50%',
-      'Automated testing and quality assurance',
-      'Result: Faster delivery, fewer errors, consistent quality',
-    ],
-  },
-  {
-    icon: Shield,
-    title: 'Robust Security Measures',
+    step: 1,
+    icon: MessageSquare,
+    title: 'Discovery Call',
+    description: 'We understand your business needs, challenges, and automation goals',
+    color: 'bg-blue-500',
+    iconBg: 'bg-blue-500/10',
     iconColor: 'text-blue-500',
-    content: [
-      'Data access policies',
-      'Role-based access controls',
-      'API management',
-      'CI/CD pipelines',
-    ],
   },
   {
-    icon: Building2,
-    title: 'Architectural Best Practices',
+    step: 2,
+    icon: FileSearch,
+    title: 'Process Analysis',
+    description: 'Deep dive into your current workflows to identify automation opportunities',
+    color: 'bg-purple-500',
+    iconBg: 'bg-purple-500/10',
     iconColor: 'text-purple-500',
-    content: [
-      'Architecture guidelines',
-      'Design meets standards',
-      'Best practices enforced',
-    ],
   },
   {
-    icon: Target,
-    title: 'Deliver Value, Not Just Story Points',
+    step: 3,
+    icon: Lightbulb,
+    title: 'Solution Design',
+    description: 'Create a tailored automation strategy and architecture blueprint',
+    color: 'bg-orange-500',
+    iconBg: 'bg-orange-500/10',
     iconColor: 'text-orange-500',
-    content: [
-      'Think like product engineers',
-      'Deliver functionality and user value',
-      'Focus on business outcomes, not just tasks',
-    ],
   },
   {
+    step: 4,
     icon: Code2,
-    title: 'Code Quality',
+    title: 'Development & Build',
+    description: 'Build and configure your automation workflows with best practices',
+    color: 'bg-emerald-500',
+    iconBg: 'bg-emerald-500/10',
     iconColor: 'text-emerald-500',
-    content: [
-      'Enterprise tools',
-      'Two reviews required',
-      'Coding standards followed',
-    ],
   },
   {
+    step: 5,
     icon: Rocket,
-    title: 'Delivery Excellence Framework',
+    title: 'Testing & Deployment',
+    description: 'Rigorous testing and smooth deployment to production',
+    color: 'bg-pink-500',
+    iconBg: 'bg-pink-500/10',
     iconColor: 'text-pink-500',
-    content: [
-      'Reusable assets and accelerators',
-      '15-20% efficiency improvement',
-      'Proven methodologies for consistent results',
-    ],
+  },
+  {
+    step: 6,
+    icon: Headphones,
+    title: 'Ongoing Support',
+    description: 'Continuous monitoring, optimization, and dedicated support',
+    color: 'bg-primary',
+    iconBg: 'bg-primary/10',
+    iconColor: 'text-primary',
   },
 ];
 
@@ -96,52 +92,77 @@ export function DeliveryExcellence() {
           </p>
         </div>
 
-        {/* Accordion */}
-        <div
-          className={`max-w-4xl mx-auto transition-all duration-700 ${
-            isVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
-          }`}
-          style={{ transitionDelay: '200ms' }}
-        >
-          <Accordion
-            type="single"
-            collapsible
-            className="space-y-4"
-            defaultValue="item-0"
+        {/* Two Column Layout: Video + Process Steps */}
+        <div className="grid lg:grid-cols-2 gap-12 items-start">
+          {/* Video Section */}
+          <div
+            className={`transition-all duration-700 ${
+              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 -translate-x-10'
+            }`}
+            style={{ transitionDelay: '200ms' }}
           >
-            {excellenceItems.map((item, index) => (
-              <AccordionItem
-                key={item.title}
-                value={`item-${index}`}
-                className="bg-card border border-card-border rounded-xl px-6 data-[state=open]:shadow-md transition-shadow"
-                data-testid={`accordion-item-${index}`}
-              >
-                <AccordionTrigger className="hover:no-underline py-6">
-                  <div className="flex items-center gap-4">
-                    <div className="p-2 rounded-lg bg-primary/10">
-                      <item.icon className={`h-5 w-5 ${item.iconColor}`} />
+            <Card className="overflow-hidden">
+              <div className="aspect-video">
+                <video
+                  src="https://ik.imagekit.io/ui4mpbzoy/Video%20Project%20Process%20edited.mp4"
+                  controls
+                  className="w-full h-full object-cover"
+                  poster=""
+                  data-testid="video-delivery-process"
+                >
+                  Your browser does not support the video tag.
+                </video>
+              </div>
+            </Card>
+            <p className="text-sm text-muted-foreground text-center mt-4">
+              Watch how we deliver excellence in every project
+            </p>
+          </div>
+
+          {/* Process Steps */}
+          <div
+            className={`transition-all duration-700 ${
+              isVisible ? 'opacity-100 translate-x-0' : 'opacity-0 translate-x-10'
+            }`}
+            style={{ transitionDelay: '300ms' }}
+          >
+            <div className="space-y-4">
+              {processSteps.map((step, index) => (
+                <div
+                  key={step.step}
+                  className="flex items-start gap-4 group"
+                  data-testid={`process-step-${step.step}`}
+                >
+                  {/* Step Number & Line */}
+                  <div className="flex flex-col items-center">
+                    <div className={`w-10 h-10 rounded-full ${step.color} flex items-center justify-center text-white font-bold text-sm`}>
+                      {step.step}
                     </div>
-                    <span className="text-lg font-semibold text-foreground text-left">
-                      {item.title}
-                    </span>
+                    {index < processSteps.length - 1 && (
+                      <div className="w-0.5 h-12 bg-border mt-2" />
+                    )}
                   </div>
-                </AccordionTrigger>
-                <AccordionContent className="pb-6">
-                  <ul className="space-y-3 pl-14">
-                    {item.content.map((point, pointIndex) => (
-                      <li
-                        key={pointIndex}
-                        className="flex items-start gap-3 text-muted-foreground"
-                      >
-                        <div className="mt-2 h-1.5 w-1.5 rounded-full bg-primary flex-shrink-0" />
-                        <span>{point}</span>
-                      </li>
-                    ))}
-                  </ul>
-                </AccordionContent>
-              </AccordionItem>
-            ))}
-          </Accordion>
+
+                  {/* Content */}
+                  <Card className="flex-1 p-4 card-hover-lift">
+                    <div className="flex items-start gap-3">
+                      <div className={`p-2 rounded-lg ${step.iconBg} flex-shrink-0`}>
+                        <step.icon className={`h-5 w-5 ${step.iconColor}`} />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-foreground mb-1">
+                          {step.title}
+                        </h3>
+                        <p className="text-sm text-muted-foreground">
+                          {step.description}
+                        </p>
+                      </div>
+                    </div>
+                  </Card>
+                </div>
+              ))}
+            </div>
+          </div>
         </div>
       </div>
     </section>
