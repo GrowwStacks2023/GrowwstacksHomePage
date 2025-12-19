@@ -15,6 +15,22 @@ import {
   ArrowRight,
   CheckCircle2
 } from 'lucide-react';
+import { SiLinkedin, SiFacebook, SiInstagram } from 'react-icons/si';
+import { FaXTwitter } from 'react-icons/fa6';
+
+const leadGenPlatforms = [
+  { name: 'LinkedIn', icon: SiLinkedin, color: 'text-[#0A66C2]' },
+  { name: 'Apollo', icon: null, label: 'Apollo' },
+  { name: 'HubSpot', icon: null, label: 'HubSpot' },
+  { name: 'Salesforce', icon: null, label: 'Salesforce' },
+];
+
+const socialPlatforms = [
+  { name: 'LinkedIn', icon: SiLinkedin, color: 'text-[#0A66C2]' },
+  { name: 'Twitter', icon: FaXTwitter, color: 'text-foreground' },
+  { name: 'Instagram', icon: SiInstagram, color: 'text-[#E4405F]' },
+  { name: 'Facebook', icon: SiFacebook, color: 'text-[#1877F2]' },
+];
 
 const frameworks = [
   {
@@ -25,6 +41,7 @@ const frameworks = [
     color: 'text-blue-500',
     bgColor: 'bg-blue-500/10',
     accentColor: 'bg-blue-500',
+    platforms: leadGenPlatforms,
     stages: [
       {
         icon: Users,
@@ -57,6 +74,7 @@ const frameworks = [
     color: 'text-purple-500',
     bgColor: 'bg-purple-500/10',
     accentColor: 'bg-purple-500',
+    platforms: socialPlatforms,
     stages: [
       {
         icon: BarChart3,
@@ -137,14 +155,41 @@ export function FrameworkSection() {
                         <p className="text-sm text-muted-foreground">{framework.subtitle}</p>
                       </div>
                     </div>
-                    <div className="flex flex-wrap gap-2">
-                      {framework.results.map((result, resultIndex) => (
-                        <Badge key={resultIndex} className="bg-card text-foreground border-0 shadow-sm">
-                          <CheckCircle2 className="h-3 w-3 mr-1 text-primary" />
-                          {result}
-                        </Badge>
-                      ))}
+                    <div className="flex items-center gap-4">
+                      {/* Platform Logos */}
+                      <div className="flex items-center gap-2">
+                        {framework.platforms.map((platform, platformIndex) => (
+                          <div
+                            key={platformIndex}
+                            className="flex items-center justify-center w-8 h-8 rounded-lg bg-card shadow-sm"
+                            title={platform.name}
+                          >
+                            {platform.icon ? (
+                              <platform.icon className={`h-4 w-4 ${platform.color}`} />
+                            ) : (
+                              <span className="text-[8px] font-bold text-muted-foreground">{platform.label}</span>
+                            )}
+                          </div>
+                        ))}
+                      </div>
+                      <div className="hidden sm:flex flex-wrap gap-2">
+                        {framework.results.map((result, resultIndex) => (
+                          <Badge key={resultIndex} className="bg-card text-foreground border-0 shadow-sm">
+                            <CheckCircle2 className="h-3 w-3 mr-1 text-primary" />
+                            {result}
+                          </Badge>
+                        ))}
+                      </div>
                     </div>
+                  </div>
+                  {/* Mobile results */}
+                  <div className="flex sm:hidden flex-wrap gap-2 mt-4">
+                    {framework.results.map((result, resultIndex) => (
+                      <Badge key={resultIndex} className="bg-card text-foreground border-0 shadow-sm">
+                        <CheckCircle2 className="h-3 w-3 mr-1 text-primary" />
+                        {result}
+                      </Badge>
+                    ))}
                   </div>
                 </div>
 
