@@ -57,7 +57,7 @@ const caseStudies = [
     company: 'PropTech Global',
     industry: 'Real Estate',
     logo: 'P',
-    logoColor: 'bg-green-500',
+    logoColor: 'bg-cyan-500',
     challenge: 'Agents spending 60% of time on repetitive inquiry responses',
     solution: 'Deployed AI Chatbot with RAG for property database + Social Media Automation',
     results: [

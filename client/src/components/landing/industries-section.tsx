@@ -66,10 +66,10 @@ const industries = [
   {
     title: 'Real Estate',
     icon: Home,
-    iconBg: 'bg-green-500/10 dark:bg-green-500/20',
-    iconBorder: 'border-green-500/30',
-    iconColor: 'text-green-500',
-    accentColor: 'bg-green-500',
+    iconBg: 'bg-cyan-500/10 dark:bg-cyan-500/20',
+    iconBorder: 'border-cyan-500/30',
+    iconColor: 'text-cyan-500',
+    accentColor: 'bg-cyan-500',
     backgroundImage: realEstateImage,
     features: [
       'Property Listing Syndication',

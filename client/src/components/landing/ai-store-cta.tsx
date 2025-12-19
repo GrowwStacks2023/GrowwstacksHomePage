@@ -77,7 +77,7 @@ export function AIStoreCTA() {
                 <div className="flex gap-2">
                   <div className="w-3 h-3 rounded-full bg-red-400" />
                   <div className="w-3 h-3 rounded-full bg-yellow-400" />
-                  <div className="w-3 h-3 rounded-full bg-green-400" />
+                  <div className="w-3 h-3 rounded-full bg-cyan-400" />
                 </div>
                 <div className="flex-1 flex items-center justify-center">
                   <div className="px-4 py-1.5 rounded-lg bg-background text-sm text-muted-foreground">
@@ -98,7 +98,7 @@ export function AIStoreCTA() {
                   {[
                     { title: 'Lead Qualifier', icon: '🎯', color: 'bg-blue-500/10' },
                     { title: 'Email Writer', icon: '✉️', color: 'bg-purple-500/10' },
-                    { title: 'Data Analyzer', icon: '📊', color: 'bg-green-500/10' },
+                    { title: 'Data Analyzer', icon: '📊', color: 'bg-cyan-500/10' },
                     { title: 'Chatbot Builder', icon: '🤖', color: 'bg-orange-500/10' },
                   ].map((card, i) => (
                     <div

@@ -14,8 +14,8 @@ const reasons = [
     icon: DollarSign,
     title: 'Customer-centric solutions guaranteed to generate value and ROI',
     description: 'Every solution we build is focused on measurable business outcomes and return on investment.',
-    iconBg: 'bg-green-500/10',
-    iconColor: 'text-green-500',
+    iconBg: 'bg-cyan-500/10',
+    iconColor: 'text-cyan-500',
   },
   {
     icon: Zap,

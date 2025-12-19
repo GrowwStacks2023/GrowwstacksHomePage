@@ -58,7 +58,7 @@ const frameworks = [
     title: 'Voice AI Customer Service Framework',
     description: '24/7 intelligent voice agent for customer support and sales',
     icon: Headphones,
-    color: 'bg-green-500',
+    color: 'bg-cyan-500',
     stats: [
       { label: 'Call Resolution', value: '85%' },
       { label: 'Availability', value: '24/7' },

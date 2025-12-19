@@ -53,9 +53,9 @@ const services = [
   {
     title: 'Financial Management',
     icon: DollarSign,
-    iconBg: 'bg-green-500/10',
-    iconColor: 'text-green-500',
-    accentColor: 'bg-green-500',
+    iconBg: 'bg-cyan-500/10',
+    iconColor: 'text-cyan-500',
+    accentColor: 'bg-cyan-500',
     features: [
       'Invoice Processing & Matching',
       'Expense Report Approval',
